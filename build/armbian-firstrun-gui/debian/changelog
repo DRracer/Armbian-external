@@ -1,3 +1,14 @@
+armbian-firstrun-gui (0.1.38) unstable; urgency=medium
+
+  * Offer another kernel branch when the repository has one and the network
+    is up. The text setup asks it after the password. The graphical setup
+    has it under Customize, on its own page.
+  * On a live ISO, the install page offers the kernel. The installed system
+    installs it at its first start.
+  * After a kernel switch, the last page offers a restart.
+
+ -- Igor Pecovnik <igor@armbian.com>  Sun, 13 Dec 2026 23:45:00 +0100
+
 armbian-firstrun-gui (0.1.37) unstable; urgency=medium
 
   * Wait up to 10 s for the display driver when the boot screen is on a

@@ -1,6 +1,6 @@
 [package]
 name = "armbian-firstrun-gui"
-version = "0.1.37"
+version = "0.1.38"
 edition = "2021"
 rust-version = "1.85"
 # Pick crate versions that build with rust-version (trixie: 1.85).
