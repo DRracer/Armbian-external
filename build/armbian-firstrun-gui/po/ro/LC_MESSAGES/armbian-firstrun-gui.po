@@ -61,205 +61,302 @@ msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Configurare Armbian"
 
-#: ui/app.slint:1658
+#: ui/app.slint:1661
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Configurarea a eșuat"
 
-#: ui/app.slint:1658
+#: ui/app.slint:1661
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Configurare finalizată"
 
-#: ui/app.slint:1658
+#: ui/app.slint:1661
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Rulare de probă încheiată"
 
-#: ui/app.slint:1658
+#: ui/app.slint:1661
 msgctxt "AppWindow"
 msgid "Applying settings"
 msgstr "Se aplică setările"
 
-#: ui/app.slint:1659
+#: ui/app.slint:1662
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "Configurarea text pune aceleași întrebări pe acest ecran."
 
-#: ui/app.slint:1659
+#: ui/app.slint:1662
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "Configurarea GitHub a fost omisă. Apasă Enter pentru a închide."
 
-#: ui/app.slint:1659
+#: ui/app.slint:1662
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Apăsați Enter pentru a închide."
 
-#: ui/app.slint:1680 ui/app.slint:2756
+#: ui/app.slint:1684 ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "minimal"
 msgstr "minim"
 
-#: ui/app.slint:1680 ui/app.slint:2756
+#: ui/app.slint:1684 ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "mid"
 msgstr "mediu"
 
-#: ui/app.slint:1680 ui/app.slint:2756
+#: ui/app.slint:1684 ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "full"
 msgstr "complet"
 
-#: ui/app.slint:1877
+#: ui/app.slint:1913
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Conectare la Wi-Fi"
 
-#: ui/app.slint:1878
+#: ui/app.slint:1914
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Alegeți o rețea și introduceți parola."
 
-#: ui/app.slint:1887 ui/app.slint:2368 ui/app.slint:2571
+#: ui/app.slint:1923 ui/app.slint:2447 ui/app.slint:2878
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Tastatură"
 
-#: ui/app.slint:1908
+#: ui/app.slint:1944
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Schimbă"
 
-#: ui/app.slint:1921
+#: ui/app.slint:1957
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Scanează"
 
-#: ui/app.slint:1979
+#: ui/app.slint:2015
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Deschisă"
 
-#: ui/app.slint:2040 ui/app.slint:2218
+#: ui/app.slint:2076 ui/app.slint:2254
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Parolă"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2044
+#: ui/app.slint:2080
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Parola pentru {}"
 
-#: ui/app.slint:2078
+#: ui/app.slint:2114
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Conectează  →"
 
-#: ui/app.slint:2092
+#: ui/app.slint:2128
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Omite deocamdată"
 
-#: ui/app.slint:2152
+#: ui/app.slint:2188
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Configurare rapidă"
 
-#: ui/app.slint:2154
+#: ui/app.slint:2190
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Creați contul și finalizați configurarea."
 
-#: ui/app.slint:2162
+#: ui/app.slint:2198
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Nume de utilizator"
 
-#: ui/app.slint:2163
+#: ui/app.slint:2199
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "nume de utilizator sau @github-user"
 
-#: ui/app.slint:2163
+#: ui/app.slint:2199
 msgctxt "AppWindow"
 msgid "username"
 msgstr "nume de utilizator"
 
-#: ui/app.slint:2164
+#: ui/app.slint:2200
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "Scrie un nume de utilizator pentru un cont local sau @utilizator pentru a importa profilul GitHub."
 
-#: ui/app.slint:2221
+#: ui/app.slint:2257
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Această parolă este și parola pentru root."
 
-#: ui/app.slint:2238
+#: ui/app.slint:2274
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Confirmare parolă"
 
-#: ui/app.slint:2243
+#: ui/app.slint:2279
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "Parolele nu coincid."
 
-#: ui/app.slint:2261
+#: ui/app.slint:2297 ui/app.slint:2776
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Personalizare"
 
-#: ui/app.slint:2274
+#: ui/app.slint:2307
+msgctxt "AppWindow"
+msgid "Dry run: the settings go to a file only."
+msgstr "Rulare de probă: setările se scriu doar într-un fișier."
+
+#: ui/app.slint:2317
+msgctxt "AppWindow"
+msgid "Set up  →"
+msgstr "Configurează  →"
+
+#: ui/app.slint:2332
+msgctxt "AppWindow"
+msgid "Choose your keyboard"
+msgstr "Alegeți tastatura"
+
+#: ui/app.slint:2332
+msgctxt "AppWindow"
+msgid "Region and keyboard"
+msgstr "Regiune și tastatură"
+
+#: ui/app.slint:2333
+msgctxt "AppWindow"
+msgid "You type the Wi-Fi password with this keyboard."
+msgstr "Cu această tastatură introduceți parola Wi-Fi."
+
+#: ui/app.slint:2413 ui/app.slint:2826
+msgctxt "AppWindow"
+msgid "Time zone"
+msgstr "Fus orar"
+
+#: ui/app.slint:2430 ui/app.slint:2840
+msgctxt "AppWindow"
+msgid "Language"
+msgstr "Limbă"
+
+#: ui/app.slint:2465
+msgctxt "AppWindow"
+msgid "Search a time zone"
+msgstr "Caută un fus orar"
+
+#: ui/app.slint:2482
+msgctxt "AppWindow"
+msgid "Search a language"
+msgstr "Caută o limbă"
+
+#: ui/app.slint:2499
+msgctxt "AppWindow"
+msgid "Search a keyboard"
+msgstr "Caută o tastatură"
+
+#: ui/app.slint:2528 ui/app.slint:2645 ui/app.slint:2740
+msgctxt "AppWindow"
+msgid "Cancel"
+msgstr "Anulează"
+
+#: ui/app.slint:2540 ui/app.slint:2657 ui/app.slint:2752 ui/app.slint:2962
+msgctxt "AppWindow"
+msgid "Done"
+msgstr "Gata"
+
+#: ui/app.slint:2592
+msgctxt "AppWindow"
+msgid "Choose a desktop"
+msgstr "Alegeți un desktop"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2593
+msgctxt "AppWindow"
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Alt desktop se descarcă în timpul instalării și înlocuiește {} la prima pornire."
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2593
+msgctxt "AppWindow"
+msgid "Another desktop downloads at setup and replaces {}."
+msgstr "Alt desktop se descarcă în timpul configurării și înlocuiește {}."
+
+#: ui/app.slint:2605 ui/app.slint:2722
+msgctxt "AppWindow"
+msgid "installed"
+msgstr "instalat"
+
+#: ui/app.slint:2620
+msgctxt "AppWindow"
+msgid "Packages"
+msgstr "Pachete"
+
+#: ui/app.slint:2709
+msgctxt "AppWindow"
+msgid "Choose a kernel"
+msgstr "Alegeți un kernel"
+
+#: ui/app.slint:2710
+msgctxt "AppWindow"
+msgid "Another kernel installs at the first start of the installed system."
+msgstr "Alt kernel se instalează la prima pornire a sistemului instalat."
+
+#: ui/app.slint:2710
+msgctxt "AppWindow"
+msgid "Another kernel installs at setup and starts at the next restart."
+msgstr "Alt kernel se instalează în timpul configurării și pornește la următoarea repornire."
+
+#: ui/app.slint:2784
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Nume complet"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2275 ui/app.slint:2293
+#: ui/app.slint:2785 ui/app.slint:2803
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "din {}"
 
-#: ui/app.slint:2292
+#: ui/app.slint:2802
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Utilizator local"
 
-#: ui/app.slint:2316 ui/app.slint:2537
-msgctxt "AppWindow"
-msgid "Time zone"
-msgstr "Fus orar"
-
-#: ui/app.slint:2330 ui/app.slint:2554
-msgctxt "AppWindow"
-msgid "Language"
-msgstr "Limbă"
-
-#: ui/app.slint:2347
+#: ui/app.slint:2857
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Shell"
 
-#: ui/app.slint:2383 ui/app.slint:3142
+#: ui/app.slint:2897 ui/app.slint:3354
 msgctxt "AppWindow"
 msgid "Desktop"
 msgstr "Desktop"
 
-#: ui/app.slint:2396
+#: ui/app.slint:2910 ui/app.slint:3368
+msgctxt "AppWindow"
+msgid "Kernel"
+msgstr "Kernel"
+
+#: ui/app.slint:2924
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Dezactivează autentificarea root cu parolă prin SSH"
 
-#: ui/app.slint:2398
+#: ui/app.slint:2926
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root se autentifică prin SSH doar cu o cheie: cheile SSH importate funcționează și pentru root."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2410
+#: ui/app.slint:2938
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
@@ -267,417 +364,350 @@ msgstr[0] "Importă {n} cheie SSH"
 msgstr[1] "Importă {n} chei SSH"
 msgstr[2] "Importă {n} de chei SSH"
 
-#: ui/app.slint:2420
+#: ui/app.slint:2948
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "Aplică armbian-dotfiles"
 
-#: ui/app.slint:2431
-msgctxt "AppWindow"
-msgid "Dry run: the settings go to a file only."
-msgstr "Rulare de probă: setările se scriu doar într-un fișier."
-
-#: ui/app.slint:2441
-msgctxt "AppWindow"
-msgid "Set up  →"
-msgstr "Configurează  →"
-
-#: ui/app.slint:2456
-msgctxt "AppWindow"
-msgid "Choose your keyboard"
-msgstr "Alegeți tastatura"
-
-#: ui/app.slint:2456
-msgctxt "AppWindow"
-msgid "Region and keyboard"
-msgstr "Regiune și tastatură"
-
-#: ui/app.slint:2457
-msgctxt "AppWindow"
-msgid "You type the Wi-Fi password with this keyboard."
-msgstr "Cu această tastatură introduceți parola Wi-Fi."
-
-#: ui/app.slint:2589
-msgctxt "AppWindow"
-msgid "Search a time zone"
-msgstr "Caută un fus orar"
-
-#: ui/app.slint:2606
-msgctxt "AppWindow"
-msgid "Search a language"
-msgstr "Caută o limbă"
-
-#: ui/app.slint:2623
-msgctxt "AppWindow"
-msgid "Search a keyboard"
-msgstr "Caută o tastatură"
-
-#: ui/app.slint:2652 ui/app.slint:2769
-msgctxt "AppWindow"
-msgid "Cancel"
-msgstr "Anulează"
-
-#: ui/app.slint:2664 ui/app.slint:2781
-msgctxt "AppWindow"
-msgid "Done"
-msgstr "Gata"
-
-#: ui/app.slint:2716
-msgctxt "AppWindow"
-msgid "Choose a desktop"
-msgstr "Alegeți un desktop"
-
-#. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2717
-msgctxt "AppWindow"
-msgid "Another desktop downloads during the install and replaces {} at the first start."
-msgstr "Alt desktop se descarcă în timpul instalării și înlocuiește {} la prima pornire."
-
-#. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2717
-msgctxt "AppWindow"
-msgid "Another desktop downloads at setup and replaces {}."
-msgstr "Alt desktop se descarcă în timpul configurării și înlocuiește {}."
-
-#: ui/app.slint:2729
-msgctxt "AppWindow"
-msgid "installed"
-msgstr "instalat"
-
-#: ui/app.slint:2744
-msgctxt "AppWindow"
-msgid "Packages"
-msgstr "Pachete"
-
-#: ui/app.slint:2853
+#: ui/app.slint:3038
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Închide"
 
-#: ui/app.slint:2866
+#: ui/app.slint:3052
+msgctxt "AppWindow"
+msgid "Later"
+msgstr "Mai târziu"
+
+#: ui/app.slint:3064
+msgctxt "AppWindow"
+msgid "Restart now"
+msgstr "Repornește acum"
+
+#: ui/app.slint:3078
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Continuă în mod text"
 
-#: ui/app.slint:2939
+#: ui/app.slint:3151
 msgctxt "AppWindow"
 msgid "Install to another drive?"
 msgstr "Instalați pe altă unitate?"
 
-#: ui/app.slint:2940
+#: ui/app.slint:3152
 msgctxt "AppWindow"
 msgid "Install next to Windows?"
 msgstr "Instalați lângă Windows?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2941
+#: ui/app.slint:3153
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "Ștergeți {}?"
 
-#: ui/app.slint:2942
+#: ui/app.slint:3154
 msgctxt "AppWindow"
 msgid "Preparing the install"
 msgstr "Se pregătește instalarea"
 
-#: ui/app.slint:2942
+#: ui/app.slint:3154
 msgctxt "AppWindow"
 msgid "Preparing the copy"
 msgstr "Se pregătește copia"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2943
+#: ui/app.slint:3155
 msgctxt "AppWindow"
 msgid "Installing to {}"
 msgstr "Se instalează pe {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2943
+#: ui/app.slint:3155
 msgctxt "AppWindow"
 msgid "Copying to {}"
 msgstr "Se copiază pe {}"
 
-#: ui/app.slint:2944
+#: ui/app.slint:3156
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "Instalare finalizată"
 
-#: ui/app.slint:2944
+#: ui/app.slint:3156
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "Copiere finalizată"
 
-#: ui/app.slint:2945
+#: ui/app.slint:3157
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "Alegeți de unde rulează acest sistem."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2946
+#: ui/app.slint:3158
 msgctxt "AppWindow"
 msgid "Own partition on {}. Windows and its files stay."
 msgstr "Partiție proprie pe {}. Windows și fișierele rămân."
 
-#: ui/app.slint:2947
+#: ui/app.slint:3159
 msgctxt "AppWindow"
 msgid "New partitions. Advanced: file system, encryption."
 msgstr "Partiții noi. Avansat: sistem de fișiere, criptare."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2948
+#: ui/app.slint:3160
 msgctxt "AppWindow"
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Instalarea creează partiții noi cu un sistem de fișiere {}. Pentru criptare sau alt sistem de fișiere, folosiți armbian-install."
 
-#: ui/app.slint:2949
+#: ui/app.slint:3161
 msgctxt "AppWindow"
 msgid "Copies this system as it is. Advanced: a new install."
 msgstr "Copiază sistemul așa cum este. Avansat: instalare nouă."
 
-#: ui/app.slint:2950
+#: ui/app.slint:3162
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Copia este acest sistem așa cum este. Pentru partiții, criptare sau sistem de fișiere proprii, continuați să folosiți acest mediu și rulați mai târziu armbian-install."
 
-#: ui/app.slint:2951
+#: ui/app.slint:3163
 msgctxt "AppWindow"
 msgid "Making Windows smaller. This can take some minutes. Do not power off."
 msgstr "Se micșorează Windows. Poate dura câteva minute. Nu opriți calculatorul."
 
-#: ui/app.slint:2952
+#: ui/app.slint:3164
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Se verifică unitățile și se salvează fișierele deschise. Nu opriți calculatorul."
 
-#: ui/app.slint:2953
+#: ui/app.slint:3165
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Nu opriți calculatorul."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2954
+#: ui/app.slint:3166
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again. In the boot menu, choose Armbian or Windows."
 msgstr "Instalarea a durat {} s. Opriți calculatorul, scoateți mediul de instalare, apoi porniți-l din nou. În meniul de pornire, alegeți Armbian sau Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2955
+#: ui/app.slint:3167
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Instalarea a durat {} s. Opriți calculatorul, scoateți mediul de instalare, apoi porniți din nou calculatorul."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2956
+#: ui/app.slint:3168
 msgctxt "AppWindow"
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Copierea a durat {} s. Opriți calculatorul, scoateți mediul de instalare, apoi porniți din nou calculatorul."
 
-#: ui/app.slint:2968
+#: ui/app.slint:3180
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Încercați fără instalare"
 
-#: ui/app.slint:2968
+#: ui/app.slint:3180
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Continuați de pe acest mediu"
 
-#: ui/app.slint:2969
+#: ui/app.slint:3181
 msgctxt "AppWindow"
 msgid "Install next to Windows on"
 msgstr "Instalare lângă Windows pe"
 
-#: ui/app.slint:2970
+#: ui/app.slint:3182
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "Instalează acest sistem pe"
 
-#: ui/app.slint:2970
+#: ui/app.slint:3182
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Copiați acest sistem pe"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2990
+#: ui/app.slint:3202
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Toate partițiile și toate datele de pe {} se vor pierde."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2995 ui/app.slint:3042
+#: ui/app.slint:3207 ui/app.slint:3254
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Ștergeți toate datele de pe {}"
 
-#: ui/app.slint:3004
+#: ui/app.slint:3216
 msgctxt "AppWindow"
 msgid "Write u-boot to the SPI flash"
 msgstr "Scrieți u-boot în flash-ul SPI"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3005
+#: ui/app.slint:3217
 msgctxt "AppWindow"
 msgid "The board starts from {} only this way. It replaces the bootloader in SPI."
 msgstr "Placa pornește de pe {} doar așa. Înlocuiește bootloader-ul din SPI."
 
-#: ui/app.slint:3023
+#: ui/app.slint:3235
 msgctxt "AppWindow"
 msgid "New partition"
 msgstr "Partiție nouă"
 
-#: ui/app.slint:3023
+#: ui/app.slint:3235
 msgctxt "AppWindow"
 msgid "Replace the Linux on"
 msgstr "Înlocuiți Linuxul de pe"
 
-#: ui/app.slint:3024
+#: ui/app.slint:3236
 msgctxt "AppWindow"
 msgid "Free space first, then space from Windows"
 msgstr "Întâi spațiul liber, apoi spațiu de la Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3037
+#: ui/app.slint:3249
 msgctxt "AppWindow"
 msgid "{} is too small for Armbian."
 msgstr "{} este prea mic pentru Armbian."
 
-#: ui/app.slint:3043
+#: ui/app.slint:3255
 msgctxt "AppWindow"
 msgid "Windows does not change."
 msgstr "Windows nu se schimbă."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3056
+#: ui/app.slint:3268
 msgctxt "AppWindow"
 msgid "Size for Armbian: {} GiB"
 msgstr "Dimensiune pentru Armbian: {} GiB"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3071
+#: ui/app.slint:3283
 msgctxt "AppWindow"
 msgid "Windows gets {} GiB smaller."
 msgstr "Windows devine mai mic cu {} GiB."
 
-#: ui/app.slint:3072
+#: ui/app.slint:3284
 msgctxt "AppWindow"
 msgid "Only free space is used. Windows does not change."
 msgstr "Se folosește doar spațiul liber. Windows nu se schimbă."
 
-#: ui/app.slint:3079
+#: ui/app.slint:3291
 msgctxt "AppWindow"
 msgid "There is not enough free space for Armbian, and Windows cannot get smaller."
 msgstr "Nu există suficient spațiu liber pentru Armbian, iar Windows nu poate fi micșorat."
 
-#: ui/app.slint:3091
+#: ui/app.slint:3303
 msgctxt "AppWindow"
 msgid "Back up first: a power cut can damage Windows."
 msgstr "Faceți întâi o copie: o pană de curent poate deteriora Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3096
+#: ui/app.slint:3308
 msgctxt "AppWindow"
 msgid "Make Windows smaller on {}"
 msgstr "Micșorați Windows pe {}"
 
-#: ui/app.slint:3109
+#: ui/app.slint:3321
 msgctxt "AppWindow"
 msgid "Advanced"
 msgstr "Avansat"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3110
+#: ui/app.slint:3322
 msgctxt "AppWindow"
 msgid "{} · encrypted"
 msgstr "{} · criptat"
 
-#: ui/app.slint:3119
+#: ui/app.slint:3331
 msgctxt "AppWindow"
 msgid "File system"
 msgstr "Sistem de fișiere"
 
-#: ui/app.slint:3154
+#: ui/app.slint:3380
 msgctxt "AppWindow"
 msgid "Encrypt Armbian"
 msgstr "Criptați Armbian"
 
-#: ui/app.slint:3155
+#: ui/app.slint:3381
 msgctxt "AppWindow"
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "O frază de acces deblochează Armbian la fiecare pornire."
 
-#: ui/app.slint:3168
+#: ui/app.slint:3394
 msgctxt "AppWindow"
 msgid "Passphrase"
 msgstr "Frază de acces"
 
-#: ui/app.slint:3183
+#: ui/app.slint:3409
 msgctxt "AppWindow"
 msgid "Confirm passphrase"
 msgstr "Confirmați fraza de acces"
 
-#: ui/app.slint:3187
+#: ui/app.slint:3413
 msgctxt "AppWindow"
 msgid "The passphrases are not the same."
 msgstr "Frazele de acces nu sunt la fel."
 
-#: ui/app.slint:3199
+#: ui/app.slint:3425
 msgctxt "AppWindow"
 msgid "No passphrase: unlocks itself, no protection if stolen."
 msgstr "Fără frază: se deblochează singur, fără protecție la furt."
 
-#: ui/app.slint:3222
+#: ui/app.slint:3448
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Pornește fără instalare"
 
-#: ui/app.slint:3222
+#: ui/app.slint:3448
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Păstrează acest mediu și pornește"
 
-#: ui/app.slint:3223
+#: ui/app.slint:3449
 msgctxt "AppWindow"
 msgid "Install next to Windows"
 msgstr "Instalare lângă Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3224
+#: ui/app.slint:3450
 msgctxt "AppWindow"
 msgid "Install to {}"
 msgstr "Instalează pe {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3224
+#: ui/app.slint:3450
 msgctxt "AppWindow"
 msgid "Copy to {}"
 msgstr "Copiază pe {}"
 
-#: ui/app.slint:3225
+#: ui/app.slint:3451
 msgctxt "AppWindow"
 msgid "Install"
 msgstr "Instalare"
 
-#: ui/app.slint:3226
+#: ui/app.slint:3452
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Șterge și instalează"
 
-#: ui/app.slint:3226
+#: ui/app.slint:3452
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Ștergere și copiere"
 
-#: ui/app.slint:3227
+#: ui/app.slint:3453
 msgctxt "AppWindow"
 msgid "Powering off"
 msgstr "Se oprește"
 
-#: ui/app.slint:3228
+#: ui/app.slint:3454
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Oprire"
 
-#: ui/app.slint:3242
+#: ui/app.slint:3468
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Înapoi"
@@ -802,81 +832,90 @@ msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}.
 msgstr "GitHub a adăugat cheia \"{}\" pentru autentificare, dar nu pentru semnare (HTTP {}): {}. Șterge cheia din setările GitHub."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:268
+#: src/main.rs:295
 msgid "Signed in as {}. Commits use {}."
 msgstr "Autentificat ca {}. Commiturile folosesc {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:303 src/tui.rs:1573 src/tui.rs:1705
+#: src/main.rs:330 src/tui.rs:1628 src/tui.rs:1760
 msgid "GitHub setup skipped: {}"
 msgstr "Configurarea GitHub omisă: {}"
 
-#: src/main.rs:376 src/tui.rs:1014
+#: src/main.rs:355 src/tui.rs:2134
+msgid "The new kernel starts after a restart."
+msgstr "Noul kernel pornește după o repornire."
+
+#: src/main.rs:414 src/tui.rs:1027
 msgid "Changes are lost at power-off."
 msgstr "Modificările se pierd la oprire."
 
-#: src/main.rs:439
+#: src/main.rs:477
 msgid "as is"
 msgstr "așa cum este"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:486
+#: src/main.rs:526
 msgid "The desktop choice cannot be saved: {}"
 msgstr "Alegerea desktopului nu poate fi salvată: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:518
+#: src/main.rs:535 src/tui.rs:1091
+msgid "The kernel choice cannot be saved: {}"
+msgstr "Alegerea kernelului nu poate fi salvată: {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:566
 msgid "The install failed: {}"
 msgstr "Instalarea a eșuat: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:518 src/tui.rs:1041
+#: src/main.rs:566 src/tui.rs:1054
 msgid "The copy failed: {}"
 msgstr "Copierea a eșuat: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:545
+#: src/main.rs:593
 msgid "Cannot save the answers: {}"
 msgstr "Nu se pot salva răspunsurile: {}"
 
-#: src/main.rs:590 src/tui.rs:869
+#: src/main.rs:644 src/tui.rs:876
 msgid "Searching for networks"
 msgstr "Se caută rețele"
 
-#: src/main.rs:617 src/tui.rs:898
+#: src/main.rs:674 src/tui.rs:905
 msgid "No networks found."
 msgstr "Nu s-a găsit nicio rețea."
 
-#: src/main.rs:1275 src/tui.rs:1467
+#: src/main.rs:1391 src/tui.rs:1522
 msgid "Enter the password of the network."
 msgstr "Introduceți parola rețelei."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1280 src/tui.rs:1472 src/tui.rs:1692
+#: src/main.rs:1396 src/tui.rs:1527 src/tui.rs:1747
 msgid "Connecting to {}"
 msgstr "Conectare la {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1372 src/tui.rs:1535
+#: src/main.rs:1488 src/tui.rs:1590
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Nu se face într-o rulare de probă: adăugarea unei chei SSH a acestui dispozitiv la contul GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1375 src/tui.rs:1532
+#: src/main.rs:1491 src/tui.rs:1587
 msgid "Dry run. Written to {}:"
 msgstr "Rulare de probă. Scris în {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1376 src/main.rs:1380 src/tui.rs:1539 src/tui.rs:1550 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1492 src/main.rs:1496 src/tui.rs:1594 src/tui.rs:1605 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nu se poate scrie {}: {}"
 
-#: src/main.rs:1494 src/tui.rs:1848
+#: src/main.rs:1614 src/tui.rs:1913
 msgid "Checking the network"
 msgstr "Se verifică rețeaua"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2259
+#: src/tui.rs:2341
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} cheie de la {} · utilizator {}"
@@ -884,356 +923,380 @@ msgstr[1] "{n} chei de la {} · utilizator {}"
 msgstr[2] "{n} de chei de la {} · utilizator {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:484
+#: src/tui.rs:491
 msgid "The setup continues on {}."
 msgstr "Configurarea continuă pe {}."
 
-#: src/tui.rs:1088
+#: src/tui.rs:1108
 msgid "Type yes to erase the drive."
 msgstr "Tastați yes pentru a șterge unitatea."
 
-#: src/tui.rs:1262 src/wizard.rs:1176
+#: src/tui.rs:1299 src/wizard.rs:1319
 msgid "Enter a password."
 msgstr "Introduceți o parolă."
 
-#: src/tui.rs:1285 src/tui.rs:1661
+#: src/tui.rs:1320 src/tui.rs:1716
 msgid "the passwords do not match"
 msgstr "parolele nu se potrivesc"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1498
+#: src/tui.rs:1553
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Nu se poate încărca aspectul de tastatură {}. Tastatura rămâne neschimbată."
 
-#: src/tui.rs:1699 src/wizard.rs:560
+#: src/tui.rs:1754 src/wizard.rs:647
 msgid "Setting the language"
 msgstr "Se setează limba"
 
-#: src/tui.rs:1757 src/tui.rs:1759 src/tui.rs:1770
+#: src/tui.rs:1819 src/tui.rs:1821 src/tui.rs:1832 src/tui.rs:1833
 msgid "next"
 msgstr "următorul"
 
-#: src/tui.rs:1757 src/tui.rs:1768 src/tui.rs:1770 src/tui.rs:1771 src/tui.rs:1772 src/tui.rs:1773 src/tui.rs:1774 src/tui.rs:1782 src/tui.rs:1788
+#: src/tui.rs:1819 src/tui.rs:1830 src/tui.rs:1832 src/tui.rs:1833 src/tui.rs:1834 src/tui.rs:1835 src/tui.rs:1836 src/tui.rs:1837 src/tui.rs:1838 src/tui.rs:1846 src/tui.rs:1853
 msgid "back"
 msgstr "înapoi"
 
-#: src/tui.rs:1757
+#: src/tui.rs:1819
 msgid "quit"
 msgstr "ieșire"
 
-#: src/tui.rs:1759
+#: src/tui.rs:1821
 msgid "customize"
 msgstr "personalizează"
 
-#: src/tui.rs:1761
+#: src/tui.rs:1823
 msgid "sign in to GitHub"
 msgstr "autentificare la GitHub"
 
-#: src/tui.rs:1768
+#: src/tui.rs:1830
 msgid "try again"
 msgstr "încearcă din nou"
 
-#: src/tui.rs:1769
+#: src/tui.rs:1831
 msgid "cancel"
 msgstr "anulează"
 
-#: src/tui.rs:1771 src/tui.rs:1785
+#: src/tui.rs:1834 src/tui.rs:1835 src/tui.rs:1850
 msgid "finish"
 msgstr "finalizează"
 
-#: src/tui.rs:1772 src/tui.rs:1773 src/tui.rs:1776 src/tui.rs:1787
-msgid "choose"
-msgstr "alege"
-
-#: src/tui.rs:1772
+#: src/tui.rs:1835 src/tui.rs:1836
 msgid "change"
 msgstr "schimbă"
 
-#: src/tui.rs:1773 src/tui.rs:1787
+#: src/tui.rs:1836 src/tui.rs:1837 src/tui.rs:1840 src/tui.rs:1852
+msgid "choose"
+msgstr "alege"
+
+#: src/tui.rs:1837 src/tui.rs:1852
 msgid "select"
 msgstr "selectează"
 
-#: src/tui.rs:1774
+#: src/tui.rs:1838
 msgid "save"
 msgstr "salvează"
 
-#: src/tui.rs:1777 src/tui.rs:1782
+#: src/tui.rs:1841 src/tui.rs:1846
 msgid "connect"
 msgstr "conectează"
 
-#: src/tui.rs:1778
+#: src/tui.rs:1842
 msgid "scan"
 msgstr "caută"
 
-#: src/tui.rs:1779 src/tui.rs:1942 src/tui.rs:2288
+#: src/tui.rs:1843 src/tui.rs:2020 src/tui.rs:2370
 msgid "keyboard"
 msgstr "tastatură"
 
-#: src/tui.rs:1780
+#: src/tui.rs:1844
 msgid "skip"
 msgstr "omite"
 
-#: src/tui.rs:1783
+#: src/tui.rs:1847
 msgid "text setup"
 msgstr "mod text"
 
-#: src/tui.rs:1784
+#: src/tui.rs:1848
+msgid "restart now"
+msgstr "repornește acum"
+
+#: src/tui.rs:1848
+msgid "later"
+msgstr "mai târziu"
+
+#: src/tui.rs:1849
 msgid "login"
 msgstr "autentificare"
 
-#: src/tui.rs:1788
+#: src/tui.rs:1853
 msgid "erase and install"
 msgstr "șterge și instalează"
 
-#: src/tui.rs:1788
+#: src/tui.rs:1853
 msgid "erase and copy"
 msgstr "ștergere și copiere"
 
-#: src/tui.rs:1790
+#: src/tui.rs:1855
 msgid "power off"
 msgstr "oprire"
 
-#: src/tui.rs:1860
+#: src/tui.rs:1925
 msgid "Welcome to Armbian."
 msgstr "Bine ai venit în Armbian."
 
-#: src/tui.rs:1864
+#: src/tui.rs:1929
 msgid "@name"
 msgstr "@nume"
 
-#: src/tui.rs:1865
+#: src/tui.rs:1930
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Creează un cont nou – sau scrie @nume și îți caut contul GitHub."
 
-#: src/tui.rs:1878
+#: src/tui.rs:1943
 msgid "username"
 msgstr "nume de utilizator"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1886 src/tui.rs:2006
+#: src/tui.rs:1951 src/tui.rs:2084
 msgid "password for {}"
 msgstr "parola pentru {}"
 
-#: src/tui.rs:1889
+#: src/tui.rs:1954
 msgid "also for root"
 msgstr "și pentru root"
 
-#: src/tui.rs:1893
+#: src/tui.rs:1958
 msgid "repeat the password"
 msgstr "repetă parola"
 
-#: src/tui.rs:1931 src/tui.rs:2289
+#: src/tui.rs:1966
+msgid "kernel"
+msgstr "kernel"
+
+#: src/tui.rs:1968
+msgid "installed"
+msgstr "instalat"
+
+#: src/tui.rs:1974
+msgid "Another kernel installs at the first start of the installed system."
+msgstr "Alt kernel se instalează la prima pornire a sistemului instalat."
+
+#: src/tui.rs:1974
+msgid "Another kernel installs at setup and starts at the next restart."
+msgstr "Alt kernel se instalează în timpul configurării și pornește la următoarea repornire."
+
+#: src/tui.rs:2009 src/tui.rs:2371
 msgid "name"
 msgstr "nume complet"
 
-#: src/tui.rs:1932 src/tui.rs:2290
+#: src/tui.rs:2010 src/tui.rs:2372
 msgid "local username"
 msgstr "nume de utilizator local"
 
-#: src/tui.rs:1942 src/tui.rs:2287
+#: src/tui.rs:2020 src/tui.rs:2369
 msgid "time zone"
 msgstr "fus orar"
 
-#: src/tui.rs:1942 src/tui.rs:2286
+#: src/tui.rs:2020 src/tui.rs:2368
 msgid "language"
 msgstr "limbă"
 
-#: src/tui.rs:1942 src/tui.rs:2295
+#: src/tui.rs:2020 src/tui.rs:2377
 msgid "desktop"
 msgstr "desktop"
 
-#: src/tui.rs:1955
+#: src/tui.rs:2033
 msgid "Nothing found."
 msgstr "Niciun rezultat."
 
-#: src/tui.rs:1978
+#: src/tui.rs:2056
 msgid "Wi-Fi network"
 msgstr "rețea Wi-Fi"
 
-#: src/tui.rs:1991 src/tui.rs:1992
+#: src/tui.rs:2069 src/tui.rs:2070
 msgid "open"
 msgstr "deschisă"
 
-#: src/tui.rs:2016
+#: src/tui.rs:2094
 msgid "Setup failed"
 msgstr "Configurarea a eșuat"
 
-#: src/tui.rs:2023
+#: src/tui.rs:2101
 msgid "setting up"
 msgstr "se configurează"
 
-#: src/tui.rs:2039
+#: src/tui.rs:2117
 msgid "ready"
 msgstr "gata"
 
-#: src/tui.rs:2052
+#: src/tui.rs:2130
 msgid "Dry run: nothing changed."
 msgstr "Simulare: nu s-a schimbat nimic."
 
-#: src/tui.rs:2067
+#: src/tui.rs:2149
 msgid "install to another drive?"
 msgstr "instalați pe altă unitate?"
 
-#: src/tui.rs:2069
+#: src/tui.rs:2151
 msgid "Choose where this system runs."
 msgstr "Alegeți de unde rulează acest sistem."
 
-#: src/tui.rs:2075
+#: src/tui.rs:2157
 msgid "try without installing"
 msgstr "încercați fără instalare"
 
-#: src/tui.rs:2076
+#: src/tui.rs:2158
 msgid "keep running from this media"
 msgstr "continuați de pe acest mediu"
 
-#: src/tui.rs:2077
+#: src/tui.rs:2159
 msgid "install to"
 msgstr "instalează pe"
 
-#: src/tui.rs:2078
+#: src/tui.rs:2160
 msgid "copy to"
 msgstr "copiați pe"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2104
+#: src/tui.rs:2186
 msgid "All partitions and all data on {} are lost."
 msgstr "Toate partițiile și toate datele de pe {} se vor pierde."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2108
+#: src/tui.rs:2190
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Instalarea creează partiții noi cu un sistem de fișiere {}. Pentru criptare sau alt sistem de fișiere, folosiți armbian-install."
 
-#: src/tui.rs:2110
+#: src/tui.rs:2192
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Copia este acest sistem așa cum este. Pentru partiții, criptare sau sistem de fișiere proprii, continuați să folosiți acest mediu și rulați mai târziu armbian-install."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2114
+#: src/tui.rs:2196
 msgid "type yes to erase {}"
 msgstr "tastați yes pentru a șterge {}"
 
-#: src/tui.rs:2124
+#: src/tui.rs:2206
 msgid "install complete"
 msgstr "instalare finalizată"
 
-#: src/tui.rs:2125
+#: src/tui.rs:2207
 msgid "copy complete"
 msgstr "copiere finalizată"
 
-#: src/tui.rs:2126
+#: src/tui.rs:2208
 msgid "preparing the install"
 msgstr "se pregătește instalarea"
 
-#: src/tui.rs:2127
+#: src/tui.rs:2209
 msgid "preparing the copy"
 msgstr "se pregătește copia"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2128
+#: src/tui.rs:2210
 msgid "installing to {}"
 msgstr "se instalează pe {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2129
+#: src/tui.rs:2211
 msgid "copying to {}"
 msgstr "se copiază pe {}"
 
-#: src/tui.rs:2146
+#: src/tui.rs:2228
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Se verifică unitățile și se salvează fișierele deschise. Nu opriți calculatorul."
 
-#: src/tui.rs:2148
+#: src/tui.rs:2230
 msgid "Do not power off."
 msgstr "Nu opriți calculatorul."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2150
+#: src/tui.rs:2232
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Instalarea a durat {} s. Opriți calculatorul, scoateți mediul de instalare, apoi porniți din nou calculatorul."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2150
+#: src/tui.rs:2232
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Copierea a durat {} s. Opriți calculatorul, scoateți mediul de instalare, apoi porniți din nou calculatorul."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2165
+#: src/tui.rs:2247
 msgid "sign in to GitHub as {}"
 msgstr "autentificare la GitHub ca {}"
 
-#: src/tui.rs:2174
+#: src/tui.rs:2256
 msgid "Asking GitHub for a code"
 msgstr "Se cere un cod de la GitHub"
 
-#: src/tui.rs:2181
+#: src/tui.rs:2263
 msgid "On a phone or a computer, open"
 msgstr "Pe un telefon sau un calculator, deschide"
 
-#: src/tui.rs:2183
+#: src/tui.rs:2265
 msgid "and enter the code"
 msgstr "și introdu codul"
 
-#: src/tui.rs:2187
+#: src/tui.rs:2269
 msgid "Waiting for GitHub"
 msgstr "Se așteaptă GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2253
+#: src/tui.rs:2335
 msgid "signed in to GitHub as {} · user {}"
 msgstr "autentificat la GitHub ca {} · utilizator {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2261
+#: src/tui.rs:2343
 msgid "found on {} · user {}"
 msgstr "găsit pe {} · utilizator {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2272
+#: src/tui.rs:2354
 msgid "enter looks up the account on {}"
 msgstr "enter caută contul pe {}"
 
-#: src/tui.rs:2277
+#: src/tui.rs:2359
 msgid "only lowercase letters, digits, - and _"
 msgstr "doar litere mici, cifre, - și _"
 
-#: src/tui.rs:2280
+#: src/tui.rs:2362
 msgid "e.g. linus · @torvalds"
 msgstr "ex. linus · @torvalds"
 
-#: src/tui.rs:2285
+#: src/tui.rs:2367
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2291
+#: src/tui.rs:2373
 msgid "SSH keys"
 msgstr "chei SSH"
 
-#: src/tui.rs:2292
+#: src/tui.rs:2374
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2293
+#: src/tui.rs:2375
 msgid "disable root SSH password"
 msgstr "dezactivează parola SSH pentru root"
 
-#: src/tui.rs:2294
+#: src/tui.rs:2376
 msgid "push from this device"
 msgstr "push de pe acest dispozitiv"
 
-#: src/tui.rs:2296
+#: src/tui.rs:2378
 msgid "packages"
 msgstr "pachete"
 
-#: src/tui.rs:2302
+#: src/tui.rs:2384
 msgid "yes"
 msgstr "da"
 
-#: src/tui.rs:2302
+#: src/tui.rs:2384
 msgid "no"
 msgstr "nu"
 
-#: src/tui.rs:2324
+#: src/tui.rs:2406
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminalul este prea mic: minimum 60x16."
 
@@ -1245,114 +1308,134 @@ msgstr "Rețeaua fără fir este oprită: porniți-o din comutatorul sau tasta d
 msgid "Cannot connect: wrong password, or the network is out of range."
 msgstr "Nu se poate conecta: parolă greșită sau rețeaua este în afara razei."
 
-#: src/wizard.rs:140
+#: src/wizard.rs:149
+msgid "Older kernel, for hardware that needs it"
+msgstr "Kernel mai vechi, pentru hardware care are nevoie de el"
+
+#: src/wizard.rs:150
+msgid "Kernel of the board maker"
+msgstr "Kernelul producătorului plăcii"
+
+#: src/wizard.rs:151
+msgid "Recommended kernel"
+msgstr "Kernel recomandat"
+
+#: src/wizard.rs:152
+msgid "Newest kernel, less tested"
+msgstr "Cel mai nou kernel, mai puțin testat"
+
+#: src/wizard.rs:217
 msgid "minimal"
 msgstr "minim"
 
-#: src/wizard.rs:141
+#: src/wizard.rs:218
 msgid "mid"
 msgstr "mediu"
 
-#: src/wizard.rs:142
+#: src/wizard.rs:219
 msgid "full"
 msgstr "complet"
 
-#: src/wizard.rs:247 src/wizard.rs:254
+#: src/wizard.rs:324 src/wizard.rs:331
 msgid "The code expired. Sign in again."
 msgstr "Codul a expirat. Autentifică-te din nou."
 
-#: src/wizard.rs:253
+#: src/wizard.rs:330
 msgid "The sign-in was cancelled on GitHub."
 msgstr "Autentificarea a fost anulată pe GitHub."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:255
+#: src/wizard.rs:332
 msgid "GitHub sign-in failed: {}"
 msgstr "Autentificarea GitHub a eșuat: {}"
 
-#: src/wizard.rs:274
+#: src/wizard.rs:351
 msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
 msgstr "Nume de utilizator: începeți cu o literă mică. Folosiți doar a-z, 0-9, - și _."
 
-#: src/wizard.rs:277
+#: src/wizard.rs:354
 msgid "This username exists already."
 msgstr "Acest nume de utilizator există deja."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:412
+#: src/wizard.rs:490
 msgid "Cannot start {}: {}"
 msgstr "Nu se poate porni {}: {}"
 
-#: src/wizard.rs:554
+#: src/wizard.rs:640
 msgid "Switching the desktop"
 msgstr "Se schimbă desktopul"
 
-#: src/wizard.rs:555
+#: src/wizard.rs:641
+msgid "Switching the kernel"
+msgstr "Se schimbă kernelul"
+
+#: src/wizard.rs:642
 msgid "Waiting for the system to start"
 msgstr "Se așteaptă pornirea sistemului"
 
-#: src/wizard.rs:556
+#: src/wizard.rs:643
 msgid "Waiting for the network"
 msgstr "Se așteaptă rețeaua"
 
-#: src/wizard.rs:557
+#: src/wizard.rs:644
 msgid "Setting the shell"
 msgstr "Se setează shell-ul"
 
-#: src/wizard.rs:558
+#: src/wizard.rs:645
 msgid "Account created"
 msgstr "Cont creat"
 
-#: src/wizard.rs:559
+#: src/wizard.rs:646
 msgid "Setting the time zone"
 msgstr "Se setează fusul orar"
 
-#: src/wizard.rs:561
+#: src/wizard.rs:648
 msgid "Setting the keyboard"
 msgstr "Se setează tastatura"
 
-#: src/wizard.rs:562
+#: src/wizard.rs:649
 msgid "Applying dotfiles"
 msgstr "Se aplică dotfiles"
 
-#: src/wizard.rs:563
+#: src/wizard.rs:650
 msgid "Starting the desktop"
 msgstr "Se pornește desktopul"
 
-#: src/wizard.rs:939
+#: src/wizard.rs:1082
 msgid "A git account needs a network connection"
 msgstr "Un cont git necesită o conexiune la rețea"
 
-#: src/wizard.rs:939
+#: src/wizard.rs:1082
 msgid "Remove the @ to create a local account."
 msgstr "Eliminați @ pentru a crea un cont local."
 
-#: src/wizard.rs:944
+#: src/wizard.rs:1087
 msgid "Type your GitHub username"
 msgstr "Introduceți numele de utilizator GitHub"
 
-#: src/wizard.rs:944
+#: src/wizard.rs:1087
 msgid "For another server: @user@server"
 msgstr "Pentru alt server: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:962
+#: src/wizard.rs:1105
 msgid "Looking up {} on {}"
 msgstr "Se caută {} pe {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:1130
+#: src/wizard.rs:1273
 msgid "You signed in as {}, not as {}. Sign in again."
 msgstr "Te-ai autentificat ca {}, nu ca {}. Autentifică-te din nou."
 
-#: src/wizard.rs:1160
+#: src/wizard.rs:1303
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Așteptați contul git sau eliminați @ pentru un cont local."
 
-#: src/wizard.rs:1173
+#: src/wizard.rs:1316
 msgid "Finish the GitHub sign-in, or cancel it."
 msgstr "Finalizați conectarea la GitHub sau anulați-o."
 
-#: src/wizard.rs:1179
+#: src/wizard.rs:1322
 msgid "The passwords are not the same."
 msgstr "Parolele nu coincid."
