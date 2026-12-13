@@ -5,7 +5,7 @@ method: build
 # start (armbian-desktop-switch, armbian/build#11828). Local source and
 # packaging in build/armbian-desktopswitch-gui/.
 # Rust 1.85 or newer: not bookworm and jammy. noble uses rustc-1.85.
-version: 0.1.0
+version: 0.1.1
 releases:
 - trixie
 - forky

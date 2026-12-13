@@ -130,7 +130,7 @@ dependencies = [
 
 [[package]]
 name = "armbian-desktopswitch-gui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde_json",
  "slint",
@@ -1606,8 +1606,6 @@ dependencies = [
 [[package]]
 name = "i-slint-backend-winit"
 version = "1.13.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba2a1f40bf70d4dfc5e7009673da72730ec32b4af680654975c6b39908bcd739"
 dependencies = [
  "bytemuck",
  "cfg-if",

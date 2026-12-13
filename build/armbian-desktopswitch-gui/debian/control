@@ -3,6 +3,8 @@ Section: admin
 Priority: optional
 Maintainer: Armbian <info@armbian.com>
 Build-Depends: debhelper-compat (= 13),
+ ca-certificates,
+ curl,
  cargo (>= 1.85) | cargo-1.85,
  rustc (>= 1.85) | rustc-1.85,
  pkgconf,

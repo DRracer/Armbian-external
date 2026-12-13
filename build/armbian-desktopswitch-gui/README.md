@@ -14,7 +14,10 @@ Needs `armbian-desktop-switch` with `--request` (armbian/build#11828) and `modul
 
 ## Build
 
+Cargo uses a patched copy of `i-slint-backend-winit` in `target/`. Make it first:
+
 ```sh
+make -f debian/rules override_dh_auto_configure
 cargo build --release
 cargo test --release
 ```

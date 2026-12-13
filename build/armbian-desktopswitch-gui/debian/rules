@@ -6,9 +6,21 @@ export CARGO_HOME = $(CURDIR)/debian/cargo-home
 export CARGO_TARGET_DIR = $(CURDIR)/target
 export PATH := $(if $(wildcard /usr/lib/rust-1.85/bin),/usr/lib/rust-1.85/bin:)$(PATH)
 PKG = debian/armbian-desktopswitch-gui
+SLINT_BACKEND = target/i-slint-backend-winit
 
 %:
 	dh $@
+
+override_dh_auto_configure:
+	# Patch a private copy. Keep the shared Cargo registry unchanged.
+	mkdir -p target
+	curl --fail --location --retry 3 --output $(SLINT_BACKEND).crate \
+		https://static.crates.io/crates/i-slint-backend-winit/i-slint-backend-winit-1.13.1.crate
+	echo 'ba2a1f40bf70d4dfc5e7009673da72730ec32b4af680654975c6b39908bcd739  $(SLINT_BACKEND).crate' | sha256sum --check
+	rm -rf $(SLINT_BACKEND)
+	mkdir -p $(SLINT_BACKEND)
+	tar -xzf $(SLINT_BACKEND).crate --strip-components=1 -C $(SLINT_BACKEND)
+	patch --batch --forward --fuzz=0 -p1 -d $(SLINT_BACKEND) < debian/slint-winit-present-notify.patch
 
 override_dh_auto_build:
 	cargo build --release --locked

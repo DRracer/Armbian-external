@@ -1,0 +1,24 @@
+Description: Ask for a frame callback only before a present
+ On Wayland, pre_present_notify() asks for a frame callback. The software
+ renderer called it also when nothing changed and nothing was presented.
+ Without a commit, the callback never comes, and winit holds back all later
+ redraws: the window stays on its last frame.
+Author: Igor Pecovnik <igor@armbian.com>
+
+--- a/renderer/sw.rs
++++ b/renderer/sw.rs
+@@ -148,11 +148,12 @@
+             })
+         };
+ 
+-        winit_window.pre_present_notify();
+-
+         let size = region.bounding_box_size();
+         if let Some((w, h)) = Option::zip(NonZeroU32::new(size.width), NonZeroU32::new(size.height))
+         {
++            // Only before a present: on Wayland, this asks for a frame callback. Without
++            // a commit, the callback never comes, and winit holds back all later redraws.
++            winit_window.pre_present_notify();
+             let pos = region.bounding_box_origin();
+             target_buffer
+                 .present_with_damage(&[softbuffer::Rect {

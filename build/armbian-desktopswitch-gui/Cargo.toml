@@ -1,6 +1,6 @@
 [package]
 name = "armbian-desktopswitch-gui"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.85"
 # Pick crate versions that build with rust-version (trixie: 1.85).
@@ -19,3 +19,7 @@ slint-build = "~1.13"
 lto = true
 codegen-units = 1
 strip = true
+
+# debian/rules unpacks and patches this copy (debian/slint-winit-present-notify.patch).
+[patch.crates-io]
+i-slint-backend-winit = { path = "target/i-slint-backend-winit" }

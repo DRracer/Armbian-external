@@ -1,3 +1,11 @@
+armbian-desktopswitch-gui (0.1.1) unstable; urgency=medium
+
+  * The window no longer stops at its last frame on Wayland. The Slint
+    software renderer asked for a frame callback also without a present.
+  * The download count shows packages only, not the index files.
+
+ -- Igor Pecovnik <igor@armbian.com>  Sun, 13 Dec 2026 15:23:37 +0100
+
 armbian-desktopswitch-gui (0.1.0) unstable; urgency=medium
 
   * First release: choose a desktop and its tier. The packages download at
