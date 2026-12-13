@@ -738,6 +738,56 @@ fn drm_cards() -> Vec<Card> {
     paths.iter().filter_map(|p| fs::OpenOptions::new().read(true).write(true).open(p).ok().map(Card)).collect()
 }
 
+/// Firmware display drivers: the display driver of the board replaces them when it loads.
+const FIRMWARE_DRM: &[&str] = &["simpledrm", "efidrm", "ofdrm", "vesadrm"];
+
+/// A DRM card of a display driver, not a firmware one, with a connected output.
+fn display_ready() -> bool {
+    use drm::control::Device as _;
+    use drm::Device as _;
+    drm_cards().iter().any(|card| {
+        let firmware = card.get_driver().is_ok_and(|d| FIRMWARE_DRM.iter().any(|f| d.name() == *f));
+        !firmware
+            && card.resource_handles().is_ok_and(|r| {
+                r.connectors().iter().any(|&h| {
+                    card.get_connector(h, false).is_ok_and(|c| c.state() == drm::control::connector::State::Connected)
+                })
+            })
+    })
+}
+
+/// The boot screen is on a firmware display (EFI framebuffer, simple-framebuffer, simpledrm).
+fn firmware_display() -> bool {
+    use drm::Device as _;
+    let fb = fs::read_to_string("/sys/class/graphics/fb0/name").unwrap_or_default();
+    matches!(fb.trim(), "EFI VGA" | "simple" | "VESA VGA")
+        || drm_cards().iter().any(|card| card.get_driver().is_ok_and(|d| FIRMWARE_DRM.iter().any(|f| d.name() == *f)))
+}
+
+/// Some boards load the display driver late, after the root mount. A wizard that starts
+/// on the firmware display shows a black screen when the display driver replaces it.
+/// Wait up to 10 seconds for the display driver. Also wait without any display: the
+/// driver removed the firmware display and did not register its own yet.
+fn wait_for_display() {
+    // The firmware state first: the driver can remove the firmware display meanwhile.
+    let firmware = firmware_display();
+    if display_ready() {
+        return;
+    }
+    // A native framebuffer without DRM: no driver comes.
+    if !firmware && std::path::Path::new("/dev/fb0").exists() {
+        return;
+    }
+    let start = std::time::Instant::now();
+    while start.elapsed() < std::time::Duration::from_secs(10) {
+        std::thread::sleep(std::time::Duration::from_millis(250));
+        if display_ready() {
+            return;
+        }
+    }
+    eprintln!("No display driver after 10 s: the wizard uses the firmware display");
+}
+
 /// The mode that `video=` on the kernel command line sets for a connected output, for
 /// example `video=HDMI-A-1:1920x1080@60`: the output name, as Slint names it, and the
 /// index of the mode in the mode list of the output. The kernel marks this mode as
@@ -986,6 +1036,9 @@ fn main() {
 
     // Without X11 and Wayland the wizard draws on DRM/KMS, or on /dev/fb0 without DRM.
     let kms = std::env::var_os("DISPLAY").is_none() && std::env::var_os("WAYLAND_DISPLAY").is_none();
+    if kms {
+        wait_for_display();
+    }
     let has_drm = fs::read_dir("/dev/dri").map(|d| d.flatten().any(|e| e.file_name().to_string_lossy().starts_with("card"))).unwrap_or(false);
     if kms && !has_drm && std::path::Path::new("/dev/fb0").exists() {
         std::env::set_var("SLINT_BACKEND_LINUXFB", "1");
