@@ -129,6 +129,83 @@ pub enum Msg {
     SignedIn { id: u64, result: Result<github::SignedIn, String> },
     /// The supported desktops: name, title, description.
     Desktops(Vec<(String, String, String)>),
+    /// The kernels: the installed one and the newest of each branch. None: no switch.
+    Kernels(Option<(Kernel, Vec<Kernel>)>),
+}
+
+/// A kernel branch and its Linux version.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Kernel {
+    pub branch: String,
+    pub linux: String,
+}
+
+/// Removed before each write: no choice, no switch.
+const KERNEL_VARS: [&str; 1] = ["PRESET_KERNEL"];
+
+/// What a branch is for, to translate with tr().
+pub fn kernel_detail(branch: &str) -> &'static str {
+    match branch {
+        "legacy" => n_("Older kernel, for hardware that needs it"),
+        "vendor" => n_("Kernel of the board maker"),
+        "current" => n_("Recommended kernel"),
+        "edge" => n_("Newest kernel, less tested"),
+        _ => "",
+    }
+}
+
+/// The kernels from the JSON of "module_armbian_firmware list": the installed kernel and
+/// the newest kernel of each branch. Held kernels or no installed kernel: None.
+pub fn parse_kernels(out: &str) -> Option<(Kernel, Vec<Kernel>)> {
+    let json = out.find('{').map_or("", |i| &out[i..]);
+    let v: serde_json::Value = serde_json::from_str(json).ok()?;
+    if v["held"].as_bool() == Some(true) {
+        return None;
+    }
+    let kernel = |b: &serde_json::Value, l: &serde_json::Value| Some(Kernel { branch: b.as_str()?.to_string(), linux: l.as_str().unwrap_or("").to_string() });
+    let now = kernel(&v["installed"]["branch"], &v["installed"]["linux"])?;
+    let all = v["branches"].as_array()?.iter().filter_map(|b| kernel(&b["branch"], &b["versions"][0]["linux"])).collect();
+    Some((now, all))
+}
+
+/// A kernel image of the branch is installed: the switch of armbian-firstlogin worked.
+pub fn kernel_installed(branch: &str) -> bool {
+    let out = Command::new("dpkg-query").args(["-W", "-f", "${db:Status-Abbrev} ${Package}\n", "linux-image-*"]).stderr(Stdio::null()).output();
+    out.is_ok_and(|o| String::from_utf8_lossy(&o.stdout).lines().any(|l| l.starts_with("ii") && l.split_whitespace().nth(1).is_some_and(|p| p.starts_with(&format!("linux-image-{branch}-")))))
+}
+
+/// The kernel switch request of a live ISO install: the copy takes it to the target,
+/// and armbian-kernel-switch installs the kernel at its first start (armbian/build).
+pub const KERNEL_SWITCH: &str = "/etc/armbian/kernel/switch";
+
+/// Write the request for this branch. None: remove an earlier request.
+pub fn kernel_request(branch: Option<&str>) -> std::io::Result<()> {
+    match branch {
+        Some(b) => fs::create_dir_all("/etc/armbian/kernel").and_then(|()| fs::write(KERNEL_SWITCH, format!("KERNEL={}\n", shell_quote(b)))),
+        None => match fs::remove_file(KERNEL_SWITCH) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e),
+            _ => Ok(()),
+        },
+    }
+}
+
+/// Restart the system: the new kernel starts.
+pub fn reboot() {
+    let _ = Command::new("systemctl").arg("reboot").status();
+}
+
+/// The kernels of the apt index, in a thread.
+pub fn spawn_kernels(tx: &Sender<Msg>) {
+    let tx = tx.clone();
+    std::thread::spawn(move || {
+        let out = Command::new("armbian-config")
+            .args(["--api", "module_armbian_firmware", "list"])
+            .stderr(Stdio::null())
+            .output()
+            .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
+            .unwrap_or_default();
+        let _ = tx.send(Msg::Kernels(parse_kernels(&out)));
+    });
 }
 
 /// The desktop switch request on the system: armbian-desktop-switch reads it.
@@ -336,7 +413,7 @@ pub fn write_preset(path: &str, vars: &[(&str, String)]) -> std::io::Result<()> 
     for line in fs::read_to_string(path).unwrap_or_default().lines() {
         let key = line.split('=').next().unwrap_or("").trim();
         // An option that is off removes the value of the image too.
-        if !vars.iter().any(|(k, _)| *k == key) && !GIT_VARS.contains(&key) && key != ROOT_SSH_VAR && !DESKTOP_VARS.contains(&key) {
+        if !vars.iter().any(|(k, _)| *k == key) && !GIT_VARS.contains(&key) && key != ROOT_SSH_VAR && !DESKTOP_VARS.contains(&key) && !KERNEL_VARS.contains(&key) {
             out.push_str(line);
             out.push('\n');
         }
@@ -375,8 +452,9 @@ pub fn strip_ansi(s: &str) -> String {
 
 /// Progress of armbian-firstlogin from its output: known steps, else a small step per line.
 pub fn setup_progress(line: &str, current: f32) -> f32 {
-    const STEPS: [(&str, f32); 9] = [
+    const STEPS: [(&str, f32); 10] = [
         ("Switching the desktop", 0.02),
+        ("Switching the kernel", 0.02),
         ("Waiting for system to finish booting", 0.10),
         ("Waiting for network startup", 0.20),
         ("Welcome to", 0.30),
@@ -506,6 +584,14 @@ pub struct Wizard {
     pub tier: String,
     /// The desktop descriptions, as `desk.all`.
     pub desk_details: Vec<String>,
+    /// The kernels to switch to: the newest of each branch. Empty: no switch.
+    pub kernels: Vec<Kernel>,
+    /// The installed kernel.
+    pub kernel_now: Kernel,
+    /// The branch of the chosen kernel.
+    pub kernel: String,
+    /// A network check found the network: a kernel switch can download.
+    pub online: bool,
     /// The user changed the value: detection must not replace it.
     pub touched: [bool; 3],
     /// The username follows the first field (or the git login) until the user edits it.
@@ -550,8 +636,9 @@ pub struct Wizard {
 /// The step of the setup that a line of armbian-firstlogin starts. The text for the
 /// progress, to translate with tr().
 pub fn setup_step(line: &str) -> Option<&'static str> {
-    const STEPS: [(&str, &str); 10] = [
+    const STEPS: [(&str, &str); 11] = [
         ("Switching the desktop", n_("Switching the desktop")),
+        ("Switching the kernel", n_("Switching the kernel")),
         ("Waiting for system to finish booting", n_("Waiting for the system to start")),
         ("Waiting for network startup", n_("Waiting for the network")),
         ("Shell:", n_("Setting the shell")),
@@ -643,6 +730,10 @@ impl Wizard {
             tier_now: desk_now.1.clone(),
             tier: tier_start.unwrap_or(desk_now.1),
             desk_details: vec![],
+            kernels: vec![],
+            kernel_now: Kernel::default(),
+            kernel: pick("KERNEL", "PRESET_KERNEL").unwrap_or_default(),
+            online: false,
             touched: [has("PRESET_TIMEZONE") || resumed, has("PRESET_LOCALE") || resumed, kb_preset.is_some() || resumed],
             // After a restart: the user edited a field when its flag is 0.
             username_auto: resume.get("USER_AUTO").is_none_or(|v| v != "0"),
@@ -741,6 +832,7 @@ impl Wizard {
             return None;
         }
         self.checking = false;
+        self.online |= online;
         if page == PAGE_ACCOUNT {
             // The account page shows already (after Wi-Fi): the location comes late.
             // Empty fields: all three values change, and a new keyboard layout restarts the
@@ -847,6 +939,49 @@ impl Wizard {
     pub fn desktop_choice(&self) -> Option<(String, String)> {
         let changed = !self.desk_now.is_empty() && !self.desk.value.is_empty() && (self.desk.value != self.desk_now || self.tier != self.tier_now);
         changed.then(|| (self.desk.value.clone(), self.tier.clone()))
+    }
+
+    /// The kernels came. The installed branch is in the list, also when the index has no
+    /// kernel of it. A start choice that the list does not have goes.
+    pub fn set_kernels(&mut self, found: Option<(Kernel, Vec<Kernel>)>) {
+        let Some((now, mut all)) = found else {
+            self.kernels.clear();
+            self.kernel.clear();
+            return;
+        };
+        if !all.iter().any(|k| k.branch == now.branch) {
+            all.insert(0, now.clone());
+        }
+        if !all.iter().any(|k| k.branch == self.kernel) {
+            self.kernel = now.branch.clone();
+        }
+        self.kernel_now = now;
+        self.kernels = all;
+    }
+
+    /// A kernel switch is possible: another branch exists, and the network to download it.
+    pub fn kernel_offer(&self) -> bool {
+        self.online && self.kernels.len() > 1
+    }
+
+    /// The chosen branch, when it differs from the installed one.
+    pub fn kernel_choice(&self) -> Option<String> {
+        (self.kernel_offer() && !self.kernel.is_empty() && self.kernel != self.kernel_now.branch).then(|| self.kernel.clone())
+    }
+
+    /// The chosen kernel as the user reads it: "edge · 7.3.8".
+    pub fn kernel_label(&self) -> String {
+        self.kernels.iter().find(|k| k.branch == self.kernel).map_or_else(String::new, |k| format!("{} · {}", k.branch, k.linux))
+    }
+
+    /// The next (1) or previous (-1) branch, for the text setup.
+    pub fn step_kernel(&mut self, by: isize) {
+        let n = self.kernels.len() as isize;
+        if n == 0 {
+            return;
+        }
+        let i = self.kernels.iter().position(|k| k.branch == self.kernel).map_or(0, |i| (i as isize + by).rem_euclid(n));
+        self.kernel = self.kernels[i as usize].branch.clone();
     }
 
     /// The next tier, for the text setup.
@@ -1233,6 +1368,11 @@ impl Wizard {
             vars.push(("PRESET_DESKTOP", de));
             vars.push(("PRESET_DESKTOP_TIER", tier));
         }
+        // armbian-firstlogin installs the newest kernel of the branch. A live ISO: the
+        // installed system does, from the request of the install.
+        if let Some(branch) = self.kernel_choice().filter(|_| !crate::clone::live()) {
+            vars.push(("PRESET_KERNEL", branch));
+        }
         vars.extend(self.git_vars());
         vars
     }
@@ -1270,9 +1410,10 @@ impl Wizard {
         let one = |s: &str| s.replace('\n', " ");
         let (f, g) = (&self.form, &self.git);
         format!(
-            "NEXT={next}\nDESKTOP={}\nDESKTOP_TIER={}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_EMAIL={email}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            "NEXT={next}\nDESKTOP={}\nDESKTOP_TIER={}\nKERNEL={}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_EMAIL={email}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
             self.desk.value,
             self.tier,
+            self.kernel,
             self.tz.value,
             self.locale.value,
             self.kb.value,
@@ -1312,6 +1453,47 @@ mod tests {
         assert!(near(setup_progress("Get:12 http://archive.ubuntu.com x", 0.05), 0.05));
         assert!(near(setup_progress("Setting up xfce4 (4.20) ...", 0.05), 0.05));
         assert!(near(setup_progress("Waiting for system to finish booting", 0.05), 0.10));
+    }
+
+    #[test]
+    fn kernels_from_json() {
+        let out = r#"noise {"installed":{"package":"linux-image-current-x86","branch":"current","version":"26.11.4","linux":"6.18.65"},
+            "held":false,"branches":[{"branch":"legacy","versions":[{"version":"26.11.6","linux":"6.12.121"},{"version":"26.11.4","linux":"6.12.119"}]},
+            {"branch":"current","versions":[{"version":"26.11.6","linux":"6.18.67"}]},{"branch":"edge","versions":[{"version":"26.11.6","linux":"7.3.8"}]}]}"#;
+        let (now, all) = parse_kernels(out).unwrap();
+        assert_eq!(now, Kernel { branch: "current".into(), linux: "6.18.65".into() });
+        assert_eq!(all.iter().map(|k| format!("{} {}", k.branch, k.linux)).collect::<Vec<_>>(), ["legacy 6.12.121", "current 6.18.67", "edge 7.3.8"]);
+        assert!(parse_kernels(&out.replace("\"held\":false", "\"held\":true")).is_none());
+        assert!(parse_kernels(r#"{"installed":null,"held":false,"branches":[]}"#).is_none());
+        assert!(parse_kernels("no json").is_none());
+    }
+
+    #[test]
+    fn kernel_choice_and_preset() {
+        let k = |b: &str, l: &str| Kernel { branch: b.into(), linux: l.into() };
+        let mut w = wizard();
+        w.online = true;
+        w.kernel = "vendor".into();
+        w.set_kernels(Some((k("current", "6.18.65"), vec![k("current", "6.18.67"), k("edge", "7.3.8")])));
+        // A start choice that the list does not have: the installed branch.
+        assert_eq!(w.kernel, "current");
+        assert!(w.kernel_choice().is_none());
+        assert!(!w.preset_vars().iter().any(|(k, _)| *k == "PRESET_KERNEL"));
+        w.step_kernel(1);
+        assert_eq!(w.kernel_label(), "edge · 7.3.8");
+        assert!(w.preset_vars().contains(&("PRESET_KERNEL", "edge".into())));
+        assert!(w.resume_text(0).contains("\nKERNEL=edge\n"));
+        w.step_kernel(1);
+        assert_eq!(w.kernel, "current");
+        w.step_kernel(-1);
+        assert_eq!(w.kernel, "edge");
+        // No network: no switch.
+        w.online = false;
+        assert!(!w.kernel_offer() && w.kernel_choice().is_none());
+        w.online = true;
+        // No list: no switch.
+        w.set_kernels(None);
+        assert!(!w.kernel_offer() && w.kernel_choice().is_none());
     }
 
     #[test]

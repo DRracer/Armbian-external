@@ -155,6 +155,9 @@ fn pull(ui: &AppWindow, w: &mut Wizard) {
         w.desk.value = item.value.clone();
         w.tier = ui.get_desk_tier().into();
     }
+    if let Some(k) = usize::try_from(ui.get_kern_index()).ok().and_then(|i| w.kernels.get(i)) {
+        w.kernel = k.branch.clone();
+    }
     // A change during a sign-in starts a new one: its scopes were for the other mode.
     if let Some((id, cancel)) = w.set_gh_push(ui.get_gh_push()) {
         wizard::spawn_signin(&w.tx, id, cancel, w.form.gh_push);
@@ -173,6 +176,30 @@ fn show_desktops(ui: &AppWindow, w: &Wizard) {
     ui.set_tier_now(w.tier_now.as_str().into());
     ui.set_desk_tier(w.tier.as_str().into());
     ui.set_desk_live(clone::live());
+}
+
+/// The kernel list of the account page: the newest kernel of each branch. Nothing to
+/// choose, or no network: no list, and the page offers no kernel.
+fn show_kernels(ui: &AppWindow, w: &Wizard) {
+    let strings = |v: Vec<String>| ModelRc::new(VecModel::from(v.into_iter().map(SharedString::from).collect::<Vec<_>>()));
+    if !w.kernel_offer() {
+        ui.set_kern_titles(strings(vec![]));
+        ui.set_kern_now(-1);
+        return;
+    }
+    ui.set_kern_titles(strings(w.kernels.iter().map(|k| format!("{} · {}", k.branch, k.linux)).collect()));
+    let detail = |b: &str| Some(wizard::kernel_detail(b)).filter(|d| !d.is_empty()).map(tr).unwrap_or_default();
+    ui.set_kern_details(strings(w.kernels.iter().map(|k| detail(&k.branch)).collect()));
+    let at = |b: &str| w.kernels.iter().position(|k| k.branch == b).map_or(-1, |p| p as i32);
+    ui.set_kern_now(at(&w.kernel_now.branch));
+    ui.set_kern_index(at(&w.kernel));
+}
+
+/// The branch of the kernel row: "edge · 7.3.8" gives "edge".
+fn kernel_pick(ui: &AppWindow) -> Option<String> {
+    use slint::Model;
+    let title = usize::try_from(ui.get_kern_index()).ok().and_then(|i| ui.get_kern_titles().row_data(i))?;
+    title.split(" · ").next().map(str::to_string)
 }
 
 /// A live ISO: the copy takes the switch request to the target. Its first boot switches
@@ -285,7 +312,7 @@ fn push(ui: &AppWindow, st: &State) {
 /// Run armbian-firstlogin. Its last lines go to the log on the page.
 /// `github`: the signed-in account, the username, the preset file and its variables. The
 /// SSH key of the device goes to the account first. A failure there does not stop the setup.
-fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::SignedIn, String, String, Vec<(&'static str, String)>, bool)>) {
+fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::SignedIn, String, String, Vec<(&'static str, String)>, bool)>, kernel: Option<String>) {
     let weak = ui.as_weak();
     let firstlogin = firstlogin.to_string();
     std::thread::spawn(move || {
@@ -314,14 +341,25 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
                 ui.set_progress(progress);
             });
         });
+        // The new kernel starts after a restart: the page offers it.
+        let restart = matches!(result, Ok(true)) && kernel.is_some_and(|b| wizard::kernel_installed(&b));
         match result {
-            Ok(true) if skipped.is_some() => {
-                // The account is ready, GitHub is not: the user reads why, then closes.
-                let text = format!("{}\n\n{}", skipped.unwrap_or_default(), github::later_steps());
+            Ok(true) if skipped.is_some() || restart => {
+                // The account is ready, GitHub is not, or the kernel changed: the user reads
+                // why, then closes or restarts.
+                let mut parts = vec![];
+                if let Some(s) = skipped {
+                    parts.push(format!("{s}\n\n{}", github::later_steps()));
+                }
+                if restart {
+                    parts.push(tr("The new kernel starts after a restart."));
+                }
+                let text = parts.join("\n\n");
                 let _ = weak.upgrade_in_event_loop(move |ui| {
                     ui.set_progress(1.0);
                     ui.set_log(text.into());
                     ui.set_busy(false);
+                    ui.set_restart_offer(restart);
                     ui.set_warned(true);
                     ui.set_finished(true);
                 });
@@ -490,6 +528,14 @@ fn install_go(ui: &AppWindow) {
                     }
                 }
             };
+            // A live ISO: the copy takes the kernel request to the installed system.
+            if clone::live() && !ui.get_dry_run() {
+                let branch = kernel_pick(ui).filter(|_| ui.get_kern_index() != ui.get_kern_now());
+                if let Err(e) = wizard::kernel_request(branch.as_deref()) {
+                    ui.set_install_error(fill(&tr("The kernel choice cannot be saved: {}"), &[&e.to_string()]).into());
+                    return;
+                }
+            }
             // The passphrase does not stay in the window.
             ui.set_install_pass("".into());
             ui.set_install_pass2("".into());
@@ -562,8 +608,14 @@ fn goto_account(ui: &AppWindow, st: &mut State) -> bool {
         restart_with_layout(ui, st, PAGE_ACCOUNT);
         return false;
     }
-    ui.set_page(PAGE_ACCOUNT);
+    ui.set_page(account_page(ui));
     true
+}
+
+/// The Customize page opened the region lists: they return to it.
+const PAGE_CUSTOMIZE: i32 = 8;
+fn account_page(ui: &AppWindow) -> i32 {
+    if ui.get_customize_open() { PAGE_CUSTOMIZE } else { PAGE_ACCOUNT }
 }
 
 /// Show the Wi-Fi page. A new keyboard layout restarts the wizard first: the password
@@ -605,7 +657,10 @@ fn handle(ui: &AppWindow, st: &mut State, msg: Msg, debounce: &slint::Timer) {
     match msg {
         Msg::Checked { id, online, loc, quiet } => {
             pull(ui, &mut st.w);
-            if let Some(page) = st.w.checked(ui.get_page(), id, online, loc, quiet) {
+            let page = st.w.checked(ui.get_page(), id, online, loc, quiet);
+            // The network decides whether the kernel shows.
+            show_kernels(ui, &st.w);
+            if let Some(page) = page {
                 goto(ui, st, page);
             }
         }
@@ -653,6 +708,10 @@ fn handle(ui: &AppWindow, st: &mut State, msg: Msg, debounce: &slint::Timer) {
         Msg::Desktops(found) => {
             st.w.set_desktops(found);
             show_desktops(ui, &st.w);
+        }
+        Msg::Kernels(found) => {
+            st.w.set_kernels(found);
+            show_kernels(ui, &st.w);
         }
     }
 }
@@ -1084,6 +1143,8 @@ fn main() {
         nix::libc::signal(nix::libc::SIGHUP, on_stop as nix::libc::sighandler_t);
     }
     ui.set_dry_run(a.dry_run);
+    // A live ISO: the install page offers the desktop and the kernel.
+    ui.set_desk_live(clone::live());
     let weak = ui.as_weak();
     std::thread::spawn(move || {
         if let Err(e) = monitor_touchscreens(&weak) {
@@ -1385,7 +1446,7 @@ fn main() {
                 ui.set_page(PAGE_WIFI);
                 return;
             }
-            ui.set_page(PAGE_ACCOUNT);
+            ui.set_page(account_page(&ui));
         });
     }
 
@@ -1437,7 +1498,7 @@ fn main() {
             } else {
                 ui.set_busy(true);
                 let github = signed.map(|g| (g, s.w.form.username.clone(), preset_path.clone(), vars, s.w.form.gh_push));
-                run_firstlogin(&ui, &firstlogin, github);
+                run_firstlogin(&ui, &firstlogin, github, s.w.kernel_choice());
             }
         });
     }
@@ -1468,6 +1529,10 @@ fn main() {
         });
     }
     ui.on_text_mode(|| std::process::exit(1));
+    ui.on_restart(|| {
+        wizard::reboot();
+        std::process::exit(0);
+    });
 
     // Mark screen-key events to prevent their releases from hiding the keyboard.
     {
@@ -1554,6 +1619,8 @@ fn main() {
     if !st.borrow().w.desk_now.is_empty() {
         wizard::spawn_desktops(&st.borrow().w.tx);
     }
+    // The kernels to switch to. A live ISO: the install page offers them.
+    wizard::spawn_kernels(&st.borrow().w.tx);
 
     // Worker results. On the Wi-Fi page: check every 5 s for a cable.
     let timer = slint::Timer::default();

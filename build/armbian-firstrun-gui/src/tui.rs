@@ -79,6 +79,7 @@ struct Glyphs {
     dash: &'static str,
     more: &'static str,
     updown: &'static str,
+    leftright: &'static str,
     line: &'static str,
     logo: &'static [&'static str],
     /// The font has the half blocks ▀ ▄ █: the QR code of the GitHub sign-in shows.
@@ -102,9 +103,9 @@ const LOGO_ASCII: [&str; 5] = [
     "/_/   \\_\\_| \\_\\_|  |_|____/___/_/   \\_\\_| \\_|",
 ];
 
-const UNICODE: Glyphs = Glyphs { prompt: "›", bullet: "●", check: "✓", dot: "·", dash: "–", more: "…", updown: "↑↓", line: "─", logo: &LOGO, half_blocks: true };
+const UNICODE: Glyphs = Glyphs { prompt: "›", bullet: "●", check: "✓", dot: "·", dash: "–", more: "…", updown: "↑↓", leftright: "←→", line: "─", logo: &LOGO, half_blocks: true };
 const CONSOLE: Glyphs = Glyphs { check: "+", ..UNICODE };
-const ASCII: Glyphs = Glyphs { prompt: ">", bullet: "*", check: "+", dot: "|", dash: "-", more: "...", updown: "up/down", line: "-", logo: &LOGO_ASCII, half_blocks: false };
+const ASCII: Glyphs = Glyphs { prompt: ">", bullet: "*", check: "+", dot: "|", dash: "-", more: "...", updown: "up/down", leftright: "left/right", line: "-", logo: &LOGO_ASCII, half_blocks: false };
 
 fn glyphs() -> &'static Glyphs {
     let term = std::env::var("TERM").unwrap_or_default();
@@ -128,6 +129,8 @@ enum Screen {
     User,
     Pass,
     Confirm,
+    /// Another kernel branch: Enter keeps the installed kernel, Left and Right change it.
+    Kernel,
     /// GitHub sign-in: the code to enter on another device.
     SignIn,
     Customize,
@@ -329,6 +332,8 @@ struct App {
     apply_rx: Option<Receiver<ApplyMsg>>,
     /// Why the GitHub setup was skipped. The account setup goes on.
     skipped: Option<String>,
+    /// The kernel changed: Done offers a restart.
+    restart_offer: bool,
     preset_path: String,
     firstlogin: String,
     /// The Linux console: font, keymap and palette follow the wizard.
@@ -420,6 +425,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         log: vec![],
         apply_rx: None,
         skipped: None,
+        restart_offer: false,
         preset_path: preset_path.into(),
         firstlogin: firstlogin.into(),
         console,
@@ -449,6 +455,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         if !app.w.desk_now.is_empty() {
             wizard::spawn_desktops(&app.w.tx);
         }
+        wizard::spawn_kernels(&app.w.tx);
     } else {
         app.demo_state(0);
     }
@@ -937,6 +944,7 @@ impl App {
             }
             Msg::Device { id, result } => self.w.signin_code(id, result),
             Msg::Desktops(found) => self.w.set_desktops(found),
+            Msg::Kernels(found) => self.w.set_kernels(found),
             Msg::SignedIn { id, result } => {
                 self.w.signin_done(id, result);
                 // Signed in: back to the username, which shows the account.
@@ -980,9 +988,14 @@ impl App {
                 ApplyMsg::End(r) => end = Some(r),
             }
         }
+        // The new kernel starts after a restart: Done offers it.
+        if matches!(end, Some(Ok(true))) && !self.w.dry_run {
+            self.restart_offer = self.w.kernel_choice().is_some_and(|b| wizard::kernel_installed(&b));
+        }
         match end {
-            // The account is ready, GitHub is not: Done shows why and waits for Enter.
-            Some(Ok(true)) if self.skipped.is_some() => {
+            // The account is ready, GitHub is not, or the kernel changed: Done shows why and
+            // waits for Enter.
+            Some(Ok(true)) if self.skipped.is_some() || self.restart_offer => {
                 self.progress = 1.0;
                 self.apply = Apply::Done;
                 self.goto(Screen::Done);
@@ -1072,6 +1085,13 @@ impl App {
                     let Some(t) = clone::copies().into_iter().find(|t| t.dev == dev).cloned() else { return };
                     self.error.clear();
                     self.inst_error.clear();
+                    // A live ISO: the copy takes the kernel request to the installed system.
+                    if clone::live() && !self.w.dry_run {
+                        if let Err(e) = wizard::kernel_request(self.w.kernel_choice().as_deref()) {
+                            self.inst_error = fill(&tr("The kernel choice cannot be saved: {}"), &[&e.to_string()]);
+                            return;
+                        }
+                    }
                     self.inst = Inst::Copying;
                     // No percentage yet: "preparing the copy" until the first one.
                     self.progress = -1.0;
@@ -1150,6 +1170,7 @@ impl App {
             Screen::User => self.key_user(k),
             Screen::Pass => self.key_pass(k),
             Screen::Confirm => self.key_confirm(k),
+            Screen::Kernel => self.key_kernel(k),
             Screen::SignIn => self.key_signin(k),
             Screen::Customize => self.key_customize(k),
             Screen::Edit(f) => self.key_edit(f, k),
@@ -1163,6 +1184,22 @@ impl App {
                 }
             }
             Screen::Install => self.key_install(k),
+            Screen::Done if self.restart_offer => match k.code {
+                KeyCode::Enter => {
+                    wizard::reboot();
+                    self.exit = Some(0);
+                }
+                // Later: the wizard ends as without the offer.
+                KeyCode::Esc => {
+                    self.restart_offer = false;
+                    if clone::copies().is_empty() {
+                        self.exit = Some(0);
+                    } else {
+                        self.install_start();
+                    }
+                }
+                _ => {}
+            },
             Screen::Done => match k.code {
                 // The GitHub warning is read: the copy is offered next, if any.
                 KeyCode::Enter if !self.w.dry_run && !clone::copies().is_empty() => self.install_start(),
@@ -1278,11 +1315,13 @@ impl App {
     fn key_confirm(&mut self, k: KeyEvent) {
         match k.code {
             KeyCode::Enter => {
-                if self.w.form.password2 == self.w.form.password {
-                    self.apply();
-                } else {
+                if self.w.form.password2 != self.w.form.password {
                     self.w.form.password2.clear();
                     self.error = tr("the passwords do not match");
+                } else if self.kernel_step() {
+                    self.goto(Screen::Kernel);
+                } else {
+                    self.apply();
                 }
             }
             KeyCode::Esc => self.goto(Screen::Pass),
@@ -1292,6 +1331,22 @@ impl App {
                     self.error.clear();
                 }
             }
+        }
+    }
+
+    /// The kernel step: another branch exists. On a live ISO, the installed system gets it.
+    fn kernel_step(&self) -> bool {
+        self.w.kernel_offer()
+    }
+
+    fn key_kernel(&mut self, k: KeyEvent) {
+        match k.code {
+            KeyCode::Left => self.w.step_kernel(-1),
+            KeyCode::Right => self.w.step_kernel(1),
+            KeyCode::Enter => self.apply(),
+            KeyCode::Esc => self.goto(Screen::Confirm),
+            KeyCode::Tab => self.customize(),
+            _ => {}
         }
     }
 
@@ -1735,6 +1790,13 @@ impl App {
             s => s,
         };
         match screen {
+            _ if self.kernel_step() => match screen {
+                Screen::User | Screen::SignIn => Some("1/4".into()),
+                Screen::Pass => Some("2/4".into()),
+                Screen::Confirm => Some("3/4".into()),
+                Screen::Kernel | Screen::Apply => Some("4/4".into()),
+                _ => None,
+            },
             Screen::User | Screen::SignIn => Some("1/3".into()),
             Screen::Pass => Some("2/3".into()),
             Screen::Confirm | Screen::Apply => Some("3/3".into()),
@@ -1768,7 +1830,9 @@ impl App {
             Screen::SignIn if matches!(self.w.signin, SignIn::Failed(_)) => vec![("enter".into(), tr("try again")), ("esc".into(), tr("back"))],
             Screen::SignIn => vec![("esc".into(), tr("cancel"))],
             Screen::Pass => vec![("enter".into(), tr("next")), ("esc".into(), tr("back"))],
+            Screen::Confirm if self.kernel_step() => vec![("enter".into(), tr("next")), ("esc".into(), tr("back"))],
             Screen::Confirm => vec![("enter".into(), tr("finish")), ("esc".into(), tr("back"))],
+            Screen::Kernel => vec![(self.g.leftright.into(), tr("change")), ("enter".into(), tr("finish")), ("esc".into(), tr("back"))],
             Screen::Customize => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("change")), ("esc".into(), tr("back"))],
             Screen::Pick => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("select")), ("esc".into(), tr("back"))],
             Screen::Edit(_) => vec![("enter".into(), tr("save")), ("esc".into(), tr("back"))],
@@ -1781,6 +1845,7 @@ impl App {
             ],
             Screen::WifiPass => vec![("enter".into(), tr("connect")), ("esc".into(), tr("back"))],
             Screen::Apply if matches!(self.apply, Apply::Failed) => vec![("enter".into(), tr("text setup"))],
+            Screen::Done if self.restart_offer => vec![("enter".into(), tr("restart now")), ("esc".into(), tr("later"))],
             Screen::Done if !self.w.dry_run => vec![("enter".into(), tr("login")), ("c".into(), "armbian-config".into())],
             Screen::Done => vec![("enter".into(), tr("finish"))],
             Screen::Install => match self.inst {
@@ -1895,6 +1960,19 @@ impl App {
                 b.push(Some(self.input(&self.w.form.password2, true, max)));
                 if !self.error.is_empty() {
                     self.hint_line(&self.error, p.err, max, &mut b);
+                }
+            }
+            Screen::Kernel => {
+                b.push(Some(vec![Span::styled(tr("kernel"), self.st(p.dim))]));
+                b.push(None);
+                let note = if self.w.kernel == self.w.kernel_now.branch { format!(" ({})", tr("installed")) } else { String::new() };
+                b.push(Some(vec![Span::styled(format!("< {}{note} >", self.w.kernel_label()), self.st(p.bright))]));
+                let detail = wizard::kernel_detail(&self.w.kernel);
+                let text = if detail.is_empty() { String::new() } else { tr(detail) };
+                self.hint_line(&text, p.dim, max, &mut b);
+                if self.w.kernel != self.w.kernel_now.branch {
+                    let text = if clone::live() { tr("Another kernel installs at the first start of the installed system.") } else { tr("Another kernel installs at setup and starts at the next restart.") };
+                    self.hint_line(&text, p.dim, max, &mut b);
                 }
             }
             Screen::Customize => {
@@ -2050,6 +2128,10 @@ impl App {
                 if self.w.dry_run && self.demo.is_none() {
                     b.push(None);
                     b.extend(self.para(&tr("Dry run: nothing changed."), p.dim, max).into_iter().map(Some));
+                }
+                if self.restart_offer {
+                    b.push(None);
+                    b.extend(self.para(&tr("The new kernel starts after a restart."), p.text, max).into_iter().map(Some));
                 }
                 if let Some(s) = &self.skipped {
                     b.push(None);

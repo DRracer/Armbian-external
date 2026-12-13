@@ -1502,6 +1502,8 @@ export component AppWindow inherits Window {
     in property <bool> finished;
     // The setup is complete, but the GitHub setup was skipped: the log says why.
     in property <bool> warned;
+    // The kernel changed: the last page offers a restart.
+    in property <bool> restart-offer;
     // Page 5: copy this system to another drive. Row 0: keep running from this media.
     in property <[string]> install-rows;
     // The device of each row, "/dev/nvme0n1". Row 0: empty.
@@ -1625,6 +1627,7 @@ export component AppWindow inherits Window {
     callback apply();
     callback finish();
     callback text-mode();
+    callback restart();
     callback key-down(string);
     callback key-up(string);
     callback screen-key(string);
@@ -1659,7 +1662,8 @@ export component AppWindow inherits Window {
     property <string> apply-status: self.failed ? @tr("The text setup asks the same questions on this screen.") : self.warned ? @tr("The GitHub setup was skipped. Press Enter to close.") : self.dry-run ? @tr("Press Enter to close.") : "";
     // Which region list shows: 0 time zone, 1 language, 2 keyboard. Set before change-region().
     in-out property <int> region-tab: 0;
-    property <bool> customize-open;
+    // The Customize page shows: the region lists and the desktop page return to it.
+    in-out property <bool> customize-open;
     // Desktop switch at setup: the supported desktops, set by Rust. desk-now: the installed one.
     in property <[string]> desk-names;
     in property <[string]> desk-titles;
@@ -1679,7 +1683,39 @@ export component AppWindow inherits Window {
     property <bool> desk-changed: root.desk-offer && (root.desk-index != root.desk-now || root.desk-tier != root.tier-now);
     property <string> desk-tier-label: root.desk-tier == "minimal" ? @tr("minimal") : root.desk-tier == "mid" ? @tr("mid") : root.desk-tier == "full" ? @tr("full") : root.desk-tier;
     property <string> desk-label: root.desk-index >= 0 && root.desk-index < root.desk-titles.length ? root.desk-titles[root.desk-index] + " · " + root.desk-tier-label : "";
-    property <string> summary: (root.shell == "zsh" ? "Zsh" : "Bash") + " · " + root.locale + " · " + root.timezone + " · " + root.keyboard + (root.desk-changed ? " · " + root.desk-label : "");
+    // Kernel switch at setup: the newest kernel of each branch, set by Rust. kern-now: the installed one.
+    in property <[string]> kern-titles;
+    in property <[string]> kern-details;
+    in property <int> kern-now: -1;
+    in-out property <int> kern-index: -1;
+    // The choice before the kernel page opened: Cancel takes it back.
+    property <int> kern-saved-index;
+    property <bool> kern-offer: root.kern-titles.length > 1 && root.kern-now >= 0;
+    property <string> kern-label: root.kern-index >= 0 && root.kern-index < root.kern-titles.length ? root.kern-titles[root.kern-index] : "";
+    property <string> summary: (root.shell == "zsh" ? "Zsh" : "Bash") + " · " + root.locale + " · " + root.timezone + " · " + root.keyboard + (root.desk-changed ? " · " + root.desk-label : "") + (root.kern-offer && root.kern-index != root.kern-now ? " · " + root.kern-label : "");
+    // The Customize row was pressed: its page opens.
+    property <bool> customize-request;
+    changed customize-request => {
+        if root.customize-request {
+            root.customize-request = false;
+            root.open-customize();
+        }
+    }
+    function open-customize() {
+        root.customize-open = true;
+        root.page = 8;
+    }
+    function close-customize() {
+        root.customize-open = false;
+        root.page = 2;
+    }
+    // The page that the kernel page returns to.
+    property <int> kern-return: 8;
+    function open-kernels() {
+        root.kern-saved-index = root.kern-index;
+        root.kern-return = root.page;
+        root.page = 7;
+    }
     function open-desktops() {
         root.desk-saved-index = root.desk-index;
         root.desk-saved-tier = root.desk-tier;
@@ -2252,7 +2288,7 @@ export component AppWindow inherits Window {
                         }
                     }
 
-                    // Optional settings: closed by default, with the values in one line.
+                    // Optional settings: on their own page, with the values in one line here.
                     Disclosure {
                         reveal(y, h) => {
                             root.reveal(y, h);
@@ -2260,169 +2296,9 @@ export component AppWindow inherits Window {
                         px: root.px;
                         text: @tr("Customize");
                         summary: root.compact ? "" : root.summary;
-                        open <=> root.customize-open;
+                        open <=> root.customize-request;
                     }
 
-                    // Customize open: shorter rows and gaps, the page fits the screen.
-                    if root.customize-open: VerticalLayout {
-                        spacing: 8 * root.px;
-                        HorizontalLayout {
-                            spacing: 16 * root.px;
-                            Field {
-                                px: root.px;
-                                dense: root.dense;
-                                label: @tr("Full name");
-                                note: root.git-name != "" && root.realname == root.git-name ? @tr("from {}", root.git-source) : "";
-                                text <=> root.realname;
-                                watch: root.content-height;
-                                reveal(y, h) => {
-                                    root.reveal(y, h);
-                                }
-                                edited(t) => {
-                                    root.realname-edited(t);
-                                }
-                                accepted => {
-                                    root.apply();
-                                }
-                            }
-
-                            Field {
-                                px: root.px;
-                                dense: root.dense;
-                                label: @tr("Local username");
-                                note: root.git-username != "" && root.username == root.git-username ? @tr("from {}", root.git-source) : "";
-                                text <=> root.username;
-                                watch: root.content-height;
-                                reveal(y, h) => {
-                                    root.reveal(y, h);
-                                }
-                                edited(t) => {
-                                    root.username-edited(t);
-                                }
-                                accepted => {
-                                    root.apply();
-                                }
-                            }
-                        }
-
-                        HorizontalLayout {
-                            spacing: 16 * root.px;
-                            SettingRow {
-                                height: 40 * root.px;
-                                reveal(y, h) => {
-                                    root.reveal(y, h);
-                                }
-                                px: root.px;
-                                label: @tr("Time zone");
-                                value: root.timezone;
-                                clicked => {
-                                    root.region-tab = 0;
-                                    root.change-region();
-                                }
-                            }
-
-                            SettingRow {
-                                height: 40 * root.px;
-                                reveal(y, h) => {
-                                    root.reveal(y, h);
-                                }
-                                px: root.px;
-                                label: @tr("Language");
-                                value: root.locale;
-                                clicked => {
-                                    root.region-tab = 1;
-                                    root.change-region();
-                                }
-                            }
-                        }
-
-                        HorizontalLayout {
-                            spacing: 16 * root.px;
-                            if root.has-zsh: HorizontalLayout {
-                                horizontal-stretch: 1;
-                                spacing: 12 * root.px;
-                                padding-left: 8 * root.px;
-                                Text {
-                                    horizontal-stretch: 1;
-                                    text: @tr("Shell");
-                                    color: Theme.dim;
-                                    font-size: 15 * root.px;
-                                    vertical-alignment: center;
-                                }
-
-                                VerticalLayout {
-                                    alignment: center;
-                                    Segmented {
-                                        px: root.px;
-                                        options: ["bash", "zsh"];
-                                        value <=> root.shell;
-                                    }
-                                }
-                            }
-                            SettingRow {
-                                height: 40 * root.px;
-                                reveal(y, h) => {
-                                    root.reveal(y, h);
-                                }
-                                px: root.px;
-                                label: @tr("Keyboard");
-                                value: root.keyboard;
-                                clicked => {
-                                    root.region-tab = 2;
-                                    root.change-region();
-                                }
-                            }
-                        }
-
-                        if root.desk-offer && !root.desk-live: SettingRow {
-                            height: 40 * root.px;
-                            reveal(y, h) => {
-                                root.reveal(y, h);
-                            }
-                            px: root.px;
-                            label: @tr("Desktop");
-                            value: root.desk-label;
-                            clicked => {
-                                root.open-desktops();
-                            }
-                        }
-
-                        CheckRow {
-                            min-height: 40 * root.px;
-                            reveal(y, h) => {
-                                root.reveal(y, h);
-                            }
-                            px: root.px;
-                            text: @tr("Disable root password login over SSH");
-                            wrap-detail: true;
-                            detail: @tr("Root logs in over SSH with a key only: the imported SSH keys work for root too.");
-                            checked <=> root.root-ssh-key-only;
-                        }
-
-                        if root.git-found && (root.git-keys > 0 || root.git-dotfiles-url != ""): HorizontalLayout {
-                            spacing: 16 * root.px;
-                            if root.git-keys > 0: CheckRow {
-                                min-height: 40 * root.px;
-                                reveal(y, h) => {
-                                    root.reveal(y, h);
-                                }
-                                px: root.px;
-                                text: @tr("Import {n} SSH key" | "Import {n} SSH keys" % root.git-keys);
-                                detail: root.git-keys-url;
-                                checked <=> root.import-keys;
-                            }
-                            if root.git-dotfiles-url != "": CheckRow {
-                                min-height: 40 * root.px;
-                                reveal(y, h) => {
-                                    root.reveal(y, h);
-                                }
-                                px: root.px;
-                                text: @tr("Apply armbian-dotfiles");
-                                detail: root.git-dotfiles-url;
-                                checked <=> root.import-dotfiles;
-                            }
-                        }
-                    }
 
                     if root.error != "" || root.dry-run: Note {
                         px: root.px;
@@ -2787,12 +2663,321 @@ export component AppWindow inherits Window {
                     }
                 }
 
+                // 7: kernel. The newest kernel of each branch. Another one installs at setup
+                // and starts at the next restart. Up, Down: choose. Enter: Done. Escape: Cancel.
+                if root.page == 7: kern := FocusScope {
+                    vertical-stretch: 1;
+                    function close(keep: bool) {
+                        if !keep {
+                            root.kern-index = root.kern-saved-index;
+                        }
+                        root.page = root.kern-return;
+                    }
+                    key-pressed(event) => {
+                        if event.text == Key.UpArrow {
+                            root.kern-index = max(0, root.kern-index - 1);
+                            return accept;
+                        }
+                        if event.text == Key.DownArrow {
+                            root.kern-index = min(root.kern-titles.length - 1, root.kern-index + 1);
+                            return accept;
+                        }
+                        if event.text == Key.Return {
+                            self.close(true);
+                            return accept;
+                        }
+                        if event.text == Key.Escape {
+                            self.close(false);
+                            return accept;
+                        }
+                        return reject;
+                    }
+                    Timer {
+                        interval: 1ms;
+                        running: true;
+                        triggered => {
+                            self.running = false;
+                            kern.focus();
+                        }
+                    }
+
+                    VerticalLayout {
+                        spacing: root.gap;
+                        Heading {
+                            px: root.px;
+                            small: true;
+                            title: @tr("Choose a kernel");
+                            subtitle: root.dense ? "" : root.desk-live ? @tr("Another kernel installs at the first start of the installed system.") : @tr("Another kernel installs at setup and starts at the next restart.");
+                        }
+
+                        VerticalLayout {
+                            spacing: 4 * root.px;
+                            for title[i] in root.kern-titles: DeskRow {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                title: title;
+                                detail: root.kern-details[i];
+                                note: i == root.kern-now ? @tr("installed") : "";
+                                selected: i == root.kern-index;
+                                focused: kern.has-focus;
+                                clicked => {
+                                    root.kern-index = i;
+                                    kern.focus();
+                                }
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 12 * root.px;
+                            alignment: end;
+                            PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                text: @tr("Cancel");
+                                clicked => {
+                                    kern.close(false);
+                                }
+                            }
+
+                            PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                primary: true;
+                                text: @tr("Done");
+                                clicked => {
+                                    kern.close(true);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 8: Customize. The optional settings on their own page. Escape or Done: back.
+                if root.page == 8: cust := FocusScope {
+                    vertical-stretch: 1;
+                    key-pressed(event) => {
+                        if event.text == Key.Escape {
+                            root.close-customize();
+                            return accept;
+                        }
+                        return reject;
+                    }
+                    VerticalLayout {
+                        spacing: 8 * root.px;
+                        Heading {
+                            px: root.px;
+                            small: true;
+                            title: @tr("Customize");
+                        }
+
+                        HorizontalLayout {
+                            spacing: 16 * root.px;
+                            Field {
+                                px: root.px;
+                                dense: root.dense;
+                                label: @tr("Full name");
+                                note: root.git-name != "" && root.realname == root.git-name ? @tr("from {}", root.git-source) : "";
+                                text <=> root.realname;
+                                watch: root.content-height;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                edited(t) => {
+                                    root.realname-edited(t);
+                                }
+                                accepted => {
+                                    root.apply();
+                                }
+                            }
+
+                            Field {
+                                px: root.px;
+                                dense: root.dense;
+                                label: @tr("Local username");
+                                note: root.git-username != "" && root.username == root.git-username ? @tr("from {}", root.git-source) : "";
+                                text <=> root.username;
+                                watch: root.content-height;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                edited(t) => {
+                                    root.username-edited(t);
+                                }
+                                accepted => {
+                                    root.apply();
+                                }
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 16 * root.px;
+                            SettingRow {
+                                height: 40 * root.px;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                label: @tr("Time zone");
+                                value: root.timezone;
+                                clicked => {
+                                    root.region-tab = 0;
+                                    root.change-region();
+                                }
+                            }
+
+                            SettingRow {
+                                height: 40 * root.px;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                label: @tr("Language");
+                                value: root.locale;
+                                clicked => {
+                                    root.region-tab = 1;
+                                    root.change-region();
+                                }
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 16 * root.px;
+                            if root.has-zsh: HorizontalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 12 * root.px;
+                                padding-left: 8 * root.px;
+                                Text {
+                                    horizontal-stretch: 1;
+                                    text: @tr("Shell");
+                                    color: Theme.dim;
+                                    font-size: 15 * root.px;
+                                    vertical-alignment: center;
+                                }
+
+                                VerticalLayout {
+                                    alignment: center;
+                                    Segmented {
+                                        px: root.px;
+                                        options: ["bash", "zsh"];
+                                        value <=> root.shell;
+                                    }
+                                }
+                            }
+                            SettingRow {
+                                height: 40 * root.px;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                label: @tr("Keyboard");
+                                value: root.keyboard;
+                                clicked => {
+                                    root.region-tab = 2;
+                                    root.change-region();
+                                }
+                            }
+                        }
+
+                        // Desktop and kernel share a line.
+                        if (root.desk-offer || root.kern-offer) && !root.desk-live: HorizontalLayout {
+                            spacing: 16 * root.px;
+                            if root.desk-offer: SettingRow {
+                                height: 40 * root.px;
+                                horizontal-stretch: 1;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                label: @tr("Desktop");
+                                value: root.desk-label;
+                                clicked => {
+                                    root.open-desktops();
+                                }
+                            }
+                            if root.kern-offer: SettingRow {
+                                height: 40 * root.px;
+                                horizontal-stretch: 1;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                label: @tr("Kernel");
+                                value: root.kern-label;
+                                clicked => {
+                                    root.open-kernels();
+                                }
+                            }
+                        }
+
+                        CheckRow {
+                            min-height: 40 * root.px;
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            text: @tr("Disable root password login over SSH");
+                            wrap-detail: true;
+                            detail: @tr("Root logs in over SSH with a key only: the imported SSH keys work for root too.");
+                            checked <=> root.root-ssh-key-only;
+                        }
+
+                        if root.git-found && (root.git-keys > 0 || root.git-dotfiles-url != ""): HorizontalLayout {
+                            spacing: 16 * root.px;
+                            if root.git-keys > 0: CheckRow {
+                                min-height: 40 * root.px;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                text: @tr("Import {n} SSH key" | "Import {n} SSH keys" % root.git-keys);
+                                detail: root.git-keys-url;
+                                checked <=> root.import-keys;
+                            }
+                            if root.git-dotfiles-url != "": CheckRow {
+                                min-height: 40 * root.px;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                text: @tr("Apply armbian-dotfiles");
+                                detail: root.git-dotfiles-url;
+                                checked <=> root.import-dotfiles;
+                            }
+                        }
+
+                        HorizontalLayout {
+                            alignment: end;
+                            PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                primary: true;
+                                text: @tr("Done");
+                                clicked => {
+                                    root.close-customize();
+                                }
+                            }
+                        }
+                    }
+                }
+
                 // 4 with the log: after a failure, and for a dry run. Enter closes a dry run.
                 if root.with-log: done := FocusScope {
                     vertical-stretch: 1;
                     key-pressed(event) => {
                         if event.text == Key.Return && root.finished {
-                            root.finish();
+                            if root.restart-offer {
+                                root.restart();
+                            } else {
+                                root.finish();
+                            }
                             return accept;
                         }
                         return reject;
@@ -2843,7 +3028,7 @@ export component AppWindow inherits Window {
                             }
                         }
 
-                        if root.warned: PillButton {
+                        if root.warned && !root.restart-offer: PillButton {
                             reveal(y, h) => {
                                 root.reveal(y, h);
                             }
@@ -2853,6 +3038,33 @@ export component AppWindow inherits Window {
                             text: @tr("Close");
                             clicked => {
                                 root.finish();
+                            }
+                        }
+
+                        if root.restart-offer: HorizontalLayout {
+                            spacing: 12 * root.px;
+                            alignment: end;
+                            PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                text: @tr("Later");
+                                clicked => {
+                                    root.finish();
+                                }
+                            }
+
+                            PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                primary: true;
+                                text: @tr("Restart now");
+                                clicked => {
+                                    root.restart();
+                                }
                             }
                         }
 
@@ -3107,7 +3319,7 @@ export component AppWindow inherits Window {
                             }
                             px: root.px;
                             text: @tr("Advanced");
-                            summary: (root.install-encrypt ? @tr("{} · encrypted", root.install-fs) : root.install-fs) + (root.desk-changed ? " · " + root.desk-label : "");
+                            summary: (root.install-encrypt ? @tr("{} · encrypted", root.install-fs) : root.install-fs) + (root.desk-changed ? " · " + root.desk-label : "") + (root.kern-offer && root.kern-index != root.kern-now ? " · " + root.kern-label : "");
                             open <=> root.install-adv-open;
                         }
 
@@ -3143,6 +3355,20 @@ export component AppWindow inherits Window {
                             value: root.desk-label;
                             clicked => {
                                 root.open-desktops();
+                            }
+                        }
+
+                        // A live ISO: the installed system installs the kernel at its first start.
+                        if root.install-state == 1 && root.install-adv && root.install-adv-open && root.desk-live && root.kern-offer: SettingRow {
+                            height: 40 * root.px;
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            label: @tr("Kernel");
+                            value: root.kern-label;
+                            clicked => {
+                                root.open-kernels();
                             }
                         }
 
