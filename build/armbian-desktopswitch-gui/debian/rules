@@ -1,0 +1,27 @@
+#!/usr/bin/make -f
+# Source: build/armbian-desktopswitch-gui/ in armbian/external.
+# Rust 1.85 or newer. Ubuntu noble has it in /usr/lib/rust-1.85/bin (rustc-1.85,
+# cargo-1.85). Build scripts call "rustc": put that directory first in PATH.
+export CARGO_HOME = $(CURDIR)/debian/cargo-home
+export CARGO_TARGET_DIR = $(CURDIR)/target
+export PATH := $(if $(wildcard /usr/lib/rust-1.85/bin),/usr/lib/rust-1.85/bin:)$(PATH)
+PKG = debian/armbian-desktopswitch-gui
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+override_dh_auto_install:
+	install -D -m755 target/release/armbian-desktopswitch-gui $(PKG)/usr/bin/armbian-desktopswitch-gui
+	install -D -m644 debian/armbian-desktopswitch-gui.desktop $(PKG)/usr/share/applications/armbian-desktopswitch-gui.desktop
+	install -D -m644 debian/org.armbian.desktopswitch.policy $(PKG)/usr/share/polkit-1/actions/org.armbian.desktopswitch.policy
+	install -D -m644 ui/app-icon.png $(PKG)/usr/share/icons/hicolor/128x128/apps/armbian-desktopswitch-gui.png
+	install -D -m644 icons/armbian-desktopswitch-gui.svg $(PKG)/usr/share/icons/hicolor/scalable/apps/armbian-desktopswitch-gui.svg
+
+override_dh_auto_test:
+	cargo test --release --locked
+
+override_dh_auto_clean:
+	rm -rf target debian/cargo-home

@@ -1,0 +1,173 @@
+// Armbian desktop switch: choose a desktop and a tier. The switch runs at the next start.
+import { Button, ListView, VerticalBox, HorizontalBox, Palette } from "std-widgets.slint";
+
+export struct Desk {
+    name: string,
+    title: string,
+    detail: string,
+}
+
+// The icon of a desktop: a picture of its layout (icons/gen.py).
+global Icons {
+    public pure function of(name: string) -> image {
+        if name == "bianbu" { return @image-url("icons/bianbu.png"); }
+        if name == "budgie" { return @image-url("icons/budgie.png"); }
+        if name == "cinnamon" { return @image-url("icons/cinnamon.png"); }
+        if name == "cosmic" { return @image-url("icons/cosmic.png"); }
+        if name == "cutefish" { return @image-url("icons/cutefish.png"); }
+        if name == "deepin" { return @image-url("icons/deepin.png"); }
+        if name == "gnome" { return @image-url("icons/gnome.png"); }
+        if name == "hyprland" { return @image-url("icons/hyprland.png"); }
+        if name == "i3-wm" { return @image-url("icons/i3-wm.png"); }
+        if name == "kde-plasma" { return @image-url("icons/kde-plasma.png"); }
+        if name == "lxqt" { return @image-url("icons/lxqt.png"); }
+        if name == "mate" { return @image-url("icons/mate.png"); }
+        if name == "plasma-mobile" { return @image-url("icons/plasma-mobile.png"); }
+        if name == "xfce" { return @image-url("icons/xfce.png"); }
+        if name == "xmonad" { return @image-url("icons/xmonad.png"); }
+        return @image-url("icons/default.png");
+    }
+}
+
+export component AppWindow inherits Window {
+    title: @tr("Switch desktop");
+    icon: @image-url("app-icon.png");
+    preferred-width: 460px;
+    preferred-height: 480px;
+    min-width: 360px;
+    min-height: 380px;
+
+    // 0: the list loads, 1: choose, 2: download, 3: restart, 4: no switch here.
+    in property <int> state;
+    in property <[Desk]> desktops;
+    in property <string> installed-name;
+    in-out property <int> desktop: -1;
+    in-out property <int> tier: 1;
+    in property <string> installed;
+    in property <string> status;
+    in property <bool> status-error;
+    in property <bool> can-apply;
+    in property <bool> has-request;
+
+    callback changed();
+    callback apply();
+    callback cancel-request();
+    callback restart();
+
+    init => { keys.focus(); }
+
+    VerticalBox {
+        Text {
+            text: root.installed;
+            wrap: word-wrap;
+            font-weight: 600;
+        }
+
+        if root.state == 0: Text {
+            text: @tr("Reading the desktop list ...");
+            horizontal-alignment: center;
+        }
+
+        // Up and Down select a desktop: the rows themselves take no focus.
+        keys := FocusScope {
+            vertical-stretch: 1;
+            key-pressed(event) => {
+                if root.state != 1 { return reject; }
+                if event.text == Key.UpArrow && root.desktop > 0 {
+                    root.desktop -= 1;
+                    root.changed();
+                    return accept;
+                }
+                if event.text == Key.DownArrow && root.desktop < root.desktops.length - 1 {
+                    root.desktop += 1;
+                    root.changed();
+                    return accept;
+                }
+                return reject;
+            }
+            ListView {
+                vertical-stretch: 1;
+                for d[i] in root.desktops: Rectangle {
+                    height: 60px;
+                    border-radius: 8px;
+                    background: i == root.desktop ? Palette.selection-background.transparentize(65%) : area.has-hover && root.state == 1 ? Palette.foreground.transparentize(94%) : transparent;
+                    area := TouchArea {
+                        enabled: root.state == 1;
+                        clicked => {
+                            root.desktop = i;
+                            root.changed();
+                            keys.focus();
+                        }
+                    }
+                    HorizontalLayout {
+                        padding: 8px;
+                        spacing: 12px;
+                        Image {
+                            source: Icons.of(d.name);
+                            width: 44px;
+                            height: 44px;
+                        }
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            alignment: center;
+                            spacing: 2px;
+                            Text { text: d.title; font-weight: 600; }
+                            Text {
+                                text: d.detail;
+                                color: Palette.foreground.transparentize(40%);
+                                overflow: elide;
+                            }
+                        }
+                        if d.name == root.installed-name: Text {
+                            text: @tr("Installed");
+                            vertical-alignment: center;
+                            color: Palette.foreground.transparentize(40%);
+                        }
+                    }
+                }
+            }
+        }
+
+        Text { text: @tr("Packages"); }
+        HorizontalBox {
+            padding: 0;
+            // Not checkable: the button would toggle itself. The tier marks the choice.
+            for name[i] in [@tr("Minimal"), @tr("Mid"), @tr("Full")]: Button {
+                text: name;
+                primary: root.tier == i;
+                enabled: root.state == 1;
+                clicked => {
+                    root.tier = i;
+                    root.changed();
+                }
+            }
+        }
+
+        // No animation: a window that redraws all the time can stop on GNOME (Wayland).
+        Text {
+            text: root.status;
+            wrap: word-wrap;
+            color: root.status-error ? #c01c28 : Palette.foreground;
+        }
+
+        HorizontalBox {
+            padding: 0;
+            alignment: end;
+            if root.has-request && (root.state == 1 || root.state == 3): Button {
+                text: @tr("Cancel the switch");
+                clicked => { root.cancel-request(); }
+            }
+            if root.state == 3: Button {
+                text: @tr("Restart now");
+                primary: true;
+                clicked => { root.restart(); }
+            }
+            if root.state != 3: Button {
+                text: @tr("Apply");
+                primary: true;
+                enabled: root.can-apply && root.state == 1;
+                clicked => { root.apply(); }
+            }
+        }
+    }
+}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Switch desktop
+Comment=Choose another desktop. The switch runs at the next start.
+Exec=armbian-desktopswitch-gui
+Icon=armbian-desktopswitch-gui
+Terminal=false
+StartupWMClass=armbian-desktopswitch-gui
+Categories=Settings;System;
+Keywords=desktop;environment;gnome;kde;xfce;cinnamon;cosmic;

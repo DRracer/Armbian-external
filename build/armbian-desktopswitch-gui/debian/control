@@ -1,0 +1,31 @@
+Source: armbian-desktopswitch-gui
+Section: admin
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cargo (>= 1.85) | cargo-1.85,
+ rustc (>= 1.85) | rustc-1.85,
+ pkgconf,
+ libfontconfig-dev,
+ libxkbcommon-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/armbian/external
+
+Package: armbian-desktopswitch-gui
+Architecture: any
+Depends: ${shlibs:Depends},
+ ${misc:Depends},
+ armbian-config,
+ fonts-dejavu-core,
+ libfontconfig1,
+ libxkbcommon0,
+ libxkbcommon-x11-0,
+ libwayland-client0,
+ libxcursor1,
+ libxi6,
+ libxrandr2,
+ pkexec | policykit-1
+Description: Armbian desktop switch
+ Choose another desktop and its package tier: minimal, mid or full. The
+ packages download at once. The switch runs at the next start, before the
+ display manager. The old desktop goes after the new one starts.

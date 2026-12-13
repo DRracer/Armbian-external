@@ -1,0 +1,21 @@
+name: armbian-desktopswitch-gui
+method: build
+# Armbian desktop switch (GPL-3.0): choose another desktop and its tier on a
+# running system. The packages download at once, the switch runs at the next
+# start (armbian-desktop-switch, armbian/build#11828). Local source and
+# packaging in build/armbian-desktopswitch-gui/.
+# Rust 1.85 or newer: not bookworm and jammy. noble uses rustc-1.85.
+version: 0.1.0
+releases:
+- trixie
+- forky
+- sid
+- noble
+- resolute
+architectures:
+- amd64
+- arm64
+- riscv64
+target: utils
+install:
+- armbian-desktopswitch-gui

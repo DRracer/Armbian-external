@@ -1,0 +1,6 @@
+armbian-desktopswitch-gui (0.1.0) unstable; urgency=medium
+
+  * First release: choose a desktop and its tier. The packages download at
+    once. The switch runs at the next start (armbian-desktop-switch).
+
+ -- Igor Pecovnik <igor@armbian.com>  Sun, 13 Dec 2026 00:48:26 +0100

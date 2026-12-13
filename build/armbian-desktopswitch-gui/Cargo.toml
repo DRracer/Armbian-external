@@ -1,0 +1,21 @@
+[package]
+name = "armbian-desktopswitch-gui"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+# Pick crate versions that build with rust-version (trixie: 1.85).
+resolver = "3"
+license = "GPL-3.0-only"
+description = "Armbian desktop switch"
+
+[dependencies]
+slint = { version = "~1.13", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-software", "software-renderer-systemfonts", "image-default-formats"] }
+serde_json = "1"
+
+[build-dependencies]
+slint-build = "~1.13"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

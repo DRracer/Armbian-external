@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: armbian-desktopswitch-gui
+Source: https://github.com/armbian/external/tree/main/build/armbian-desktopswitch-gui
+
+Files: *
+Copyright: Armbian <info@armbian.com>
+License: GPL-3.0-only
+ On Debian systems, the full text is in /usr/share/common-licenses/GPL-3.
+
