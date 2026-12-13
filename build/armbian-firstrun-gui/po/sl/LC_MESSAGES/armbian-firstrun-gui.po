@@ -11,235 +11,255 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
 
-#: ui/app.slint:1059
+#: ui/app.slint:1061
 msgctxt "GitCard"
 msgid "Sign in to push and sign commits from this device."
 msgstr "Prijavi se, da lahko s te naprave potiskaš in podpisuješ commite."
 
-#: ui/app.slint:1059
+#: ui/app.slint:1061
 msgctxt "GitCard"
 msgid "Sign in to sign commits from this device."
 msgstr "Prijavi se, da lahko s te naprave podpisuješ commite."
 
-#: ui/app.slint:1068
+#: ui/app.slint:1070
 msgctxt "GitCard"
 msgid "Push from this device"
 msgstr "Potiskanje s te naprave"
 
-#: ui/app.slint:1096
+#: ui/app.slint:1098
 msgctxt "GitCard"
 msgid "Sign in"
 msgstr "Prijava"
 
-#: ui/app.slint:1096
+#: ui/app.slint:1098
 msgctxt "GitCard"
 msgid "Try again"
 msgstr "Poskusi znova"
 
-#: ui/app.slint:1106
+#: ui/app.slint:1108
 msgctxt "GitCard"
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: ui/app.slint:1116
+#: ui/app.slint:1118
 msgctxt "GitCard"
 msgid "Sign out"
 msgstr "Odjava"
 
-#: ui/app.slint:1152
+#: ui/app.slint:1154
 msgctxt "GitCard"
 msgid "Scan the QR code, or open"
 msgstr "Skeniraj kodo QR ali odpri"
 
-#: ui/app.slint:1170
+#: ui/app.slint:1172
 msgctxt "GitCard"
 msgid "Code:"
 msgstr "Koda:"
 
-#: ui/app.slint:1329
+#: ui/app.slint:1410
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Nastavitev Armbiana"
 
-#: ui/app.slint:1577
+#: ui/app.slint:1658
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Nastavitev ni uspela"
 
-#: ui/app.slint:1577
+#: ui/app.slint:1658
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Namestitev končana"
 
-#: ui/app.slint:1577
+#: ui/app.slint:1658
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Preizkusni zagon je končan"
 
-#: ui/app.slint:1577
+#: ui/app.slint:1658
 msgctxt "AppWindow"
 msgid "Applying settings"
 msgstr "Uveljavljanje nastavitev"
 
-#: ui/app.slint:1578
+#: ui/app.slint:1659
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "Besedilna nastavitev postavi enaka vprašanja na tem zaslonu."
 
-#: ui/app.slint:1578
+#: ui/app.slint:1659
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "Nastavitev GitHuba je bila preskočena. Pritisni Enter za zapiranje."
 
-#: ui/app.slint:1578
+#: ui/app.slint:1659
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Za zapiranje pritisnite Enter."
 
-#: ui/app.slint:1771
+#: ui/app.slint:1680 ui/app.slint:2756
+msgctxt "AppWindow"
+msgid "minimal"
+msgstr "minimalno"
+
+#: ui/app.slint:1680 ui/app.slint:2756
+msgctxt "AppWindow"
+msgid "mid"
+msgstr "srednje"
+
+#: ui/app.slint:1680 ui/app.slint:2756
+msgctxt "AppWindow"
+msgid "full"
+msgstr "polno"
+
+#: ui/app.slint:1877
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Povezava z omrežjem Wi-Fi"
 
-#: ui/app.slint:1772
+#: ui/app.slint:1878
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Izberite omrežje in vnesite geslo."
 
-#: ui/app.slint:1781 ui/app.slint:2262 ui/app.slint:2452
+#: ui/app.slint:1887 ui/app.slint:2368 ui/app.slint:2571
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Tipkovnica"
 
-#: ui/app.slint:1802
+#: ui/app.slint:1908
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Spremeni"
 
-#: ui/app.slint:1815
+#: ui/app.slint:1921
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Išči"
 
-#: ui/app.slint:1873
+#: ui/app.slint:1979
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Odprto"
 
-#: ui/app.slint:1934 ui/app.slint:2112
+#: ui/app.slint:2040 ui/app.slint:2218
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Geslo"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1938
+#: ui/app.slint:2044
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Geslo za {}"
 
-#: ui/app.slint:1972
+#: ui/app.slint:2078
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Poveži  →"
 
-#: ui/app.slint:1986
+#: ui/app.slint:2092
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Preskoči za zdaj"
 
-#: ui/app.slint:2046
+#: ui/app.slint:2152
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Hitra nastavitev"
 
-#: ui/app.slint:2048
+#: ui/app.slint:2154
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Ustvarite račun in dokončajte nastavitev."
 
-#: ui/app.slint:2056
+#: ui/app.slint:2162
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Uporabniško ime"
 
-#: ui/app.slint:2057
+#: ui/app.slint:2163
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "uporabniško ime ali @github-user"
 
-#: ui/app.slint:2057
+#: ui/app.slint:2163
 msgctxt "AppWindow"
 msgid "username"
 msgstr "uporabniško ime"
 
-#: ui/app.slint:2058
+#: ui/app.slint:2164
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "Vpiši uporabniško ime za lokalni račun ali @uporabnik za uvoz profila GitHub."
 
-#: ui/app.slint:2115
+#: ui/app.slint:2221
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "To geslo je tudi geslo za root."
 
-#: ui/app.slint:2132
+#: ui/app.slint:2238
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Potrdite geslo"
 
-#: ui/app.slint:2137
+#: ui/app.slint:2243
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "Gesli se ne ujemata."
 
-#: ui/app.slint:2155
+#: ui/app.slint:2261
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Prilagodi"
 
-#: ui/app.slint:2168
+#: ui/app.slint:2274
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Polno ime"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2169 ui/app.slint:2187
+#: ui/app.slint:2275 ui/app.slint:2293
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "iz {}"
 
-#: ui/app.slint:2186
+#: ui/app.slint:2292
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Lokalni uporabnik"
 
-#: ui/app.slint:2210 ui/app.slint:2418
+#: ui/app.slint:2316 ui/app.slint:2537
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Časovni pas"
 
-#: ui/app.slint:2224 ui/app.slint:2435
+#: ui/app.slint:2330 ui/app.slint:2554
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Jezik"
 
-#: ui/app.slint:2241
+#: ui/app.slint:2347
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Lupina"
 
-#: ui/app.slint:2277
+#: ui/app.slint:2383 ui/app.slint:3142
+msgctxt "AppWindow"
+msgid "Desktop"
+msgstr "Namizje"
+
+#: ui/app.slint:2396
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Onemogoči prijavo root z geslom prek SSH"
 
-#: ui/app.slint:2279
+#: ui/app.slint:2398
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root se prek SSH prijavi samo s ključem: uvoženi ključi SSH delujejo tudi za root."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2291
+#: ui/app.slint:2410
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
@@ -248,389 +268,417 @@ msgstr[1] "Uvozi {n} ključa SSH"
 msgstr[2] "Uvozi {n} ključe SSH"
 msgstr[3] "Uvozi {n} ključev SSH"
 
-#: ui/app.slint:2301
+#: ui/app.slint:2420
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "Uporabi armbian-dotfiles"
 
-#: ui/app.slint:2312
+#: ui/app.slint:2431
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Preizkusni zagon: nastavitve gredo samo v datoteko."
 
-#: ui/app.slint:2322
+#: ui/app.slint:2441
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Nastavi  →"
 
-#: ui/app.slint:2337
+#: ui/app.slint:2456
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Izberite tipkovnico"
 
-#: ui/app.slint:2337
+#: ui/app.slint:2456
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Regija in tipkovnica"
 
-#: ui/app.slint:2338
+#: ui/app.slint:2457
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "S to tipkovnico vnesete geslo za Wi-Fi."
 
-#: ui/app.slint:2470
+#: ui/app.slint:2589
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Poišči časovni pas"
 
-#: ui/app.slint:2487
+#: ui/app.slint:2606
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Poišči jezik"
 
-#: ui/app.slint:2504
+#: ui/app.slint:2623
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Poišči tipkovnico"
 
-#: ui/app.slint:2533
+#: ui/app.slint:2652 ui/app.slint:2769
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: ui/app.slint:2545
+#: ui/app.slint:2664 ui/app.slint:2781
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Končano"
 
-#: ui/app.slint:2616
+#: ui/app.slint:2716
+msgctxt "AppWindow"
+msgid "Choose a desktop"
+msgstr "Izberite namizje"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2717
+msgctxt "AppWindow"
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Drugo namizje se prenese med namestitvijo in ob prvem zagonu zamenja {}."
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2717
+msgctxt "AppWindow"
+msgid "Another desktop downloads at setup and replaces {}."
+msgstr "Drugo namizje se prenese med nastavitvijo in zamenja {}."
+
+#: ui/app.slint:2729
+msgctxt "AppWindow"
+msgid "installed"
+msgstr "nameščeno"
+
+#: ui/app.slint:2744
+msgctxt "AppWindow"
+msgid "Packages"
+msgstr "Paketi"
+
+#: ui/app.slint:2853
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Zapri"
 
-#: ui/app.slint:2629
+#: ui/app.slint:2866
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Nadaljuj v besedilnem načinu"
 
-#: ui/app.slint:2702
+#: ui/app.slint:2939
 msgctxt "AppWindow"
 msgid "Install to another drive?"
 msgstr "Namestim na drug pogon?"
 
-#: ui/app.slint:2703
+#: ui/app.slint:2940
 msgctxt "AppWindow"
 msgid "Install next to Windows?"
 msgstr "Namestim poleg sistema Windows?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2704
+#: ui/app.slint:2941
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "Izbrišem {}?"
 
-#: ui/app.slint:2705
+#: ui/app.slint:2942
 msgctxt "AppWindow"
 msgid "Preparing the install"
 msgstr "Pripravljam namestitev"
 
-#: ui/app.slint:2705
+#: ui/app.slint:2942
 msgctxt "AppWindow"
 msgid "Preparing the copy"
 msgstr "Pripravljam kopijo"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2706
+#: ui/app.slint:2943
 msgctxt "AppWindow"
 msgid "Installing to {}"
 msgstr "Nameščam na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2706
+#: ui/app.slint:2943
 msgctxt "AppWindow"
 msgid "Copying to {}"
 msgstr "Kopiranje na {}"
 
-#: ui/app.slint:2707
+#: ui/app.slint:2944
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "Namestitev končana"
 
-#: ui/app.slint:2707
+#: ui/app.slint:2944
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "Kopiranje končano"
 
-#: ui/app.slint:2708
+#: ui/app.slint:2945
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "Izberite, od kod teče ta sistem."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2709
+#: ui/app.slint:2946
 msgctxt "AppWindow"
 msgid "Own partition on {}. Windows and its files stay."
 msgstr "Svoj razdelek na {}. Windows in datoteke ostanejo."
 
-#: ui/app.slint:2710
+#: ui/app.slint:2947
 msgctxt "AppWindow"
 msgid "New partitions. Advanced: file system, encryption."
 msgstr "Novi razdelki. Napredno: datotečni sistem, šifriranje."
 
-#: ui/app.slint:2711
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2948
 msgctxt "AppWindow"
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Namestitev naredi nove razdelke z datotečnim sistemom {}. Za šifriranje ali drug datotečni sistem uporabite armbian-install."
 
-#: ui/app.slint:2712
+#: ui/app.slint:2949
 msgctxt "AppWindow"
 msgid "Copies this system as it is. Advanced: a new install."
 msgstr "Kopira ta sistem, kakršen je. Napredno: nova namestitev."
 
-#: ui/app.slint:2713
+#: ui/app.slint:2950
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Kopija je ta sistem, kakršen je. Za lastne razdelke, šifriranje ali datotečni sistem ga še naprej uporabljajte s tega medija in pozneje zaženite armbian-install."
 
-#: ui/app.slint:2714
+#: ui/app.slint:2951
 msgctxt "AppWindow"
 msgid "Making Windows smaller. This can take some minutes. Do not power off."
 msgstr "Zmanjševanje sistema Windows. To lahko traja nekaj minut. Ne izklapljajte računalnika."
 
-#: ui/app.slint:2715
+#: ui/app.slint:2952
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Preverjam pogone in shranjujem odprte datoteke. Ne izklopite računalnika."
 
-#: ui/app.slint:2716
+#: ui/app.slint:2953
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Ne izklapljajte računalnika."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2717
+#: ui/app.slint:2954
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again. In the boot menu, choose Armbian or Windows."
 msgstr "Namestitev je trajala {} s. Izklopite računalnik, odstranite namestitveni medij in ga znova zaženite. V zagonskem meniju izberite Armbian ali Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2718
+#: ui/app.slint:2955
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Namestitev je trajala {} s. Izklopite računalnik, odstranite namestitveni medij in ga znova zaženite."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2719
+#: ui/app.slint:2956
 msgctxt "AppWindow"
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Kopiranje je trajalo {} s. Izklopite računalnik, odstranite namestitveni medij in ga znova zaženite."
 
-#: ui/app.slint:2731
+#: ui/app.slint:2968
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Preizkusi brez namestitve"
 
-#: ui/app.slint:2731
+#: ui/app.slint:2968
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Ostani na tem mediju"
 
-#: ui/app.slint:2732
+#: ui/app.slint:2969
 msgctxt "AppWindow"
 msgid "Install next to Windows on"
 msgstr "Namesti poleg sistema Windows na"
 
-#: ui/app.slint:2733
+#: ui/app.slint:2970
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "Namesti ta sistem na"
 
-#: ui/app.slint:2733
+#: ui/app.slint:2970
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Kopiraj ta sistem na"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2753
+#: ui/app.slint:2990
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Vsi razdelki in vsi podatki na {} bodo izgubljeni."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2758 ui/app.slint:2799
+#: ui/app.slint:2995 ui/app.slint:3042
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Izbriši vse podatke na {}"
 
-#: ui/app.slint:2764
+#: ui/app.slint:3004
 msgctxt "AppWindow"
 msgid "Write u-boot to the SPI flash"
 msgstr "Zapiši u-boot v SPI flash"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2765
+#: ui/app.slint:3005
 msgctxt "AppWindow"
 msgid "The board starts from {} only this way. It replaces the bootloader in SPI."
 msgstr "Plošča se z {} zažene samo tako. Zamenja zagonski nalagalnik v SPI."
 
-#: ui/app.slint:2780
+#: ui/app.slint:3023
 msgctxt "AppWindow"
 msgid "New partition"
 msgstr "Nov razdelek"
 
-#: ui/app.slint:2780
+#: ui/app.slint:3023
 msgctxt "AppWindow"
 msgid "Replace the Linux on"
 msgstr "Zamenjaj Linux na"
 
-#: ui/app.slint:2781
+#: ui/app.slint:3024
 msgctxt "AppWindow"
 msgid "Free space first, then space from Windows"
 msgstr "Najprej prosti prostor, nato prostor sistema Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2794
+#: ui/app.slint:3037
 msgctxt "AppWindow"
 msgid "{} is too small for Armbian."
 msgstr "{} je premajhen za Armbian."
 
-#: ui/app.slint:2800
+#: ui/app.slint:3043
 msgctxt "AppWindow"
 msgid "Windows does not change."
 msgstr "Windows se ne spremeni."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2810
+#: ui/app.slint:3056
 msgctxt "AppWindow"
 msgid "Size for Armbian: {} GiB"
 msgstr "Velikost za Armbian: {} GiB"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2825
+#: ui/app.slint:3071
 msgctxt "AppWindow"
 msgid "Windows gets {} GiB smaller."
 msgstr "Windows postane manjši za {} GiB."
 
-#: ui/app.slint:2826
+#: ui/app.slint:3072
 msgctxt "AppWindow"
 msgid "Only free space is used. Windows does not change."
 msgstr "Uporabi se le prosti prostor. Windows se ne spremeni."
 
-#: ui/app.slint:2833
+#: ui/app.slint:3079
 msgctxt "AppWindow"
 msgid "There is not enough free space for Armbian, and Windows cannot get smaller."
 msgstr "Za Armbian ni dovolj prostega prostora, sistema Windows pa ni mogoče zmanjšati."
 
-#: ui/app.slint:2845
+#: ui/app.slint:3091
 msgctxt "AppWindow"
 msgid "Back up first: a power cut can damage Windows."
 msgstr "Najprej varnostna kopija: izpad elektrike lahko poškoduje Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2850
+#: ui/app.slint:3096
 msgctxt "AppWindow"
 msgid "Make Windows smaller on {}"
 msgstr "Zmanjšaj Windows na {}"
 
-#: ui/app.slint:2860
+#: ui/app.slint:3109
 msgctxt "AppWindow"
 msgid "Advanced"
 msgstr "Napredno"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2861
+#: ui/app.slint:3110
 msgctxt "AppWindow"
 msgid "{} · encrypted"
 msgstr "{} · šifrirano"
 
-#: ui/app.slint:2870
+#: ui/app.slint:3119
 msgctxt "AppWindow"
 msgid "File system"
 msgstr "Datotečni sistem"
 
-#: ui/app.slint:2891
+#: ui/app.slint:3154
 msgctxt "AppWindow"
 msgid "Encrypt Armbian"
 msgstr "Šifriraj Armbian"
 
-#: ui/app.slint:2892
+#: ui/app.slint:3155
 msgctxt "AppWindow"
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "Geslo odklene Armbian ob vsakem zagonu."
 
-#: ui/app.slint:2905
+#: ui/app.slint:3168
 msgctxt "AppWindow"
 msgid "Passphrase"
 msgstr "Geslo za šifriranje"
 
-#: ui/app.slint:2920
+#: ui/app.slint:3183
 msgctxt "AppWindow"
 msgid "Confirm passphrase"
 msgstr "Potrdi geslo"
 
-#: ui/app.slint:2924
+#: ui/app.slint:3187
 msgctxt "AppWindow"
 msgid "The passphrases are not the same."
 msgstr "Gesli nista enaki."
 
-#: ui/app.slint:2936
+#: ui/app.slint:3199
 msgctxt "AppWindow"
 msgid "No passphrase: unlocks itself, no protection if stolen."
 msgstr "Brez gesla: odklene se sam, brez zaščite ob kraji."
 
-#: ui/app.slint:2959
+#: ui/app.slint:3222
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Zaženi brez namestitve"
 
-#: ui/app.slint:2959
+#: ui/app.slint:3222
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Obdrži ta medij in zaženi"
 
-#: ui/app.slint:2960
+#: ui/app.slint:3223
 msgctxt "AppWindow"
 msgid "Install next to Windows"
 msgstr "Namesti poleg sistema Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2961
+#: ui/app.slint:3224
 msgctxt "AppWindow"
 msgid "Install to {}"
 msgstr "Namesti na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2961
+#: ui/app.slint:3224
 msgctxt "AppWindow"
 msgid "Copy to {}"
 msgstr "Kopiraj na {}"
 
-#: ui/app.slint:2962
+#: ui/app.slint:3225
 msgctxt "AppWindow"
 msgid "Install"
 msgstr "Namesti"
 
-#: ui/app.slint:2963
+#: ui/app.slint:3226
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Izbriši in namesti"
 
-#: ui/app.slint:2963
+#: ui/app.slint:3226
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Izbriši in kopiraj"
 
-#: ui/app.slint:2964
+#: ui/app.slint:3227
 msgctxt "AppWindow"
 msgid "Powering off"
 msgstr "Izklapljam"
 
-#: ui/app.slint:2965
+#: ui/app.slint:3228
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Izklopi"
 
-#: ui/app.slint:2979
+#: ui/app.slint:3242
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Nazaj"
@@ -756,76 +804,81 @@ msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}.
 msgstr "GitHub je dodal ključ \"{}\" za prijavo, ne pa za podpisovanje (HTTP {}): {}. Odstrani ključ v nastavitvah GitHuba."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:215
+#: src/main.rs:268
 msgid "Signed in as {}. Commits use {}."
 msgstr "Prijavljen kot {}. Commiti uporabljajo {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:250 src/tui.rs:1532 src/tui.rs:1664
+#: src/main.rs:303 src/tui.rs:1573 src/tui.rs:1705
 msgid "GitHub setup skipped: {}"
 msgstr "Nastavitev GitHuba preskočena: {}"
 
-#: src/main.rs:323 src/tui.rs:975
+#: src/main.rs:376 src/tui.rs:1014
 msgid "Changes are lost at power-off."
 msgstr "Spremembe se ob izklopu izgubijo."
 
-#: src/main.rs:386
+#: src/main.rs:439
 msgid "as is"
 msgstr "kot je"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:448
+#: src/main.rs:486
+msgid "The desktop choice cannot be saved: {}"
+msgstr "Izbire namizja ni mogoče shraniti: {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:518
 msgid "The install failed: {}"
 msgstr "Namestitev ni uspela: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:448 src/tui.rs:1002
+#: src/main.rs:518 src/tui.rs:1041
 msgid "The copy failed: {}"
 msgstr "Kopiranje ni uspelo: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:475
+#: src/main.rs:545
 msgid "Cannot save the answers: {}"
 msgstr "Odgovorov ni mogoče shraniti: {}"
 
-#: src/main.rs:520 src/tui.rs:831
+#: src/main.rs:590 src/tui.rs:869
 msgid "Searching for networks"
 msgstr "Iskanje omrežij"
 
-#: src/main.rs:547 src/tui.rs:860
+#: src/main.rs:617 src/tui.rs:898
 msgid "No networks found."
 msgstr "Ni najdenih omrežij."
 
-#: src/main.rs:1162 src/tui.rs:1426
+#: src/main.rs:1275 src/tui.rs:1467
 msgid "Enter the password of the network."
 msgstr "Vnesite geslo omrežja."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1167 src/tui.rs:1431 src/tui.rs:1651
+#: src/main.rs:1280 src/tui.rs:1472 src/tui.rs:1692
 msgid "Connecting to {}"
 msgstr "Povezovanje z {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1259 src/tui.rs:1494
+#: src/main.rs:1372 src/tui.rs:1535
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Ni izvedeno v preizkusnem zagonu: dodajanje ključa SSH te naprave v račun GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1262 src/tui.rs:1491
+#: src/main.rs:1375 src/tui.rs:1532
 msgid "Dry run. Written to {}:"
 msgstr "Preizkusni zagon. Zapisano v {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1263 src/main.rs:1267 src/tui.rs:1498 src/tui.rs:1509 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1376 src/main.rs:1380 src/tui.rs:1539 src/tui.rs:1550 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Ni mogoče zapisati {}: {}"
 
-#: src/main.rs:1381 src/tui.rs:1807
+#: src/main.rs:1494 src/tui.rs:1848
 msgid "Checking the network"
 msgstr "Preverjanje omrežja"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2210
+#: src/tui.rs:2259
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} ključ z {} · uporabnik {}"
@@ -834,347 +887,356 @@ msgstr[2] "{n} ključi z {} · uporabnik {}"
 msgstr[3] "{n} ključev z {} · uporabnik {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:451
+#: src/tui.rs:484
 msgid "The setup continues on {}."
 msgstr "Nastavitev se nadaljuje na {}."
 
-#: src/tui.rs:1049
+#: src/tui.rs:1088
 msgid "Type yes to erase the drive."
 msgstr "Vpišite yes, da izbrišete pogon."
 
-#: src/tui.rs:1223 src/wizard.rs:1052
+#: src/tui.rs:1262 src/wizard.rs:1176
 msgid "Enter a password."
 msgstr "Vnesite geslo."
 
-#: src/tui.rs:1246 src/tui.rs:1620
+#: src/tui.rs:1285 src/tui.rs:1661
 msgid "the passwords do not match"
 msgstr "gesli se ne ujemata"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1457
+#: src/tui.rs:1498
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Razporeditve tipkovnice {} ni mogoče naložiti. Tipkovnica ostane nespremenjena."
 
-#: src/tui.rs:1658 src/wizard.rs:479
+#: src/tui.rs:1699 src/wizard.rs:560
 msgid "Setting the language"
 msgstr "Nastavljanje jezika"
 
-#: src/tui.rs:1716 src/tui.rs:1718 src/tui.rs:1729
+#: src/tui.rs:1757 src/tui.rs:1759 src/tui.rs:1770
 msgid "next"
 msgstr "naprej"
 
-#: src/tui.rs:1716 src/tui.rs:1727 src/tui.rs:1729 src/tui.rs:1730 src/tui.rs:1731 src/tui.rs:1732 src/tui.rs:1733 src/tui.rs:1741 src/tui.rs:1747
+#: src/tui.rs:1757 src/tui.rs:1768 src/tui.rs:1770 src/tui.rs:1771 src/tui.rs:1772 src/tui.rs:1773 src/tui.rs:1774 src/tui.rs:1782 src/tui.rs:1788
 msgid "back"
 msgstr "nazaj"
 
-#: src/tui.rs:1716
+#: src/tui.rs:1757
 msgid "quit"
 msgstr "izhod"
 
-#: src/tui.rs:1718
+#: src/tui.rs:1759
 msgid "customize"
 msgstr "prilagodi"
 
-#: src/tui.rs:1720
+#: src/tui.rs:1761
 msgid "sign in to GitHub"
 msgstr "prijava v GitHub"
 
-#: src/tui.rs:1727
+#: src/tui.rs:1768
 msgid "try again"
 msgstr "poskusi znova"
 
-#: src/tui.rs:1728
+#: src/tui.rs:1769
 msgid "cancel"
 msgstr "prekliči"
 
-#: src/tui.rs:1730 src/tui.rs:1744
+#: src/tui.rs:1771 src/tui.rs:1785
 msgid "finish"
 msgstr "končaj"
 
-#: src/tui.rs:1731 src/tui.rs:1732 src/tui.rs:1735 src/tui.rs:1746
+#: src/tui.rs:1772 src/tui.rs:1773 src/tui.rs:1776 src/tui.rs:1787
 msgid "choose"
 msgstr "izberi"
 
-#: src/tui.rs:1731
+#: src/tui.rs:1772
 msgid "change"
 msgstr "spremeni"
 
-#: src/tui.rs:1732 src/tui.rs:1746
+#: src/tui.rs:1773 src/tui.rs:1787
 msgid "select"
 msgstr "izberi"
 
-#: src/tui.rs:1733
+#: src/tui.rs:1774
 msgid "save"
 msgstr "shrani"
 
-#: src/tui.rs:1736 src/tui.rs:1741
+#: src/tui.rs:1777 src/tui.rs:1782
 msgid "connect"
 msgstr "poveži"
 
-#: src/tui.rs:1737
+#: src/tui.rs:1778
 msgid "scan"
 msgstr "išči"
 
-#: src/tui.rs:1738 src/tui.rs:1895 src/tui.rs:2239
+#: src/tui.rs:1779 src/tui.rs:1942 src/tui.rs:2288
 msgid "keyboard"
 msgstr "tipkovnica"
 
-#: src/tui.rs:1739
+#: src/tui.rs:1780
 msgid "skip"
 msgstr "preskoči"
 
-#: src/tui.rs:1742
+#: src/tui.rs:1783
 msgid "text setup"
 msgstr "besedilna nastavitev"
 
-#: src/tui.rs:1743
+#: src/tui.rs:1784
 msgid "login"
 msgstr "prijava"
 
-#: src/tui.rs:1747
+#: src/tui.rs:1788
 msgid "erase and install"
 msgstr "izbriši in namesti"
 
-#: src/tui.rs:1747
+#: src/tui.rs:1788
 msgid "erase and copy"
 msgstr "izbriši in kopiraj"
 
-#: src/tui.rs:1749
+#: src/tui.rs:1790
 msgid "power off"
 msgstr "izklopi"
 
-#: src/tui.rs:1819
+#: src/tui.rs:1860
 msgid "Welcome to Armbian."
 msgstr "Dobrodošli v Armbianu."
 
-#: src/tui.rs:1823
+#: src/tui.rs:1864
 msgid "@name"
 msgstr "@ime"
 
-#: src/tui.rs:1824
+#: src/tui.rs:1865
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Ustvari nov račun – ali vpiši @ime in poiščem tvoj GitHub."
 
-#: src/tui.rs:1837
+#: src/tui.rs:1878
 msgid "username"
 msgstr "uporabniško ime"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1845 src/tui.rs:1958
+#: src/tui.rs:1886 src/tui.rs:2006
 msgid "password for {}"
 msgstr "geslo za {}"
 
-#: src/tui.rs:1848
+#: src/tui.rs:1889
 msgid "also for root"
 msgstr "velja tudi za root"
 
-#: src/tui.rs:1852
+#: src/tui.rs:1893
 msgid "repeat the password"
 msgstr "ponovi geslo"
 
-#: src/tui.rs:1884 src/tui.rs:2240
+#: src/tui.rs:1931 src/tui.rs:2289
 msgid "name"
 msgstr "ime in priimek"
 
-#: src/tui.rs:1885 src/tui.rs:2241
+#: src/tui.rs:1932 src/tui.rs:2290
 msgid "local username"
 msgstr "uporabniško ime"
 
-#: src/tui.rs:1895 src/tui.rs:2238
+#: src/tui.rs:1942 src/tui.rs:2287
 msgid "time zone"
 msgstr "časovni pas"
 
-#: src/tui.rs:1895 src/tui.rs:2237
+#: src/tui.rs:1942 src/tui.rs:2286
 msgid "language"
 msgstr "jezik"
 
-#: src/tui.rs:1907
+#: src/tui.rs:1942 src/tui.rs:2295
+msgid "desktop"
+msgstr "namizje"
+
+#: src/tui.rs:1955
 msgid "Nothing found."
 msgstr "Ni zadetkov."
 
-#: src/tui.rs:1930
+#: src/tui.rs:1978
 msgid "Wi-Fi network"
 msgstr "omrežje Wi-Fi"
 
-#: src/tui.rs:1943 src/tui.rs:1944
+#: src/tui.rs:1991 src/tui.rs:1992
 msgid "open"
 msgstr "odprto"
 
-#: src/tui.rs:1968
+#: src/tui.rs:2016
 msgid "Setup failed"
 msgstr "Nastavitev ni uspela"
 
-#: src/tui.rs:1975
+#: src/tui.rs:2023
 msgid "setting up"
 msgstr "nastavljam"
 
-#: src/tui.rs:1991
+#: src/tui.rs:2039
 msgid "ready"
 msgstr "pripravljeno"
 
-#: src/tui.rs:2004
+#: src/tui.rs:2052
 msgid "Dry run: nothing changed."
 msgstr "Poskusni zagon: nič se ni spremenilo."
 
-#: src/tui.rs:2019
+#: src/tui.rs:2067
 msgid "install to another drive?"
 msgstr "namestim na drug pogon?"
 
-#: src/tui.rs:2021
+#: src/tui.rs:2069
 msgid "Choose where this system runs."
 msgstr "Izberite, od kod teče ta sistem."
 
-#: src/tui.rs:2027
+#: src/tui.rs:2075
 msgid "try without installing"
 msgstr "preizkusi brez namestitve"
 
-#: src/tui.rs:2028
+#: src/tui.rs:2076
 msgid "keep running from this media"
 msgstr "ostani na tem mediju"
 
-#: src/tui.rs:2029
+#: src/tui.rs:2077
 msgid "install to"
 msgstr "namesti na"
 
-#: src/tui.rs:2030
+#: src/tui.rs:2078
 msgid "copy to"
 msgstr "kopiraj na"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2056
+#: src/tui.rs:2104
 msgid "All partitions and all data on {} are lost."
 msgstr "Vsi razdelki in vsi podatki na {} bodo izgubljeni."
 
-#: src/tui.rs:2059
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:2108
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Namestitev naredi nove razdelke z datotečnim sistemom {}. Za šifriranje ali drug datotečni sistem uporabite armbian-install."
 
-#: src/tui.rs:2061
+#: src/tui.rs:2110
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Kopija je ta sistem, kakršen je. Za lastne razdelke, šifriranje ali datotečni sistem ga še naprej uporabljajte s tega medija in pozneje zaženite armbian-install."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2065
+#: src/tui.rs:2114
 msgid "type yes to erase {}"
 msgstr "vpišite yes, da izbrišete {}"
 
-#: src/tui.rs:2075
+#: src/tui.rs:2124
 msgid "install complete"
 msgstr "namestitev končana"
 
-#: src/tui.rs:2076
+#: src/tui.rs:2125
 msgid "copy complete"
 msgstr "kopiranje končano"
 
-#: src/tui.rs:2077
+#: src/tui.rs:2126
 msgid "preparing the install"
 msgstr "pripravljam namestitev"
 
-#: src/tui.rs:2078
+#: src/tui.rs:2127
 msgid "preparing the copy"
 msgstr "pripravljam kopijo"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2079
+#: src/tui.rs:2128
 msgid "installing to {}"
 msgstr "nameščam na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2080
+#: src/tui.rs:2129
 msgid "copying to {}"
 msgstr "kopiranje na {}"
 
-#: src/tui.rs:2097
+#: src/tui.rs:2146
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Preverjam pogone in shranjujem odprte datoteke. Ne izklopite računalnika."
 
-#: src/tui.rs:2099
+#: src/tui.rs:2148
 msgid "Do not power off."
 msgstr "Ne izklapljajte računalnika."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2101
+#: src/tui.rs:2150
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Namestitev je trajala {} s. Izklopite računalnik, odstranite namestitveni medij in ga znova zaženite."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2101
+#: src/tui.rs:2150
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Kopiranje je trajalo {} s. Izklopite računalnik, odstranite namestitveni medij in ga znova zaženite."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2116
+#: src/tui.rs:2165
 msgid "sign in to GitHub as {}"
 msgstr "prijava v GitHub kot {}"
 
-#: src/tui.rs:2125
+#: src/tui.rs:2174
 msgid "Asking GitHub for a code"
 msgstr "Zahtevam kodo od GitHuba"
 
-#: src/tui.rs:2132
+#: src/tui.rs:2181
 msgid "On a phone or a computer, open"
 msgstr "Na telefonu ali računalniku odpri"
 
-#: src/tui.rs:2134
+#: src/tui.rs:2183
 msgid "and enter the code"
 msgstr "in vpiši kodo"
 
-#: src/tui.rs:2138
+#: src/tui.rs:2187
 msgid "Waiting for GitHub"
 msgstr "Čakam na GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2204
+#: src/tui.rs:2253
 msgid "signed in to GitHub as {} · user {}"
 msgstr "prijavljen v GitHub kot {} · uporabnik {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2212
+#: src/tui.rs:2261
 msgid "found on {} · user {}"
 msgstr "najden na {} · uporabnik {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2223
+#: src/tui.rs:2272
 msgid "enter looks up the account on {}"
 msgstr "enter poišče račun na {}"
 
-#: src/tui.rs:2228
+#: src/tui.rs:2277
 msgid "only lowercase letters, digits, - and _"
 msgstr "samo male črke, številke, - in _"
 
-#: src/tui.rs:2231
+#: src/tui.rs:2280
 msgid "e.g. linus · @torvalds"
 msgstr "npr. linus · @torvalds"
 
-#: src/tui.rs:2236
+#: src/tui.rs:2285
 msgid "shell"
 msgstr "lupina"
 
-#: src/tui.rs:2242
+#: src/tui.rs:2291
 msgid "SSH keys"
 msgstr "ključi SSH"
 
-#: src/tui.rs:2243
+#: src/tui.rs:2292
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2244
+#: src/tui.rs:2293
 msgid "disable root SSH password"
 msgstr "onemogoči geslo root za SSH"
 
-#: src/tui.rs:2245
+#: src/tui.rs:2294
 msgid "push from this device"
 msgstr "potiskanje s te naprave"
 
-#: src/tui.rs:2251
+#: src/tui.rs:2296
+msgid "packages"
+msgstr "paketi"
+
+#: src/tui.rs:2302
 msgid "yes"
 msgstr "da"
 
-#: src/tui.rs:2251
+#: src/tui.rs:2302
 msgid "no"
 msgstr "ne"
 
-#: src/tui.rs:2271
+#: src/tui.rs:2324
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminal je premajhen: potrebno je 60x16 ali več."
 
@@ -1186,98 +1248,114 @@ msgstr "Brezžično omrežje je izklopljeno: vklopite ga s stikalom ali tipko na
 msgid "Cannot connect: wrong password, or the network is out of range."
 msgstr "Povezava ni mogoča: napačno geslo ali omrežje ni v dosegu."
 
-#: src/wizard.rs:182 src/wizard.rs:189
+#: src/wizard.rs:140
+msgid "minimal"
+msgstr "minimalno"
+
+#: src/wizard.rs:141
+msgid "mid"
+msgstr "srednje"
+
+#: src/wizard.rs:142
+msgid "full"
+msgstr "polno"
+
+#: src/wizard.rs:247 src/wizard.rs:254
 msgid "The code expired. Sign in again."
 msgstr "Koda je potekla. Prijavi se znova."
 
-#: src/wizard.rs:188
+#: src/wizard.rs:253
 msgid "The sign-in was cancelled on GitHub."
 msgstr "Prijava je bila preklicana na GitHubu."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:190
+#: src/wizard.rs:255
 msgid "GitHub sign-in failed: {}"
 msgstr "Prijava v GitHub ni uspela: {}"
 
-#: src/wizard.rs:209
+#: src/wizard.rs:274
 msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
 msgstr "Uporabniško ime: začnite z malo črko. Uporabite samo a-z, 0-9, - in _."
 
-#: src/wizard.rs:212
+#: src/wizard.rs:277
 msgid "This username exists already."
 msgstr "To uporabniško ime že obstaja."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:341
+#: src/wizard.rs:412
 msgid "Cannot start {}: {}"
 msgstr "Ni mogoče zagnati {}: {}"
 
-#: src/wizard.rs:474
+#: src/wizard.rs:554
+msgid "Switching the desktop"
+msgstr "Menjava namizja"
+
+#: src/wizard.rs:555
 msgid "Waiting for the system to start"
 msgstr "Čakanje na zagon sistema"
 
-#: src/wizard.rs:475
+#: src/wizard.rs:556
 msgid "Waiting for the network"
 msgstr "Čakanje na omrežje"
 
-#: src/wizard.rs:476
+#: src/wizard.rs:557
 msgid "Setting the shell"
 msgstr "Nastavljanje lupine"
 
-#: src/wizard.rs:477
+#: src/wizard.rs:558
 msgid "Account created"
 msgstr "Račun je ustvarjen"
 
-#: src/wizard.rs:478
+#: src/wizard.rs:559
 msgid "Setting the time zone"
 msgstr "Nastavljanje časovnega pasu"
 
-#: src/wizard.rs:480
+#: src/wizard.rs:561
 msgid "Setting the keyboard"
 msgstr "Nastavljanje tipkovnice"
 
-#: src/wizard.rs:481
+#: src/wizard.rs:562
 msgid "Applying dotfiles"
 msgstr "Uveljavljanje dotfiles"
 
-#: src/wizard.rs:482
+#: src/wizard.rs:563
 msgid "Starting the desktop"
 msgstr "Zagon namizja"
 
-#: src/wizard.rs:815
+#: src/wizard.rs:939
 msgid "A git account needs a network connection"
 msgstr "Račun git potrebuje omrežno povezavo"
 
-#: src/wizard.rs:815
+#: src/wizard.rs:939
 msgid "Remove the @ to create a local account."
 msgstr "Odstranite @, da ustvarite lokalni račun."
 
-#: src/wizard.rs:820
+#: src/wizard.rs:944
 msgid "Type your GitHub username"
 msgstr "Vnesite uporabniško ime GitHub"
 
-#: src/wizard.rs:820
+#: src/wizard.rs:944
 msgid "For another server: @user@server"
 msgstr "Za drug strežnik: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:838
+#: src/wizard.rs:962
 msgid "Looking up {} on {}"
 msgstr "Iskanje {} na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:1006
+#: src/wizard.rs:1130
 msgid "You signed in as {}, not as {}. Sign in again."
 msgstr "Prijavil si se kot {}, ne kot {}. Prijavi se znova."
 
-#: src/wizard.rs:1036
+#: src/wizard.rs:1160
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Počakajte na račun git ali odstranite @ za lokalni račun."
 
-#: src/wizard.rs:1049
+#: src/wizard.rs:1173
 msgid "Finish the GitHub sign-in, or cancel it."
 msgstr "Dokončajte prijavo v GitHub ali jo prekličite."
 
-#: src/wizard.rs:1055
+#: src/wizard.rs:1179
 msgid "The passwords are not the same."
 msgstr "Gesli se ne ujemata."

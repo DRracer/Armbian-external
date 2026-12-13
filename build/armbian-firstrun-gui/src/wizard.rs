@@ -127,6 +127,71 @@ pub enum Msg {
     /// GitHub sign-in: the code to show. `id`: the sign-in that it is for.
     Device { id: u64, result: Result<github::DeviceCode, String> },
     SignedIn { id: u64, result: Result<github::SignedIn, String> },
+    /// The supported desktops: name, title, description.
+    Desktops(Vec<(String, String, String)>),
+}
+
+/// The desktop switch request on the system: armbian-desktop-switch reads it.
+pub const DESKTOP_SWITCH: &str = "/etc/armbian/desktop/switch";
+pub const TIERS: [&str; 3] = ["minimal", "mid", "full"];
+/// The tier as the user reads it. The request keeps the value.
+pub fn tier_label(tier: &str) -> String {
+    match tier {
+        "minimal" => tr("minimal"),
+        "mid" => tr("mid"),
+        "full" => tr("full"),
+        t => t.to_string(),
+    }
+}
+
+/// Removed before each write: no choice, no switch.
+const DESKTOP_VARS: [&str; 2] = ["PRESET_DESKTOP", "PRESET_DESKTOP_TIER"];
+
+/// The installed desktop and its tier, from /etc/armbian/desktop/<name>.tier.
+pub fn installed_desktop() -> Option<(String, String)> {
+    let mut found: Vec<(String, String)> = fs::read_dir("/etc/armbian/desktop")
+        .ok()?
+        .filter_map(|e| {
+            let path = e.ok()?.path();
+            let name = path.file_name()?.to_str()?.strip_suffix(".tier")?.to_string();
+            let tier = fs::read_to_string(&path).ok()?.trim().to_string();
+            TIERS.contains(&tier.as_str()).then_some((name, tier))
+        })
+        .collect();
+    found.sort();
+    found.into_iter().next()
+}
+
+/// The available desktops from the JSON of "module_desktops supported": name, title, description.
+/// "XFCE - lightweight and fast desktop" gives the title "XFCE".
+pub fn parse_desktops(out: &str) -> Vec<(String, String, String)> {
+    let json = out.find('[').map_or("", |i| &out[i..]);
+    let Ok(serde_json::Value::Array(all)) = serde_json::from_str::<serde_json::Value>(json) else {
+        return vec![];
+    };
+    all.iter()
+        .filter(|d| d["available"].as_bool() == Some(true))
+        .filter_map(|d| {
+            let name = d["name"].as_str()?.to_string();
+            let desc = d["description"].as_str().unwrap_or(&name).to_string();
+            let (title, detail) = desc.split_once(" - ").map_or((desc.clone(), String::new()), |(t, d)| (t.to_string(), d.to_string()));
+            Some((name, title, detail))
+        })
+        .collect()
+}
+
+/// The supported desktops for this release and architecture, in a thread.
+pub fn spawn_desktops(tx: &Sender<Msg>) {
+    let tx = tx.clone();
+    std::thread::spawn(move || {
+        let out = Command::new("armbian-config")
+            .args(["--api", "module_desktops", "supported", "status=supported"])
+            .stderr(Stdio::null())
+            .output()
+            .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
+            .unwrap_or_default();
+        let _ = tx.send(Msg::Desktops(parse_desktops(&out)));
+    });
 }
 
 /// Wi-Fi scan in a thread.
@@ -271,7 +336,7 @@ pub fn write_preset(path: &str, vars: &[(&str, String)]) -> std::io::Result<()> 
     for line in fs::read_to_string(path).unwrap_or_default().lines() {
         let key = line.split('=').next().unwrap_or("").trim();
         // An option that is off removes the value of the image too.
-        if !vars.iter().any(|(k, _)| *k == key) && !GIT_VARS.contains(&key) && key != ROOT_SSH_VAR {
+        if !vars.iter().any(|(k, _)| *k == key) && !GIT_VARS.contains(&key) && key != ROOT_SSH_VAR && !DESKTOP_VARS.contains(&key) {
             out.push_str(line);
             out.push('\n');
         }
@@ -310,7 +375,8 @@ pub fn strip_ansi(s: &str) -> String {
 
 /// Progress of armbian-firstlogin from its output: known steps, else a small step per line.
 pub fn setup_progress(line: &str, current: f32) -> f32 {
-    const STEPS: [(&str, f32); 8] = [
+    const STEPS: [(&str, f32); 9] = [
+        ("Switching the desktop", 0.02),
         ("Waiting for system to finish booting", 0.10),
         ("Waiting for network startup", 0.20),
         ("Welcome to", 0.30),
@@ -321,6 +387,11 @@ pub fn setup_progress(line: &str, current: f32) -> f32 {
         ("Now starting desktop", 0.95),
     ];
     let step = STEPS.iter().filter(|(s, _)| line.contains(s)).map(|(_, p)| *p).fold(0.0, f32::max);
+    // A desktop switch prints thousands of package lines: they do not move the bar.
+    const APT: [&str; 9] = ["Get:", "Unpacking", "Setting up", "Selecting", "Preparing", "Removing", "Purging", "Processing", "Reading"];
+    if APT.iter().any(|a| line.trim_start().starts_with(a)) {
+        return step.max(current);
+    }
     step.max(current).max((current + 0.02).min(0.9))
 }
 
@@ -426,6 +497,15 @@ pub struct Wizard {
     pub tz: List,
     pub locale: List,
     pub kb: List,
+    /// List 3: the desktops to switch to. Empty: no desktop, or no list yet.
+    pub desk: List,
+    /// The installed desktop and its tier. Empty: no desktop.
+    pub desk_now: String,
+    pub tier_now: String,
+    /// The tier of the chosen desktop.
+    pub tier: String,
+    /// The desktop descriptions, as `desk.all`.
+    pub desk_details: Vec<String>,
     /// The user changed the value: detection must not replace it.
     pub touched: [bool; 3],
     /// The username follows the first field (or the git login) until the user edits it.
@@ -470,7 +550,8 @@ pub struct Wizard {
 /// The step of the setup that a line of armbian-firstlogin starts. The text for the
 /// progress, to translate with tr().
 pub fn setup_step(line: &str) -> Option<&'static str> {
-    const STEPS: [(&str, &str); 9] = [
+    const STEPS: [(&str, &str); 10] = [
+        ("Switching the desktop", n_("Switching the desktop")),
         ("Waiting for system to finish booting", n_("Waiting for the system to start")),
         ("Waiting for network startup", n_("Waiting for the network")),
         ("Shell:", n_("Setting the shell")),
@@ -534,6 +615,12 @@ impl Wizard {
             )),
             _ => None,
         });
+        // A dry run on a system without a desktop: GNOME, for a look at the desktop page.
+        let desk_now = installed_desktop().or_else(|| dry_run.then(|| ("gnome".to_string(), "mid".to_string()))).unwrap_or_default();
+        // The start choice: the answer before a restart, else the preset of the image.
+        let pick = |r: &str, p: &str| resume.get(r).or_else(|| preset.get(p)).filter(|v| !v.is_empty()).cloned();
+        let desk_start = pick("DESKTOP", "PRESET_DESKTOP");
+        let tier_start = pick("DESKTOP_TIER", "PRESET_DESKTOP_TIER").filter(|t| TIERS.contains(&t.as_str()));
         let mut w = Wizard {
             form,
             signin: SignIn::Idle,
@@ -551,6 +638,11 @@ impl Wizard {
             },
             locale: List::new(data::locales(), start("PRESET_LOCALE", "LOCALE", locale)),
             kb: List::new(data::keyboards(), kb_preset.clone().or_else(|| resume.get("KB").cloned()).unwrap_or(kb)),
+            desk: List::new(vec![], desk_start.unwrap_or_default()),
+            desk_now: desk_now.0.clone(),
+            tier_now: desk_now.1.clone(),
+            tier: tier_start.unwrap_or(desk_now.1),
+            desk_details: vec![],
             touched: [has("PRESET_TIMEZONE") || resumed, has("PRESET_LOCALE") || resumed, kb_preset.is_some() || resumed],
             // After a restart: the user edited a field when its flag is 0.
             username_auto: resume.get("USER_AUTO").is_none_or(|v| v != "0"),
@@ -710,7 +802,9 @@ impl Wizard {
         list.pick(row);
         let changed = list.value != before;
         if changed {
-            self.touched[n] = true;
+            if let Some(t) = self.touched.get_mut(n) {
+                *t = true;
+            }
         }
         changed
     }
@@ -719,8 +813,46 @@ impl Wizard {
         match n {
             0 => &mut self.tz,
             1 => &mut self.locale,
+            3 => &mut self.desk,
             _ => &mut self.kb,
         }
+    }
+
+    /// The supported desktops came. The installed desktop is in the list, also when it is
+    /// not supported here.
+    pub fn set_desktops(&mut self, found: Vec<(String, String, String)>) {
+        if self.desk_now.is_empty() {
+            return;
+        }
+        let mut found = found;
+        if !found.iter().any(|(n, _, _)| *n == self.desk_now) {
+            found.insert(0, (self.desk_now.clone(), self.desk_now.clone(), String::new()));
+        }
+        let item = |value: &str, label: &str| Item { value: value.into(), label: label.into(), countries: vec![] };
+        // A start choice (preset or restart) that the list has, else the installed desktop.
+        let start = if found.iter().any(|(n, _, _)| *n == self.desk.value) {
+            self.desk.value.clone()
+        } else {
+            // The list rejects the desktop of the start choice: its tier goes too.
+            if !self.desk.value.is_empty() {
+                self.tier = self.tier_now.clone();
+            }
+            self.desk_now.clone()
+        };
+        self.desk = List::new(found.iter().map(|(n, t, _)| item(n, t)).collect(), start);
+        self.desk_details = found.into_iter().map(|(_, _, d)| d).collect();
+    }
+
+    /// The chosen desktop and tier, when they differ from the installed ones.
+    pub fn desktop_choice(&self) -> Option<(String, String)> {
+        let changed = !self.desk_now.is_empty() && !self.desk.value.is_empty() && (self.desk.value != self.desk_now || self.tier != self.tier_now);
+        changed.then(|| (self.desk.value.clone(), self.tier.clone()))
+    }
+
+    /// The next tier, for the text setup.
+    pub fn next_tier(&mut self) {
+        let i = TIERS.iter().position(|t| *t == self.tier).map_or(0, |i| (i + 1) % TIERS.len());
+        self.tier = TIERS[i].into();
     }
 
     /// The region page opens: keep the values for Cancel.
@@ -1096,6 +1228,11 @@ impl Wizard {
         if f.root_ssh_key_only {
             vars.push((ROOT_SSH_VAR, "yes".into()));
         }
+        // armbian-firstlogin switches the desktop before it starts.
+        if let Some((de, tier)) = self.desktop_choice() {
+            vars.push(("PRESET_DESKTOP", de));
+            vars.push(("PRESET_DESKTOP_TIER", tier));
+        }
         vars.extend(self.git_vars());
         vars
     }
@@ -1133,7 +1270,9 @@ impl Wizard {
         let one = |s: &str| s.replace('\n', " ");
         let (f, g) = (&self.form, &self.git);
         format!(
-            "NEXT={next}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_EMAIL={email}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            "NEXT={next}\nDESKTOP={}\nDESKTOP_TIER={}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_EMAIL={email}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            self.desk.value,
+            self.tier,
             self.tz.value,
             self.locale.value,
             self.kb.value,
@@ -1165,6 +1304,26 @@ impl Wizard {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn desktop_switch_lines_do_not_move_the_bar() {
+        let near = |a: f32, b: f32| (a - b).abs() < 1e-6;
+        assert!(near(setup_progress("Switching the desktop to xfce.", 0.0), 0.02));
+        assert!(near(setup_progress("Get:12 http://archive.ubuntu.com x", 0.05), 0.05));
+        assert!(near(setup_progress("Setting up xfce4 (4.20) ...", 0.05), 0.05));
+        assert!(near(setup_progress("Waiting for system to finish booting", 0.05), 0.10));
+    }
+
+    #[test]
+    fn desktops_from_json() {
+        let out = "noise\n[{\"name\":\"xfce\",\"description\":\"XFCE - lightweight and fast desktop\",\"available\":true},\
+                   {\"name\":\"mate\",\"description\":\"MATE\",\"available\":false},{\"name\":\"gnome\",\"available\":true}]";
+        let d = parse_desktops(out);
+        assert_eq!(d.len(), 2);
+        assert_eq!(d[0], ("xfce".into(), "XFCE".into(), "lightweight and fast desktop".into()));
+        assert_eq!(d[1], ("gnome".into(), "gnome".into(), String::new()));
+        assert!(parse_desktops("no json").is_empty());
+    }
 
     fn wizard() -> Wizard {
         let (tx, _rx) = std::sync::mpsc::channel();
@@ -1415,6 +1574,28 @@ mod tests {
         // The same account again: from the cache, with the earlier choices.
         assert!(w.account_edited("@octo").is_none());
         assert!(!w.form.import_dotfiles && w.git.filled == 2);
+    }
+
+    #[test]
+    fn rejected_preset_desktop_drops_its_tier() {
+        // Installed GNOME mid: not the desktop of the build host.
+        let base = || {
+            let mut w = wizard();
+            (w.desk_now, w.tier_now, w.tier) = ("gnome".into(), "mid".into(), "mid".into());
+            w.desk.value = "gnome".into();
+            w
+        };
+        let mut w = base();
+        w.desk.value = "xfce".into();
+        w.tier = "full".into();
+        w.set_desktops(vec![("cinnamon".into(), "Cinnamon".into(), String::new())]);
+        assert_eq!((w.desk.value.as_str(), w.tier.as_str()), ("gnome", "mid"));
+        assert!(w.desktop_choice().is_none());
+        // A tier-only change stays.
+        let mut w = base();
+        w.tier = "full".into();
+        w.set_desktops(vec![("xfce".into(), "XFCE".into(), String::new())]);
+        assert_eq!(w.desktop_choice(), Some(("gnome".into(), "full".into())));
     }
 
     #[test]

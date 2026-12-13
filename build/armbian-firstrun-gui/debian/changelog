@@ -1,3 +1,13 @@
+armbian-firstrun-gui (0.1.36) unstable; urgency=medium
+
+  * Choose the desktop: the supported desktops of armbian-config, and the
+    package tier. An image switches at the setup (PRESET_DESKTOP). A live
+    ISO switches at the first start of the installed system.
+  * A live ISO downloads the packages of the chosen desktop before the
+    copy: the first start of the installed system only installs them.
+
+ -- Igor Pecovnik <igor@armbian.com>  Sat, 12 Dec 2026 13:32:06 +0100
+
 armbian-firstrun-gui (0.1.35) unstable; urgency=medium
 
   * A live ISO offers the install again. The install size counted 0 on

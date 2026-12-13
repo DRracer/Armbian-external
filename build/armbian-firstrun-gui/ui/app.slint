@@ -322,6 +322,8 @@ component Segmented inherits Rectangle {
         }
     }
     in property <[string]> options;
+    // Shown in place of the options when set: translated names of the values.
+    in property <[string]> labels;
     in-out property <string> value;
     in property <length> px: 1px;
     function step(d: int) {
@@ -362,13 +364,13 @@ component Segmented inherits Rectangle {
 
     HorizontalLayout {
         padding: 3 * root.px;
-        for option in root.options: Rectangle {
+        for option[i] in root.options: Rectangle {
             border-radius: self.height / 2;
             background: option == root.value ? Theme.accent-soft : transparent;
             border-width: option == root.value ? 1px : 0px;
             border-color: Theme.accent-line;
             Text {
-                text: option;
+                text: i < root.labels.length ? root.labels[i] : option;
                 color: option == root.value ? Theme.text : Theme.dim;
                 font-size: 15 * root.px;
                 font-weight: 600;
@@ -1191,6 +1193,85 @@ component GitCard inherits Rectangle {
 }
 
 // A setting with its value. A press opens its list.
+// A desktop in the list of the desktop page. One of the rows is selected.
+component DeskRow inherits Rectangle {
+    // Slint 1.13 does not scroll a selected row into view.
+    callback reveal(length, length);
+    in property <string> title;
+    in property <string> detail;
+    in property <string> note;
+    in property <bool> selected;
+    in property <bool> focused;
+    in property <length> px: 1px;
+    callback clicked;
+    changed selected => {
+        if self.selected {
+            root.reveal(self.absolute-position.y, self.height);
+        }
+    }
+    min-height: 56 * root.px;
+    border-radius: 8 * root.px;
+    background: root.selected ? Theme.field : ta.has-hover ? Theme.field.with-alpha(0.5) : transparent;
+    border-width: root.selected && root.focused ? 2px : 0px;
+    border-color: Theme.accent;
+    HorizontalLayout {
+        padding-left: 12 * root.px;
+        padding-right: 12 * root.px;
+        spacing: 12 * root.px;
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            Rectangle {
+                width: 22 * root.px;
+                height: 22 * root.px;
+                border-radius: self.width / 2;
+                border-width: 2px;
+                border-color: root.selected ? Theme.accent-solid : Theme.edge;
+                Rectangle {
+                    width: 10 * root.px;
+                    height: 10 * root.px;
+                    border-radius: self.width / 2;
+                    background: root.selected ? Theme.accent-solid : transparent;
+                }
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            spacing: 2 * root.px;
+            HorizontalLayout {
+                spacing: 8 * root.px;
+                Text {
+                    text: root.title;
+                    color: Theme.text;
+                    font-size: 15 * root.px;
+                    overflow: elide;
+                }
+
+                if root.note != "": Text {
+                    text: root.note;
+                    color: Theme.dim;
+                    font-size: 13 * root.px;
+                    vertical-alignment: center;
+                }
+            }
+
+            if root.detail != "": Text {
+                text: root.detail;
+                color: Theme.dim;
+                font-size: 13 * root.px;
+                overflow: elide;
+            }
+        }
+    }
+
+    ta := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
 component SettingRow inherits Rectangle {
     callback reveal(length, length);
     out property <bool> has-keyboard-focus: fs.has-focus;
@@ -1579,7 +1660,32 @@ export component AppWindow inherits Window {
     // Which region list shows: 0 time zone, 1 language, 2 keyboard. Set before change-region().
     in-out property <int> region-tab: 0;
     property <bool> customize-open;
-    property <string> summary: (root.shell == "zsh" ? "Zsh" : "Bash") + " · " + root.locale + " · " + root.timezone + " · " + root.keyboard;
+    // Desktop switch at setup: the supported desktops, set by Rust. desk-now: the installed one.
+    in property <[string]> desk-names;
+    in property <[string]> desk-titles;
+    // A live ISO: the install page offers the desktop, not the account page.
+    in property <bool> desk-live;
+    // The page that the desktop page returns to.
+    property <int> desk-return: 2;
+    in property <[string]> desk-details;
+    in property <int> desk-now: -1;
+    in property <string> tier-now;
+    in-out property <int> desk-index: -1;
+    in-out property <string> desk-tier;
+    // The choice before the desktop page opened: Cancel takes it back.
+    property <int> desk-saved-index;
+    property <string> desk-saved-tier;
+    property <bool> desk-offer: root.desk-titles.length > 1 && root.desk-now >= 0;
+    property <bool> desk-changed: root.desk-offer && (root.desk-index != root.desk-now || root.desk-tier != root.tier-now);
+    property <string> desk-tier-label: root.desk-tier == "minimal" ? @tr("minimal") : root.desk-tier == "mid" ? @tr("mid") : root.desk-tier == "full" ? @tr("full") : root.desk-tier;
+    property <string> desk-label: root.desk-index >= 0 && root.desk-index < root.desk-titles.length ? root.desk-titles[root.desk-index] + " · " + root.desk-tier-label : "";
+    property <string> summary: (root.shell == "zsh" ? "Zsh" : "Bash") + " · " + root.locale + " · " + root.timezone + " · " + root.keyboard + (root.desk-changed ? " · " + root.desk-label : "");
+    function open-desktops() {
+        root.desk-saved-index = root.desk-index;
+        root.desk-saved-tier = root.desk-tier;
+        root.desk-return = root.page;
+        root.page = 6;
+    }
 
     // Scroll the content so that a field at this window position is in view.
     function reveal(y: length, h: length) {
@@ -2268,6 +2374,19 @@ export component AppWindow inherits Window {
                             }
                         }
 
+                        if root.desk-offer && !root.desk-live: SettingRow {
+                            height: 40 * root.px;
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            label: @tr("Desktop");
+                            value: root.desk-label;
+                            clicked => {
+                                root.open-desktops();
+                            }
+                        }
+
                         CheckRow {
                             min-height: 40 * root.px;
                             reveal(y, h) => {
@@ -2550,6 +2669,124 @@ export component AppWindow inherits Window {
                     }
                 }
 
+                // 6: desktop. The installed desktop needs no download. Another one downloads
+                // at setup and replaces it. Up, Down: choose. Enter: Done. Escape: Cancel.
+                if root.page == 6: desk := FocusScope {
+                    vertical-stretch: 1;
+                    function close(keep: bool) {
+                        if !keep {
+                            root.desk-index = root.desk-saved-index;
+                            root.desk-tier = root.desk-saved-tier;
+                        }
+                        root.page = root.desk-return;
+                    }
+                    key-pressed(event) => {
+                        if event.text == Key.UpArrow {
+                            root.desk-index = max(0, root.desk-index - 1);
+                            return accept;
+                        }
+                        if event.text == Key.DownArrow {
+                            root.desk-index = min(root.desk-titles.length - 1, root.desk-index + 1);
+                            return accept;
+                        }
+                        if event.text == Key.Return {
+                            self.close(true);
+                            return accept;
+                        }
+                        if event.text == Key.Escape {
+                            self.close(false);
+                            return accept;
+                        }
+                        return reject;
+                    }
+                    Timer {
+                        interval: 1ms;
+                        running: true;
+                        triggered => {
+                            self.running = false;
+                            desk.focus();
+                        }
+                    }
+
+                    VerticalLayout {
+                        spacing: root.gap;
+                        Heading {
+                            px: root.px;
+                            small: true;
+                            title: @tr("Choose a desktop");
+                            subtitle: root.dense ? "" : root.desk-live ? @tr("Another desktop downloads during the install and replaces {} at the first start.", root.desk-now >= 0 ? root.desk-titles[root.desk-now] : "") : @tr("Another desktop downloads at setup and replaces {}.", root.desk-now >= 0 ? root.desk-titles[root.desk-now] : "");
+                        }
+
+                        VerticalLayout {
+                            spacing: 4 * root.px;
+                            for title[i] in root.desk-titles: DeskRow {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                title: title;
+                                detail: root.desk-details[i];
+                                note: i == root.desk-now ? @tr("installed") : "";
+                                selected: i == root.desk-index;
+                                focused: desk.has-focus;
+                                clicked => {
+                                    root.desk-index = i;
+                                    desk.focus();
+                                }
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 12 * root.px;
+                            padding-left: 12 * root.px;
+                            Text {
+                                horizontal-stretch: 1;
+                                text: @tr("Packages");
+                                color: Theme.dim;
+                                font-size: 15 * root.px;
+                                vertical-alignment: center;
+                            }
+
+                            Segmented {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                options: ["minimal", "mid", "full"];
+                                labels: [@tr("minimal"), @tr("mid"), @tr("full")];
+                                value <=> root.desk-tier;
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 12 * root.px;
+                            alignment: end;
+                            PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                text: @tr("Cancel");
+                                clicked => {
+                                    desk.close(false);
+                                }
+                            }
+
+                            PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                primary: true;
+                                text: @tr("Done");
+                                clicked => {
+                                    desk.close(true);
+                                }
+                            }
+                        }
+                    }
+                }
+
                 // 4 with the log: after a failure, and for a dry run. Enter closes a dry run.
                 if root.with-log: done := FocusScope {
                     vertical-stretch: 1;
@@ -2741,7 +2978,7 @@ export component AppWindow inherits Window {
                             }
                         }
 
-                        if root.install-state == 0 && root.install-error != "": Note {
+                        if root.install-state <= 1 && root.install-error != "": Note {
                             px: root.px;
                             error: true;
                             text: root.install-error;
@@ -2870,7 +3107,7 @@ export component AppWindow inherits Window {
                             }
                             px: root.px;
                             text: @tr("Advanced");
-                            summary: root.install-encrypt ? @tr("{} · encrypted", root.install-fs) : root.install-fs;
+                            summary: (root.install-encrypt ? @tr("{} · encrypted", root.install-fs) : root.install-fs) + (root.desk-changed ? " · " + root.desk-label : "");
                             open <=> root.install-adv-open;
                         }
 
@@ -2892,6 +3129,20 @@ export component AppWindow inherits Window {
                                 px: root.px;
                                 options: root.install-fs-list;
                                 value <=> root.install-fs;
+                            }
+                        }
+
+                        // A live ISO: the installed system switches the desktop at its first start.
+                        if root.install-state == 1 && root.install-adv && root.install-adv-open && root.desk-live && root.desk-offer: SettingRow {
+                            height: 40 * root.px;
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            label: @tr("Desktop");
+                            value: root.desk-label;
+                            clicked => {
+                                root.open-desktops();
                             }
                         }
 

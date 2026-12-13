@@ -173,6 +173,8 @@ enum Setting {
     Dotfiles,
     RootSsh,
     GhPush,
+    Desktop,
+    Tier,
 }
 
 enum Apply {
@@ -444,6 +446,9 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
     if !demo {
         let _ = std::fs::write("/proc/sys/kernel/printk", "1");
         app.w.start_check(false);
+        if !app.w.desk_now.is_empty() {
+            wizard::spawn_desktops(&app.w.tx);
+        }
     } else {
         app.demo_state(0);
     }
@@ -820,6 +825,10 @@ impl App {
 
     fn settings(&self) -> Vec<Setting> {
         let mut v = vec![Setting::Shell, Setting::Language, Setting::TimeZone, Setting::Keyboard];
+        // An image with a desktop: switch to another one at setup. Not on a live ISO.
+        if self.w.desk.all.len() > 1 && !crate::clone::live() {
+            v.extend([Setting::Desktop, Setting::Tier]);
+        }
         // A git account filled the name and the username: they can change here.
         if self.w.git_result.is_some() {
             v.extend([Setting::RealName, Setting::Username]);
@@ -927,6 +936,7 @@ impl App {
                 self.w.git_answer(acc, result);
             }
             Msg::Device { id, result } => self.w.signin_code(id, result),
+            Msg::Desktops(found) => self.w.set_desktops(found),
             Msg::SignedIn { id, result } => {
                 self.w.signin_done(id, result);
                 // Signed in: back to the username, which shows the account.
@@ -1301,6 +1311,8 @@ impl App {
                 Setting::TimeZone => self.open_pick(0, Screen::Customize),
                 Setting::Language => self.open_pick(1, Screen::Customize),
                 Setting::Keyboard => self.open_pick(2, Screen::Customize),
+                Setting::Desktop => self.open_pick(3, Screen::Customize),
+                Setting::Tier => self.w.next_tier(),
                 Setting::RealName => {
                     self.edit_before = self.w.form.realname.clone();
                     self.goto(Screen::Edit(EditField::RealName));
@@ -1891,8 +1903,14 @@ impl App {
                 let values: Vec<String> = rows.iter().map(|s| self.setting_value(*s)).collect();
                 let lw = labels.iter().map(|l| l.width()).max().unwrap_or(0);
                 let vw = values.iter().map(|v| v.width()).max().unwrap_or(0).min(max.saturating_sub(lw + 6));
-                for (i, (l, v)) in labels.iter().zip(&values).enumerate() {
-                    let sel = i == self.setting.min(rows.len() - 1);
+                // A short screen: no empty rows, then a window around the selection.
+                let n = rows.len();
+                let gaps = 2 * n - 1 <= room;
+                let win = if gaps { n } else { n.min(room.max(1)) };
+                let at = self.setting.min(n - 1);
+                let first = at.saturating_sub(win / 2).min(n - win);
+                for (i, (l, v)) in labels.iter().zip(&values).enumerate().skip(first).take(win) {
+                    let sel = i == at;
                     let mark = if sel { format!("{} ", self.g.prompt) } else { "  ".into() };
                     let mut val: String = v.clone();
                     while val.width() > vw {
@@ -1903,7 +1921,7 @@ impl App {
                         Span::styled(format!("{l:<lw$}   "), self.st(p.dim)),
                         Span::styled(format!("{val:<vw$}"), self.st(if sel { p.bright } else { p.text })),
                     ]));
-                    if i + 1 < rows.len() {
+                    if gaps && i + 1 < n {
                         b.push(None);
                     }
                 }
@@ -1921,7 +1939,7 @@ impl App {
                 }
             }
             Screen::Pick => {
-                let label = [tr("time zone"), tr("language"), tr("keyboard")][self.pick.min(2)].clone();
+                let label = [tr("time zone"), tr("language"), tr("keyboard"), tr("desktop")][self.pick.min(3)].clone();
                 b.push(Some(vec![Span::styled(label, self.st(p.dim))]));
                 b.push(None);
                 b.push(Some(self.input(&self.search, false, max)));
@@ -1929,6 +1947,7 @@ impl App {
                 let list = match self.pick {
                     0 => &self.w.tz,
                     1 => &self.w.locale,
+                    3 => &self.w.desk,
                     _ => &self.w.kb,
                 };
                 let labels = list.rows();
@@ -2273,6 +2292,8 @@ impl App {
             Setting::Dotfiles => n_("dotfiles"),
             Setting::RootSsh => n_("disable root SSH password"),
             Setting::GhPush => n_("push from this device"),
+            Setting::Desktop => n_("desktop"),
+            Setting::Tier => n_("packages"),
         })
     }
 
@@ -2290,6 +2311,8 @@ impl App {
             Setting::Dotfiles => yes(f.import_dotfiles),
             Setting::RootSsh => yes(f.root_ssh_key_only),
             Setting::GhPush => yes(f.gh_push),
+            Setting::Desktop => self.w.desk.label(),
+            Setting::Tier => wizard::tier_label(&self.w.tier),
         }
     }
 
