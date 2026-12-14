@@ -1,0 +1,8 @@
+name: fastrpc-radxa
+method: github
+source:
+  url: https://github.com/radxa-pkg/fastrpc
+releases: all
+architectures: [arm64]
+target: utils
+install: [fastrpc, fastrpc-dev, fastrpc-test]
