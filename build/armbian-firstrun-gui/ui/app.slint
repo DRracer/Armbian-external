@@ -1638,7 +1638,7 @@ export component AppWindow inherits Window {
     in property <string> language-switch;
     callback toggle-english();
     in-out property <bool> screen-key-active;
-    property <bool> screen-keyboard-visible: InputCapabilities.has-touchscreen && TextInputInterface.text-input-focused && ((root.page >= 1 && root.page <= 3) || root.page == 5) && !root.wifi-busy;
+    property <bool> screen-keyboard-visible: InputCapabilities.has-touchscreen && TextInputInterface.text-input-focused && ((root.page >= 1 && root.page <= 3) || root.page == 5 || root.page == 8) && !root.wifi-busy;
     property <length> screen-keyboard-height: min(280 * root.px, root.height * 0.4);
     property <length> content-height: root.height - (root.screen-keyboard-visible ? root.screen-keyboard-height : 0px);
     // With the on-screen keyboard open, decorations hide and the content scrolls.
@@ -2952,7 +2952,15 @@ export component AppWindow inherits Window {
                         }
 
                         HorizontalLayout {
+                            spacing: 12 * root.px;
                             alignment: end;
+                            // For example: the local username is not valid.
+                            if root.error != "": Note {
+                                px: root.px;
+                                horizontal-stretch: 1;
+                                error: true;
+                                text: root.error;
+                            }
                             PillButton {
                                 reveal(y, h) => {
                                     root.reveal(y, h);

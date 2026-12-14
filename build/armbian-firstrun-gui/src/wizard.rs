@@ -749,7 +749,8 @@ impl Wizard {
             kernels: vec![],
             kernel_now: Kernel::default(),
             kernel: pick("KERNEL", "PRESET_KERNEL").unwrap_or_default(),
-            online: false,
+            // A keyboard layout restart keeps the result of the network check.
+            online: resume.get("ONLINE").is_some_and(|v| v == "1"),
             touched: [has("PRESET_TIMEZONE") || resumed, has("PRESET_LOCALE") || resumed, kb_preset.is_some() || resumed],
             // After a restart: the user edited a field when its flag is 0.
             username_auto: resume.get("USER_AUTO").is_none_or(|v| v != "0"),
@@ -1426,10 +1427,11 @@ impl Wizard {
         let one = |s: &str| s.replace('\n', " ");
         let (f, g) = (&self.form, &self.git);
         format!(
-            "NEXT={next}\nDESKTOP={}\nDESKTOP_TIER={}\nKERNEL={}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_EMAIL={email}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            "NEXT={next}\nDESKTOP={}\nDESKTOP_TIER={}\nKERNEL={}\nONLINE={}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_EMAIL={email}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
             self.desk.value,
             self.tier,
             self.kernel,
+            u8::from(self.online),
             self.tz.value,
             self.locale.value,
             self.kb.value,
@@ -1498,7 +1500,7 @@ mod tests {
         w.step_kernel(1);
         assert_eq!(w.kernel_label(), "edge · 7.3.8");
         assert!(w.preset_vars().contains(&("PRESET_KERNEL", "edge".into())));
-        assert!(w.resume_text(0).contains("\nKERNEL=edge\n"));
+        assert!(w.resume_text(0).contains("\nKERNEL=edge\nONLINE=1\n"));
         w.step_kernel(1);
         assert_eq!(w.kernel, "current");
         w.step_kernel(-1);
@@ -1811,6 +1813,8 @@ mod tests {
         let acc = w.account_edited("@octo").unwrap();
         w.git_answer(acc, git::Lookup::Found(git::Found { name: Some("Octo".into()), keys: 1, dotfiles: false, avatar: None, ..Default::default() }));
         w.username_edited("cat");
+        w.online = true;
+        w.kernel = "edge".into();
         let resume: BTreeMap<String, String> =
             w.resume_text(PAGE_ACCOUNT).lines().filter_map(|l| l.split_once('=')).map(|(k, v)| (k.into(), v.into())).collect();
         let (tx, _rx) = std::sync::mpsc::channel();
@@ -1818,5 +1822,8 @@ mod tests {
         assert_eq!(r.form.username, "cat");
         assert!(!r.username_auto && r.git_result.is_some() && r.git.found);
         assert_eq!(r.git.keys, 1);
+        // The kernel choice and the network check stay.
+        assert!(r.online);
+        assert_eq!(r.kernel, "edge");
     }
 }

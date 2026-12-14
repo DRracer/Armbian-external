@@ -1090,7 +1090,8 @@ impl App {
                     if clone::live() && !self.w.dry_run {
                         kern = self.w.kernel_choice();
                         if let Err(e) = wizard::kernel_request(kern.as_deref()) {
-                            self.inst_error = fill(&tr("The kernel choice cannot be saved: {}"), &[&e.to_string()]);
+                            // The Confirm screen shows self.error.
+                            self.error = fill(&tr("The kernel choice cannot be saved: {}"), &[&e.to_string()]);
                             return;
                         }
                     }
