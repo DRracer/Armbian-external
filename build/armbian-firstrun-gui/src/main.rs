@@ -529,13 +529,16 @@ fn install_go(ui: &AppWindow) {
                 }
             };
             // A live ISO: the copy takes the kernel request to the installed system.
-            if clone::live() && !ui.get_dry_run() {
+            let kern = if clone::live() && !ui.get_dry_run() {
                 let branch = kernel_pick(ui).filter(|_| ui.get_kern_index() != ui.get_kern_now());
                 if let Err(e) = wizard::kernel_request(branch.as_deref()) {
                     ui.set_install_error(fill(&tr("The kernel choice cannot be saved: {}"), &[&e.to_string()]).into());
                     return;
                 }
-            }
+                branch
+            } else {
+                None
+            };
             // The passphrase does not stay in the window.
             ui.set_install_pass("".into());
             ui.set_install_pass2("".into());
@@ -547,6 +550,9 @@ fn install_go(ui: &AppWindow) {
             std::thread::spawn(move || {
                 if let Some((de, tier)) = desk {
                     desktop_download(&de, &tier);
+                }
+                if let Some(b) = kern {
+                    wizard::kernel_download(&b);
                 }
                 let w = weak.clone();
                 let r = clone::run(&t, &c, move |p| {

@@ -189,6 +189,22 @@ pub fn kernel_request(branch: Option<&str>) -> std::io::Result<()> {
     }
 }
 
+/// The packages of the new kernel go to the apt cache of the live ISO. The copy takes
+/// them along: the first start only installs. A failure only costs time: the first
+/// start downloads them.
+pub fn kernel_download(branch: &str) {
+    let ok = Command::new("armbian-config")
+        .args(["--api", "module_armbian_firmware", "download", branch])
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .is_ok_and(|s| s.success());
+    if !ok {
+        eprintln!("kernel download for {branch} failed: the first start downloads the packages");
+    }
+}
+
 /// Restart the system: the new kernel starts.
 pub fn reboot() {
     let _ = Command::new("systemctl").arg("reboot").status();

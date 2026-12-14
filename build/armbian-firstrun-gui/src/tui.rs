@@ -1086,8 +1086,10 @@ impl App {
                     self.error.clear();
                     self.inst_error.clear();
                     // A live ISO: the copy takes the kernel request to the installed system.
+                    let mut kern = None;
                     if clone::live() && !self.w.dry_run {
-                        if let Err(e) = wizard::kernel_request(self.w.kernel_choice().as_deref()) {
+                        kern = self.w.kernel_choice();
+                        if let Err(e) = wizard::kernel_request(kern.as_deref()) {
                             self.inst_error = fill(&tr("The kernel choice cannot be saved: {}"), &[&e.to_string()]);
                             return;
                         }
@@ -1098,6 +1100,9 @@ impl App {
                     let (tx, rx) = channel();
                     self.inst_rx = Some(rx);
                     std::thread::spawn(move || {
+                        if let Some(b) = kern {
+                            wizard::kernel_download(&b);
+                        }
                         let p = tx.clone();
                         let r = clone::run(&t, &clone::Choice::default(), move |x| {
                             let _ = p.send(CloneMsg::Progress(x));
