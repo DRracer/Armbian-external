@@ -592,6 +592,10 @@ fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), St
     if r.is_err() && removed {
         let _ = std::fs::File::create(DEFER_FLAG);
     }
+    // A failed install: the login key goes too. A retry without it must not copy it.
+    if r.is_err() && !c.login_user.is_empty() {
+        let _ = Command::new("armbian-security-key").args(["remove-login", &c.login_user]).stdin(Stdio::null()).output();
+    }
     r
 }
 

@@ -1563,7 +1563,10 @@ export component AppWindow inherits Window {
     in property <bool> install-key-offer;
     in property <bool> install-key-present;
     in-out property <bool> install-key;
-    out property <bool> install-key-on: root.install-encrypt && root.install-crypt && root.install-key-offer && root.install-key && root.install-key-present;
+    // The security key is chosen. It stays chosen when the key is unplugged: then the
+    // install waits for it (install-key-missing), and never falls back to a key file.
+    out property <bool> install-key-on: root.install-encrypt && root.install-crypt && root.install-key-offer && root.install-key;
+    out property <bool> install-key-missing: root.install-key-on && !root.install-key-present;
     // The recovery key of a security key install, shown once after the install.
     in property <string> install-recovery;
     // The LUKS UUID of the install: the recovery key file on a USB stick names it.
@@ -1580,7 +1583,7 @@ export component AppWindow inherits Window {
     in property <string> install-stick-msg;
     callback install-stick-poll();
     callback install-stick-write(string);
-    out property <bool> install-off-ok: root.install-recovery == "" || root.install-recovery-sure || root.install-stick-state == 2;
+    out property <bool> install-off-ok: root.install-stick-state != 1 && (root.install-recovery == "" || root.install-recovery-sure || root.install-stick-state == 2);
     // Both empty: a key file unlocks the root at each start.
     out property <bool> install-pass-ok: !root.install-encrypt || root.install-key-on || root.install-pass == root.install-pass2;
     // An encrypted root needs 2 GiB more: /boot stays unencrypted on its own partition.
@@ -1600,7 +1603,7 @@ export component AppWindow inherits Window {
     in property <bool> install-spi;
     in-out property <bool> install-spi-sure;
     out property <bool> install-spi-ask: root.install-spi && !root.install-dual && !root.install-installs;
-    out property <bool> install-ok: root.install-pass-ok && (!root.install-dual ? root.install-sure && (!root.install-spi-ask || root.install-spi-sure)
+    out property <bool> install-ok: root.install-pass-ok && !root.install-key-missing && (!root.install-dual ? root.install-sure && (!root.install-spi-ask || root.install-spi-sure)
         : root.install-replacing ? root.install-place-fits && root.install-sure
         : root.install-size-max >= root.install-min-now && root.install-size >= root.install-min-now
             && root.install-size <= root.install-size-max
@@ -1740,6 +1743,7 @@ export component AppWindow inherits Window {
     }
     // The Encryption row of page 5: the choice in short. Its page is 9.
     property <string> crypt-label: !root.install-encrypt ? @tr("off")
+        : root.install-key-missing ? @tr("plug in the security key")
         : root.install-key-on ? (root.install-login-key ? @tr("security key + login") : @tr("security key"))
         : !root.install-pass-ok ? @tr("passphrases differ")
         : root.install-pass == "" ? @tr("key file, no protection")
@@ -2839,7 +2843,7 @@ export component AppWindow inherits Window {
                                 checked <=> root.install-encrypt;
                             }
 
-                            if root.install-crypt && root.install-encrypt && root.install-key-offer && root.install-key-present: CheckRow {
+                            if root.install-crypt && root.install-encrypt && root.install-key-offer && (root.install-key-present || root.install-key): CheckRow {
                                 reveal(y, h) => {
                                     root.reveal(y, h);
                                 }
@@ -2848,6 +2852,12 @@ export component AppWindow inherits Window {
                                 detail: @tr("Touch the key at each start. A recovery key unlocks without it.");
                                 wrap-detail: true;
                                 checked <=> root.install-key;
+                            }
+
+                            if root.install-key-missing: Note {
+                                px: root.px;
+                                error: true;
+                                text: @tr("Plug in the security key.");
                             }
 
                             if root.install-key-on: CheckRow {
