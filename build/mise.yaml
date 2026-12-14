@@ -6,7 +6,7 @@ method: build
 # packaging in build/mise/debian/.
 upstream:
   url: https://github.com/jdx/mise
-  ref: v2026.12.7
+  ref: v2026.12.8
 releases:
 - forky
 - sid
