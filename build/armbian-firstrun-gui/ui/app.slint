@@ -2848,7 +2848,7 @@ export component AppWindow inherits Window {
                                     root.reveal(y, h);
                                 }
                                 px: root.px;
-                                text: @tr("Unlock with a security key");
+                                text: @tr("Unlock with a FIDO security key (YubiKey)");
                                 detail: @tr("Touch the key at each start. A recovery key unlocks without it.");
                                 wrap-detail: true;
                                 checked <=> root.install-key;

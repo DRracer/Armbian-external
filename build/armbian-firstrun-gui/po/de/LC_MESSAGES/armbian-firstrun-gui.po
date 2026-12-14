@@ -372,8 +372,8 @@ msgstr "Eine Passphrase entsperrt Armbian bei jedem Start."
 
 #: ui/app.slint:2851
 msgctxt "AppWindow"
-msgid "Unlock with a security key"
-msgstr "Mit einem Sicherheitsschlüssel entsperren"
+msgid "Unlock with a FIDO security key (YubiKey)"
+msgstr "Mit einem FIDO-Sicherheitsschlüssel (YubiKey) entsperren"
 
 #: ui/app.slint:2852
 msgctxt "AppWindow"
@@ -937,11 +937,11 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "Angemeldet als {}. Commits verwenden {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:330 src/tui.rs:1794 src/tui.rs:1926
+#: src/main.rs:330 src/tui.rs:1799 src/tui.rs:1931
 msgid "GitHub setup skipped: {}"
 msgstr "GitHub-Einrichtung übersprungen: {}"
 
-#: src/main.rs:355 src/tui.rs:2311
+#: src/main.rs:355 src/tui.rs:2321
 msgid "The new kernel starts after a restart."
 msgstr "Der neue Kernel startet nach einem Neustart."
 
@@ -986,27 +986,27 @@ msgstr "Netzwerke werden gesucht"
 msgid "No networks found."
 msgstr "Keine Netzwerke gefunden."
 
-#: src/main.rs:1417 src/tui.rs:1688
+#: src/main.rs:1417 src/tui.rs:1693
 msgid "Enter the password of the network."
 msgstr "Geben Sie das Passwort des Netzwerks ein."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1422 src/tui.rs:1693 src/tui.rs:1913
+#: src/main.rs:1422 src/tui.rs:1698 src/tui.rs:1918
 msgid "Connecting to {}"
 msgstr "Verbindung mit {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1514 src/tui.rs:1756
+#: src/main.rs:1514 src/tui.rs:1761
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Im Testlauf nicht ausgeführt: SSH-Schlüssel dieses Geräts zum GitHub-Konto {} hinzufügen."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1517 src/tui.rs:1753
+#: src/main.rs:1517 src/tui.rs:1758
 msgid "Dry run. Written to {}:"
 msgstr "Testlauf. Geschrieben nach {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1518 src/main.rs:1522 src/tui.rs:1760 src/tui.rs:1771 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1518 src/main.rs:1522 src/tui.rs:1765 src/tui.rs:1776 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "{} kann nicht geschrieben werden: {}"
 
@@ -1020,12 +1020,12 @@ msgstr "{} enthält die Wiederherstellungsdatei. Mit eingestecktem Stick startet
 msgid "The recovery key file was not written: {}"
 msgstr "Die Wiederherstellungsdatei wurde nicht geschrieben: {}"
 
-#: src/main.rs:1681 src/tui.rs:2090
+#: src/main.rs:1681 src/tui.rs:2100
 msgid "Checking the network"
 msgstr "Netzwerk wird geprüft"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2577
+#: src/tui.rs:2587
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} Schlüssel von {} · benutzer {}"
@@ -1040,13 +1040,13 @@ msgstr "Die Einrichtung geht auf {} weiter."
 msgid "no encryption"
 msgstr "keine Verschlüsselung"
 
-#: src/tui.rs:1111 src/tui.rs:2399
+#: src/tui.rs:1111 src/tui.rs:2409
 msgid "passphrase"
 msgstr "Passwort"
 
 #: src/tui.rs:1114
-msgid "security key"
-msgstr "Sicherheitsschlüssel"
+msgid "FIDO security key (YubiKey)"
+msgstr "FIDO-Sicherheitsschlüssel (YubiKey)"
 
 #: src/tui.rs:1204
 msgid "Type yes to erase the drive."
@@ -1060,430 +1060,430 @@ msgstr "Gib ein Passwort ein."
 msgid "The passphrases are not the same."
 msgstr "Die Passphrasen sind nicht gleich."
 
-#: src/tui.rs:1465 src/wizard.rs:1336
+#: src/tui.rs:1470 src/wizard.rs:1336
 msgid "Enter a password."
 msgstr "Geben Sie ein Passwort ein."
 
-#: src/tui.rs:1486 src/tui.rs:1882
+#: src/tui.rs:1491 src/tui.rs:1887
 msgid "the passwords do not match"
 msgstr "die Passwörter stimmen nicht überein"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1719
+#: src/tui.rs:1724
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Tastaturbelegung {} kann nicht geladen werden. Die Tastatur bleibt unverändert."
 
-#: src/tui.rs:1920 src/wizard.rs:663
+#: src/tui.rs:1925 src/wizard.rs:663
 msgid "Setting the language"
 msgstr "Sprache wird eingestellt"
 
-#: src/tui.rs:1985 src/tui.rs:1987 src/tui.rs:1998 src/tui.rs:1999 src/tui.rs:2020 src/tui.rs:2021
+#: src/tui.rs:1990 src/tui.rs:1992 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2027 src/tui.rs:2030 src/tui.rs:2031
 msgid "next"
 msgstr "weiter"
 
-#: src/tui.rs:1985 src/tui.rs:1996 src/tui.rs:1998 src/tui.rs:1999 src/tui.rs:2000 src/tui.rs:2001 src/tui.rs:2002 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2012 src/tui.rs:2019 src/tui.rs:2020 src/tui.rs:2021 src/tui.rs:2022
+#: src/tui.rs:1990 src/tui.rs:2001 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2005 src/tui.rs:2006 src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2009 src/tui.rs:2017 src/tui.rs:2028 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2032
 msgid "back"
 msgstr "zurück"
 
-#: src/tui.rs:1985
+#: src/tui.rs:1990
 msgid "quit"
 msgstr "beenden"
 
-#: src/tui.rs:1987
+#: src/tui.rs:1992
 msgid "customize"
 msgstr "anpassen"
 
-#: src/tui.rs:1989
+#: src/tui.rs:1994
 msgid "sign in to GitHub"
 msgstr "bei GitHub anmelden"
 
-#: src/tui.rs:1996
+#: src/tui.rs:2001
 msgid "try again"
 msgstr "erneut versuchen"
 
-#: src/tui.rs:1997
+#: src/tui.rs:2002
 msgid "cancel"
 msgstr "abbrechen"
 
-#: src/tui.rs:2000 src/tui.rs:2001 src/tui.rs:2016
+#: src/tui.rs:2005 src/tui.rs:2006 src/tui.rs:2021
 msgid "finish"
 msgstr "fertig"
 
-#: src/tui.rs:2001 src/tui.rs:2002 src/tui.rs:2020 src/tui.rs:2022
+#: src/tui.rs:2006 src/tui.rs:2007 src/tui.rs:2030 src/tui.rs:2032
 msgid "change"
 msgstr "ändern"
 
-#: src/tui.rs:2002 src/tui.rs:2003 src/tui.rs:2006 src/tui.rs:2018
+#: src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2011 src/tui.rs:2023
 msgid "choose"
 msgstr "wählen"
 
-#: src/tui.rs:2003 src/tui.rs:2018
+#: src/tui.rs:2008 src/tui.rs:2023
 msgid "select"
 msgstr "auswählen"
 
-#: src/tui.rs:2004
+#: src/tui.rs:2009
 msgid "save"
 msgstr "speichern"
 
-#: src/tui.rs:2007 src/tui.rs:2012
+#: src/tui.rs:2012 src/tui.rs:2017
 msgid "connect"
 msgstr "verbinden"
 
-#: src/tui.rs:2008
+#: src/tui.rs:2013
 msgid "scan"
 msgstr "suchen"
 
-#: src/tui.rs:2009 src/tui.rs:2197 src/tui.rs:2606
+#: src/tui.rs:2014 src/tui.rs:2207 src/tui.rs:2616
 msgid "keyboard"
 msgstr "tastatur"
 
-#: src/tui.rs:2010
+#: src/tui.rs:2015
 msgid "skip"
 msgstr "überspringen"
 
-#: src/tui.rs:2013
+#: src/tui.rs:2018
 msgid "text setup"
 msgstr "textmodus"
 
-#: src/tui.rs:2014
+#: src/tui.rs:2019
 msgid "restart now"
 msgstr "jetzt neu starten"
 
-#: src/tui.rs:2014
+#: src/tui.rs:2019
 msgid "later"
 msgstr "später"
 
-#: src/tui.rs:2015
+#: src/tui.rs:2020
 msgid "login"
 msgstr "anmelden"
 
-#: src/tui.rs:2019 src/tui.rs:2022
+#: src/tui.rs:2027 src/tui.rs:2032
 msgid "erase and install"
 msgstr "löschen und installieren"
 
-#: src/tui.rs:2019
+#: src/tui.rs:2027
 msgid "erase and copy"
 msgstr "löschen und kopieren"
 
-#: src/tui.rs:2027
+#: src/tui.rs:2037
 msgid "write the key file to the USB stick"
 msgstr "Schlüsseldatei auf den USB-Stick schreiben"
 
-#: src/tui.rs:2029
+#: src/tui.rs:2039
 msgid "I wrote it down, power off"
 msgstr "notiert, ausschalten"
 
-#: src/tui.rs:2032
+#: src/tui.rs:2042
 msgid "power off"
 msgstr "ausschalten"
 
-#: src/tui.rs:2102
+#: src/tui.rs:2112
 msgid "Welcome to Armbian."
 msgstr "Willkommen bei Armbian."
 
-#: src/tui.rs:2106
+#: src/tui.rs:2116
 msgid "@name"
 msgstr "@name"
 
-#: src/tui.rs:2107
+#: src/tui.rs:2117
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Erstelle ein neues Konto – oder gib @name ein, und ich suche dein GitHub."
 
-#: src/tui.rs:2120
+#: src/tui.rs:2130
 msgid "username"
 msgstr "benutzername"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2128 src/tui.rs:2261
+#: src/tui.rs:2138 src/tui.rs:2271
 msgid "password for {}"
 msgstr "passwort für {}"
 
-#: src/tui.rs:2131
+#: src/tui.rs:2141
 msgid "also for root"
 msgstr "auch für root"
 
-#: src/tui.rs:2135
+#: src/tui.rs:2145
 msgid "repeat the password"
 msgstr "passwort wiederholen"
 
-#: src/tui.rs:2143
+#: src/tui.rs:2153
 msgid "kernel"
 msgstr "Kernel"
 
-#: src/tui.rs:2145
+#: src/tui.rs:2155
 msgid "installed"
 msgstr "installiert"
 
-#: src/tui.rs:2151
+#: src/tui.rs:2161
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "Ein anderer Kernel wird beim ersten Start des installierten Systems installiert."
 
-#: src/tui.rs:2151
+#: src/tui.rs:2161
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "Ein anderer Kernel wird bei der Einrichtung installiert und startet beim nächsten Neustart."
 
-#: src/tui.rs:2186 src/tui.rs:2607
+#: src/tui.rs:2196 src/tui.rs:2617
 msgid "name"
 msgstr "vollständiger name"
 
-#: src/tui.rs:2187 src/tui.rs:2608
+#: src/tui.rs:2197 src/tui.rs:2618
 msgid "local username"
 msgstr "lokaler benutzername"
 
-#: src/tui.rs:2197 src/tui.rs:2605
+#: src/tui.rs:2207 src/tui.rs:2615
 msgid "time zone"
 msgstr "zeitzone"
 
-#: src/tui.rs:2197 src/tui.rs:2604
+#: src/tui.rs:2207 src/tui.rs:2614
 msgid "language"
 msgstr "sprache"
 
-#: src/tui.rs:2197 src/tui.rs:2613
+#: src/tui.rs:2207 src/tui.rs:2623
 msgid "desktop"
 msgstr "Desktop"
 
-#: src/tui.rs:2210
+#: src/tui.rs:2220
 msgid "Nothing found."
 msgstr "Nichts gefunden."
 
-#: src/tui.rs:2233
+#: src/tui.rs:2243
 msgid "Wi-Fi network"
 msgstr "WLAN-netz"
 
-#: src/tui.rs:2246 src/tui.rs:2247
+#: src/tui.rs:2256 src/tui.rs:2257
 msgid "open"
 msgstr "offen"
 
-#: src/tui.rs:2271
+#: src/tui.rs:2281
 msgid "Setup failed"
 msgstr "Einrichtung fehlgeschlagen"
 
-#: src/tui.rs:2278
+#: src/tui.rs:2288
 msgid "setting up"
 msgstr "wird eingerichtet"
 
-#: src/tui.rs:2294
+#: src/tui.rs:2304
 msgid "ready"
 msgstr "bereit"
 
-#: src/tui.rs:2307
+#: src/tui.rs:2317
 msgid "Dry run: nothing changed."
 msgstr "Testlauf: nichts geändert."
 
-#: src/tui.rs:2326
+#: src/tui.rs:2336
 msgid "install to another drive?"
 msgstr "auf ein anderes Laufwerk installieren?"
 
-#: src/tui.rs:2328
+#: src/tui.rs:2338
 msgid "Choose where this system runs."
 msgstr "Wählen Sie, wo dieses System läuft."
 
-#: src/tui.rs:2334
+#: src/tui.rs:2344
 msgid "try without installing"
 msgstr "ohne Installation testen"
 
-#: src/tui.rs:2335
+#: src/tui.rs:2345
 msgid "keep running from this media"
 msgstr "auf diesem Medium weiterarbeiten"
 
-#: src/tui.rs:2336
+#: src/tui.rs:2346
 msgid "install to"
 msgstr "installieren auf"
 
-#: src/tui.rs:2337
+#: src/tui.rs:2347
 msgid "copy to"
 msgstr "kopieren auf"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2363
+#: src/tui.rs:2373
 msgid "All partitions and all data on {} are lost."
 msgstr "Alle Partitionen und alle Daten auf {} gehen verloren."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2369
+#: src/tui.rs:2379
 msgid "The install makes new partitions with a {} file system. The next step offers encryption."
 msgstr "Die Installation legt neue Partitionen mit einem {}-Dateisystem an. Der nächste Schritt bietet Verschlüsselung."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2371
+#: src/tui.rs:2381
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Die Installation legt neue Partitionen mit einem {}-Dateisystem an. Für Verschlüsselung oder ein anderes Dateisystem verwenden Sie armbian-install."
 
-#: src/tui.rs:2374
+#: src/tui.rs:2384
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Die Kopie ist dieses System, wie es ist. Für eigene Partitionen, Verschlüsselung oder ein anderes Dateisystem arbeiten Sie auf diesem Medium weiter und verwenden Sie später armbian-install."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2378
+#: src/tui.rs:2388
 msgid "type yes to erase {}"
 msgstr "yes eingeben, um {} zu löschen"
 
-#: src/tui.rs:2386
+#: src/tui.rs:2396
 msgid "encryption"
 msgstr "Verschlüsselung"
 
-#: src/tui.rs:2392
+#: src/tui.rs:2402
 msgid "Anyone with the disk can read Armbian."
 msgstr "Wer die Festplatte hat, kann Armbian lesen."
 
-#: src/tui.rs:2393 src/tui.rs:2406
+#: src/tui.rs:2403 src/tui.rs:2416
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "Eine Passphrase entsperrt Armbian bei jedem Start."
 
-#: src/tui.rs:2394
+#: src/tui.rs:2404
 msgid "Touch the key at each start. A recovery key unlocks without it."
 msgstr "Bei jedem Start den Schlüssel berühren. Ein Wiederherstellungsschlüssel entsperrt ohne ihn."
 
-#: src/tui.rs:2399
+#: src/tui.rs:2409
 msgid "confirm passphrase"
 msgstr "Passwort bestätigen"
 
-#: src/tui.rs:2410
+#: src/tui.rs:2420
 msgid "also log in with a touch?"
 msgstr "auch mit einer Berührung anmelden?"
 
-#: src/tui.rs:2412 src/tui.rs:2620
+#: src/tui.rs:2422 src/tui.rs:2630
 msgid "yes"
 msgstr "ja"
 
-#: src/tui.rs:2412 src/tui.rs:2620
+#: src/tui.rs:2422 src/tui.rs:2630
 msgid "no"
 msgstr "nein"
 
-#: src/tui.rs:2414
+#: src/tui.rs:2424
 msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
 msgstr "Anmeldung, Sperrbildschirm und sudo: Bei leerem Passwort Enter drücken, dann den Schlüssel berühren."
 
-#: src/tui.rs:2419
+#: src/tui.rs:2429
 msgid "install complete"
 msgstr "Installation abgeschlossen"
 
-#: src/tui.rs:2420
+#: src/tui.rs:2430
 msgid "copy complete"
 msgstr "Kopie abgeschlossen"
 
-#: src/tui.rs:2421
+#: src/tui.rs:2431
 msgid "preparing the install"
 msgstr "Installation wird vorbereitet"
 
-#: src/tui.rs:2422
+#: src/tui.rs:2432
 msgid "preparing the copy"
 msgstr "Kopie wird vorbereitet"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2423
+#: src/tui.rs:2433
 msgid "installing to {}"
 msgstr "Installation auf {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2424
+#: src/tui.rs:2434
 msgid "copying to {}"
 msgstr "kopieren auf {}"
 
-#: src/tui.rs:2441
+#: src/tui.rs:2451
 msgid "Touch the security key when it blinks. Do not power off."
 msgstr "Berühre den Sicherheitsschlüssel, wenn er blinkt. Nicht ausschalten."
 
-#: src/tui.rs:2443
+#: src/tui.rs:2453
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Laufwerke werden geprüft und offene Dateien gespeichert. Nicht ausschalten."
 
-#: src/tui.rs:2445
+#: src/tui.rs:2455
 msgid "Do not power off."
 msgstr "Nicht ausschalten."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2447
+#: src/tui.rs:2457
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Die Installation dauerte {} s. Schalten Sie den Computer aus, entfernen Sie das Installationsmedium und starten Sie den Computer neu."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2447
+#: src/tui.rs:2457
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Die Kopie dauerte {} s. Schalten Sie den Computer aus, entfernen Sie das Installationsmedium und starten Sie den Computer neu."
 
-#: src/tui.rs:2456
+#: src/tui.rs:2466
 msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
 msgstr "Wiederherstellungsschlüssel. Notiere ihn und bewahre ihn sicher auf: Er entsperrt Armbian ohne den Sicherheitsschlüssel. Er wird nicht noch einmal angezeigt."
 
-#: src/tui.rs:2464
+#: src/tui.rs:2474
 msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
 msgstr "Optional: Einen USB-Stick mit FAT oder exFAT einstecken. Er kann eine Wiederherstellungsdatei aufnehmen."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2466
+#: src/tui.rs:2476
 msgid "Write the recovery key file to {}"
 msgstr "Wiederherstellungsdatei auf {} schreiben"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2483
+#: src/tui.rs:2493
 msgid "sign in to GitHub as {}"
 msgstr "bei GitHub anmelden als {}"
 
-#: src/tui.rs:2492
+#: src/tui.rs:2502
 msgid "Asking GitHub for a code"
 msgstr "Code wird bei GitHub angefordert"
 
-#: src/tui.rs:2499
+#: src/tui.rs:2509
 msgid "On a phone or a computer, open"
 msgstr "Öffne auf einem Handy oder Computer"
 
-#: src/tui.rs:2501
+#: src/tui.rs:2511
 msgid "and enter the code"
 msgstr "und gib den Code ein"
 
-#: src/tui.rs:2505
+#: src/tui.rs:2515
 msgid "Waiting for GitHub"
 msgstr "Warte auf GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2571
+#: src/tui.rs:2581
 msgid "signed in to GitHub as {} · user {}"
 msgstr "bei GitHub angemeldet als {} · benutzer {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2579
+#: src/tui.rs:2589
 msgid "found on {} · user {}"
 msgstr "gefunden auf {} · benutzer {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2590
+#: src/tui.rs:2600
 msgid "enter looks up the account on {}"
 msgstr "enter sucht das konto auf {}"
 
-#: src/tui.rs:2595
+#: src/tui.rs:2605
 msgid "only lowercase letters, digits, - and _"
 msgstr "nur kleinbuchstaben, ziffern, - und _"
 
-#: src/tui.rs:2598
+#: src/tui.rs:2608
 msgid "e.g. linus · @torvalds"
 msgstr "z. B. linus · @torvalds"
 
-#: src/tui.rs:2603
+#: src/tui.rs:2613
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2609
+#: src/tui.rs:2619
 msgid "SSH keys"
 msgstr "SSH-schlüssel"
 
-#: src/tui.rs:2610
+#: src/tui.rs:2620
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2611
+#: src/tui.rs:2621
 msgid "disable root SSH password"
 msgstr "root-SSH-passwort deaktivieren"
 
-#: src/tui.rs:2612
+#: src/tui.rs:2622
 msgid "push from this device"
 msgstr "von diesem gerät pushen"
 
-#: src/tui.rs:2614
+#: src/tui.rs:2624
 msgid "packages"
 msgstr "Pakete"
 
-#: src/tui.rs:2642
+#: src/tui.rs:2652
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Das Terminal ist zu klein: mindestens 60x16."
 

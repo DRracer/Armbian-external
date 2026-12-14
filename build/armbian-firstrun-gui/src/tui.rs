@@ -1111,7 +1111,7 @@ impl App {
         let mut o = vec![tr("no encryption"), tr("passphrase")];
         let key = clone::copies().into_iter().find(|t| t.dev == self.inst_dev()).is_some_and(|t| t.adv.as_ref().is_some_and(|a| a.key));
         if key && clone::key_present() {
-            o.push(tr("security key"));
+            o.push(tr("FIDO security key (YubiKey)"));
         }
         o
     }
@@ -1279,7 +1279,12 @@ impl App {
                         Err(e) => self.stick_msg = fill(&tr("The recovery key file was not written: {}"), &[&e]),
                     }
                 }
-                KeyCode::Enter => {
+                // A recovery key on the screen: p powers off, not Enter. A YubiKey types its OTP
+                // and Enter at a stray touch. Its OTP has the modhex letters only: no p, no w.
+                KeyCode::Char('p') if self.recovery.is_some() && !self.stick_done => {
+                    let _ = clone::poweroff();
+                }
+                KeyCode::Enter if self.recovery.is_none() || self.stick_done => {
                     let _ = clone::poweroff();
                 }
                 _ => {}
@@ -2016,7 +2021,12 @@ impl App {
             Screen::Done => vec![("enter".into(), tr("finish"))],
             Screen::Install => match self.inst {
                 Inst::Choose => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("select"))],
-                Inst::Confirm => vec![("enter".into(), if clone::live() { tr("erase and install") } else { tr("erase and copy") }), ("esc".into(), tr("back"))],
+                Inst::Confirm => {
+                    // A live install that can be encrypted: the encryption step comes first.
+                    let crypt = clone::live() && clone::copies().into_iter().find(|t| t.dev == self.inst_dev()).is_some_and(|t| t.adv.as_ref().is_some_and(|a| a.crypt));
+                    let enter = if crypt { tr("next") } else if clone::live() { tr("erase and install") } else { tr("erase and copy") };
+                    vec![("enter".into(), enter), ("esc".into(), tr("back"))]
+                }
                 Inst::Crypt => vec![(self.g.leftright.into(), tr("change")), ("enter".into(), tr("next")), ("esc".into(), tr("back"))],
                 Inst::CryptPass | Inst::CryptPass2 => vec![("enter".into(), tr("next")), ("esc".into(), tr("back"))],
                 Inst::CryptLogin => vec![(self.g.leftright.into(), tr("change")), ("enter".into(), tr("erase and install")), ("esc".into(), tr("back"))],
@@ -2026,7 +2036,7 @@ impl App {
                     if !self.sticks.is_empty() {
                         h.push(("w".into(), tr("write the key file to the USB stick")));
                     }
-                    h.push(("enter".into(), tr("I wrote it down, power off")));
+                    h.push(("p".into(), tr("I wrote it down, power off")));
                     h
                 }
                 Inst::Copied => vec![("enter".into(), tr("power off"))],

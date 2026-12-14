@@ -372,8 +372,8 @@ msgstr "每次启动时用密码短语解锁 Armbian。"
 
 #: ui/app.slint:2851
 msgctxt "AppWindow"
-msgid "Unlock with a security key"
-msgstr "使用安全密钥解锁"
+msgid "Unlock with a FIDO security key (YubiKey)"
+msgstr "使用 FIDO 安全密钥（YubiKey）解锁"
 
 #: ui/app.slint:2852
 msgctxt "AppWindow"
@@ -935,11 +935,11 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "已登录为 {}。提交使用 {}。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:330 src/tui.rs:1794 src/tui.rs:1926
+#: src/main.rs:330 src/tui.rs:1799 src/tui.rs:1931
 msgid "GitHub setup skipped: {}"
 msgstr "已跳过 GitHub 设置：{}"
 
-#: src/main.rs:355 src/tui.rs:2311
+#: src/main.rs:355 src/tui.rs:2321
 msgid "The new kernel starts after a restart."
 msgstr "新内核会在重启后启动。"
 
@@ -984,27 +984,27 @@ msgstr "正在搜索网络"
 msgid "No networks found."
 msgstr "未找到网络。"
 
-#: src/main.rs:1417 src/tui.rs:1688
+#: src/main.rs:1417 src/tui.rs:1693
 msgid "Enter the password of the network."
 msgstr "请输入网络密码。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1422 src/tui.rs:1693 src/tui.rs:1913
+#: src/main.rs:1422 src/tui.rs:1698 src/tui.rs:1918
 msgid "Connecting to {}"
 msgstr "正在连接到 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1514 src/tui.rs:1756
+#: src/main.rs:1514 src/tui.rs:1761
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "试运行中不执行：将此设备的 SSH 密钥添加到 GitHub 账户 {}。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1517 src/tui.rs:1753
+#: src/main.rs:1517 src/tui.rs:1758
 msgid "Dry run. Written to {}:"
 msgstr "试运行。已写入 {}："
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1518 src/main.rs:1522 src/tui.rs:1760 src/tui.rs:1771 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1518 src/main.rs:1522 src/tui.rs:1765 src/tui.rs:1776 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "无法写入 {}：{}"
 
@@ -1018,12 +1018,12 @@ msgstr "{} 上有恢复密钥文件。插着这个 U 盘时，Armbian 无需安�
 msgid "The recovery key file was not written: {}"
 msgstr "未写入恢复密钥文件：{}"
 
-#: src/main.rs:1681 src/tui.rs:2090
+#: src/main.rs:1681 src/tui.rs:2100
 msgid "Checking the network"
 msgstr "正在检查网络"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2577
+#: src/tui.rs:2587
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "来自 {} 的 {n} 个密钥 · 用户 {}"
@@ -1037,13 +1037,13 @@ msgstr "设置在 {} 上继续。"
 msgid "no encryption"
 msgstr "不加密"
 
-#: src/tui.rs:1111 src/tui.rs:2399
+#: src/tui.rs:1111 src/tui.rs:2409
 msgid "passphrase"
 msgstr "密码"
 
 #: src/tui.rs:1114
-msgid "security key"
-msgstr "安全密钥"
+msgid "FIDO security key (YubiKey)"
+msgstr "FIDO 安全密钥（YubiKey）"
 
 #: src/tui.rs:1204
 msgid "Type yes to erase the drive."
@@ -1057,430 +1057,430 @@ msgstr "请输入密码。"
 msgid "The passphrases are not the same."
 msgstr "两次输入的密码短语不一致。"
 
-#: src/tui.rs:1465 src/wizard.rs:1336
+#: src/tui.rs:1470 src/wizard.rs:1336
 msgid "Enter a password."
 msgstr "请输入密码。"
 
-#: src/tui.rs:1486 src/tui.rs:1882
+#: src/tui.rs:1491 src/tui.rs:1887
 msgid "the passwords do not match"
 msgstr "两次输入的密码不一致"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1719
+#: src/tui.rs:1724
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "无法加载键盘布局 {}。键盘保持不变。"
 
-#: src/tui.rs:1920 src/wizard.rs:663
+#: src/tui.rs:1925 src/wizard.rs:663
 msgid "Setting the language"
 msgstr "正在设置语言"
 
-#: src/tui.rs:1985 src/tui.rs:1987 src/tui.rs:1998 src/tui.rs:1999 src/tui.rs:2020 src/tui.rs:2021
+#: src/tui.rs:1990 src/tui.rs:1992 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2027 src/tui.rs:2030 src/tui.rs:2031
 msgid "next"
 msgstr "下一步"
 
-#: src/tui.rs:1985 src/tui.rs:1996 src/tui.rs:1998 src/tui.rs:1999 src/tui.rs:2000 src/tui.rs:2001 src/tui.rs:2002 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2012 src/tui.rs:2019 src/tui.rs:2020 src/tui.rs:2021 src/tui.rs:2022
+#: src/tui.rs:1990 src/tui.rs:2001 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2005 src/tui.rs:2006 src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2009 src/tui.rs:2017 src/tui.rs:2028 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2032
 msgid "back"
 msgstr "返回"
 
-#: src/tui.rs:1985
+#: src/tui.rs:1990
 msgid "quit"
 msgstr "退出"
 
-#: src/tui.rs:1987
+#: src/tui.rs:1992
 msgid "customize"
 msgstr "自定义"
 
-#: src/tui.rs:1989
+#: src/tui.rs:1994
 msgid "sign in to GitHub"
 msgstr "登录 GitHub"
 
-#: src/tui.rs:1996
+#: src/tui.rs:2001
 msgid "try again"
 msgstr "重试"
 
-#: src/tui.rs:1997
+#: src/tui.rs:2002
 msgid "cancel"
 msgstr "取消"
 
-#: src/tui.rs:2000 src/tui.rs:2001 src/tui.rs:2016
+#: src/tui.rs:2005 src/tui.rs:2006 src/tui.rs:2021
 msgid "finish"
 msgstr "完成"
 
-#: src/tui.rs:2001 src/tui.rs:2002 src/tui.rs:2020 src/tui.rs:2022
+#: src/tui.rs:2006 src/tui.rs:2007 src/tui.rs:2030 src/tui.rs:2032
 msgid "change"
 msgstr "更改"
 
-#: src/tui.rs:2002 src/tui.rs:2003 src/tui.rs:2006 src/tui.rs:2018
+#: src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2011 src/tui.rs:2023
 msgid "choose"
 msgstr "选择"
 
-#: src/tui.rs:2003 src/tui.rs:2018
+#: src/tui.rs:2008 src/tui.rs:2023
 msgid "select"
 msgstr "选中"
 
-#: src/tui.rs:2004
+#: src/tui.rs:2009
 msgid "save"
 msgstr "保存"
 
-#: src/tui.rs:2007 src/tui.rs:2012
+#: src/tui.rs:2012 src/tui.rs:2017
 msgid "connect"
 msgstr "连接"
 
-#: src/tui.rs:2008
+#: src/tui.rs:2013
 msgid "scan"
 msgstr "扫描"
 
-#: src/tui.rs:2009 src/tui.rs:2197 src/tui.rs:2606
+#: src/tui.rs:2014 src/tui.rs:2207 src/tui.rs:2616
 msgid "keyboard"
 msgstr "键盘"
 
-#: src/tui.rs:2010
+#: src/tui.rs:2015
 msgid "skip"
 msgstr "跳过"
 
-#: src/tui.rs:2013
+#: src/tui.rs:2018
 msgid "text setup"
 msgstr "文本设置"
 
-#: src/tui.rs:2014
+#: src/tui.rs:2019
 msgid "restart now"
 msgstr "立即重启"
 
-#: src/tui.rs:2014
+#: src/tui.rs:2019
 msgid "later"
 msgstr "稍后"
 
-#: src/tui.rs:2015
+#: src/tui.rs:2020
 msgid "login"
 msgstr "登录"
 
-#: src/tui.rs:2019 src/tui.rs:2022
+#: src/tui.rs:2027 src/tui.rs:2032
 msgid "erase and install"
 msgstr "擦除并安装"
 
-#: src/tui.rs:2019
+#: src/tui.rs:2027
 msgid "erase and copy"
 msgstr "擦除并复制"
 
-#: src/tui.rs:2027
+#: src/tui.rs:2037
 msgid "write the key file to the USB stick"
 msgstr "将密钥文件写入 U 盘"
 
-#: src/tui.rs:2029
+#: src/tui.rs:2039
 msgid "I wrote it down, power off"
 msgstr "已记下，关机"
 
-#: src/tui.rs:2032
+#: src/tui.rs:2042
 msgid "power off"
 msgstr "关机"
 
-#: src/tui.rs:2102
+#: src/tui.rs:2112
 msgid "Welcome to Armbian."
 msgstr "欢迎使用 Armbian。"
 
-#: src/tui.rs:2106
+#: src/tui.rs:2116
 msgid "@name"
 msgstr "@用户名"
 
-#: src/tui.rs:2107
+#: src/tui.rs:2117
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "创建新账户 – 或输入 @用户名，我来查找你的 GitHub。"
 
-#: src/tui.rs:2120
+#: src/tui.rs:2130
 msgid "username"
 msgstr "用户名"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2128 src/tui.rs:2261
+#: src/tui.rs:2138 src/tui.rs:2271
 msgid "password for {}"
 msgstr "{} 的密码"
 
-#: src/tui.rs:2131
+#: src/tui.rs:2141
 msgid "also for root"
 msgstr "同时用于 root"
 
-#: src/tui.rs:2135
+#: src/tui.rs:2145
 msgid "repeat the password"
 msgstr "再次输入密码"
 
-#: src/tui.rs:2143
+#: src/tui.rs:2153
 msgid "kernel"
 msgstr "内核"
 
-#: src/tui.rs:2145
+#: src/tui.rs:2155
 msgid "installed"
 msgstr "已安装"
 
-#: src/tui.rs:2151
+#: src/tui.rs:2161
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "其他内核会在已安装系统首次启动时安装。"
 
-#: src/tui.rs:2151
+#: src/tui.rs:2161
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "其他内核会在设置期间安装，并在下次重启时启动。"
 
-#: src/tui.rs:2186 src/tui.rs:2607
+#: src/tui.rs:2196 src/tui.rs:2617
 msgid "name"
 msgstr "全名"
 
-#: src/tui.rs:2187 src/tui.rs:2608
+#: src/tui.rs:2197 src/tui.rs:2618
 msgid "local username"
 msgstr "本地用户名"
 
-#: src/tui.rs:2197 src/tui.rs:2605
+#: src/tui.rs:2207 src/tui.rs:2615
 msgid "time zone"
 msgstr "时区"
 
-#: src/tui.rs:2197 src/tui.rs:2604
+#: src/tui.rs:2207 src/tui.rs:2614
 msgid "language"
 msgstr "语言"
 
-#: src/tui.rs:2197 src/tui.rs:2613
+#: src/tui.rs:2207 src/tui.rs:2623
 msgid "desktop"
 msgstr "桌面"
 
-#: src/tui.rs:2210
+#: src/tui.rs:2220
 msgid "Nothing found."
 msgstr "未找到结果。"
 
-#: src/tui.rs:2233
+#: src/tui.rs:2243
 msgid "Wi-Fi network"
 msgstr "Wi-Fi 网络"
 
-#: src/tui.rs:2246 src/tui.rs:2247
+#: src/tui.rs:2256 src/tui.rs:2257
 msgid "open"
 msgstr "开放"
 
-#: src/tui.rs:2271
+#: src/tui.rs:2281
 msgid "Setup failed"
 msgstr "设置失败"
 
-#: src/tui.rs:2278
+#: src/tui.rs:2288
 msgid "setting up"
 msgstr "正在设置"
 
-#: src/tui.rs:2294
+#: src/tui.rs:2304
 msgid "ready"
 msgstr "就绪"
 
-#: src/tui.rs:2307
+#: src/tui.rs:2317
 msgid "Dry run: nothing changed."
 msgstr "试运行：未做任何更改。"
 
-#: src/tui.rs:2326
+#: src/tui.rs:2336
 msgid "install to another drive?"
 msgstr "安装到另一个驱动器?"
 
-#: src/tui.rs:2328
+#: src/tui.rs:2338
 msgid "Choose where this system runs."
 msgstr "选择此系统的运行位置。"
 
-#: src/tui.rs:2334
+#: src/tui.rs:2344
 msgid "try without installing"
 msgstr "不安装直接试用"
 
-#: src/tui.rs:2335
+#: src/tui.rs:2345
 msgid "keep running from this media"
 msgstr "继续从此介质运行"
 
-#: src/tui.rs:2336
+#: src/tui.rs:2346
 msgid "install to"
 msgstr "安装到"
 
-#: src/tui.rs:2337
+#: src/tui.rs:2347
 msgid "copy to"
 msgstr "复制到"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2363
+#: src/tui.rs:2373
 msgid "All partitions and all data on {} are lost."
 msgstr "{} 上的所有分区和数据都将丢失。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2369
+#: src/tui.rs:2379
 msgid "The install makes new partitions with a {} file system. The next step offers encryption."
 msgstr "安装会创建使用 {} 文件系统的新分区。下一步提供加密。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2371
+#: src/tui.rs:2381
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "安装会创建使用 {} 文件系统的新分区。如需加密或其他文件系统,请使用 armbian-install。"
 
-#: src/tui.rs:2374
+#: src/tui.rs:2384
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "副本就是此系统的当前状态。如需自定义分区、加密或文件系统，请继续从此介质运行，稍后使用 armbian-install。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2378
+#: src/tui.rs:2388
 msgid "type yes to erase {}"
 msgstr "输入 yes 以擦除 {}"
 
-#: src/tui.rs:2386
+#: src/tui.rs:2396
 msgid "encryption"
 msgstr "加密"
 
-#: src/tui.rs:2392
+#: src/tui.rs:2402
 msgid "Anyone with the disk can read Armbian."
 msgstr "任何拿到磁盘的人都能读取 Armbian。"
 
-#: src/tui.rs:2393 src/tui.rs:2406
+#: src/tui.rs:2403 src/tui.rs:2416
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "每次启动时用密码短语解锁 Armbian。"
 
-#: src/tui.rs:2394
+#: src/tui.rs:2404
 msgid "Touch the key at each start. A recovery key unlocks without it."
 msgstr "每次启动时触摸密钥。没有密钥时，恢复密钥也能解锁。"
 
-#: src/tui.rs:2399
+#: src/tui.rs:2409
 msgid "confirm passphrase"
 msgstr "确认密码"
 
-#: src/tui.rs:2410
+#: src/tui.rs:2420
 msgid "also log in with a touch?"
 msgstr "也用触摸登录？"
 
-#: src/tui.rs:2412 src/tui.rs:2620
+#: src/tui.rs:2422 src/tui.rs:2630
 msgid "yes"
 msgstr "是"
 
-#: src/tui.rs:2412 src/tui.rs:2620
+#: src/tui.rs:2422 src/tui.rs:2630
 msgid "no"
 msgstr "否"
 
-#: src/tui.rs:2414
+#: src/tui.rs:2424
 msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
 msgstr "登录、锁屏和 sudo：密码留空按回车，然后触摸密钥。"
 
-#: src/tui.rs:2419
+#: src/tui.rs:2429
 msgid "install complete"
 msgstr "安装完成"
 
-#: src/tui.rs:2420
+#: src/tui.rs:2430
 msgid "copy complete"
 msgstr "复制完成"
 
-#: src/tui.rs:2421
+#: src/tui.rs:2431
 msgid "preparing the install"
 msgstr "正在准备安装"
 
-#: src/tui.rs:2422
+#: src/tui.rs:2432
 msgid "preparing the copy"
 msgstr "正在准备复制"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2423
+#: src/tui.rs:2433
 msgid "installing to {}"
 msgstr "正在安装到 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2424
+#: src/tui.rs:2434
 msgid "copying to {}"
 msgstr "正在复制到 {}"
 
-#: src/tui.rs:2441
+#: src/tui.rs:2451
 msgid "Touch the security key when it blinks. Do not power off."
 msgstr "安全密钥闪烁时请触摸它。请勿关机。"
 
-#: src/tui.rs:2443
+#: src/tui.rs:2453
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "正在检查驱动器并保存打开的文件。请勿关机。"
 
-#: src/tui.rs:2445
+#: src/tui.rs:2455
 msgid "Do not power off."
 msgstr "请勿关机。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2447
+#: src/tui.rs:2457
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "安装用时 {} 秒。请关机，取出安装介质，然后重新启动计算机。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2447
+#: src/tui.rs:2457
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "复制用时 {} 秒。请关机，取出安装介质，然后重新启动计算机。"
 
-#: src/tui.rs:2456
+#: src/tui.rs:2466
 msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
 msgstr "恢复密钥。请记下并妥善保管：它可以在没有安全密钥的情况下解锁 Armbian。它不会再次显示。"
 
-#: src/tui.rs:2464
+#: src/tui.rs:2474
 msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
 msgstr "可选：插入 FAT 或 exFAT 格式的 U 盘，用来保存恢复密钥文件。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2466
+#: src/tui.rs:2476
 msgid "Write the recovery key file to {}"
 msgstr "将恢复密钥文件写入 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2483
+#: src/tui.rs:2493
 msgid "sign in to GitHub as {}"
 msgstr "以 {} 身份登录 GitHub"
 
-#: src/tui.rs:2492
+#: src/tui.rs:2502
 msgid "Asking GitHub for a code"
 msgstr "正在向 GitHub 请求代码"
 
-#: src/tui.rs:2499
+#: src/tui.rs:2509
 msgid "On a phone or a computer, open"
 msgstr "在手机或电脑上打开"
 
-#: src/tui.rs:2501
+#: src/tui.rs:2511
 msgid "and enter the code"
 msgstr "并输入代码"
 
-#: src/tui.rs:2505
+#: src/tui.rs:2515
 msgid "Waiting for GitHub"
 msgstr "正在等待 GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2571
+#: src/tui.rs:2581
 msgid "signed in to GitHub as {} · user {}"
 msgstr "已以 {} 身份登录 GitHub · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2579
+#: src/tui.rs:2589
 msgid "found on {} · user {}"
 msgstr "在 {} 上找到 · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2590
+#: src/tui.rs:2600
 msgid "enter looks up the account on {}"
 msgstr "enter 在 {} 上查找账户"
 
-#: src/tui.rs:2595
+#: src/tui.rs:2605
 msgid "only lowercase letters, digits, - and _"
 msgstr "仅限小写字母、数字、- 和 _"
 
-#: src/tui.rs:2598
+#: src/tui.rs:2608
 msgid "e.g. linus · @torvalds"
 msgstr "例如 linus · @torvalds"
 
-#: src/tui.rs:2603
+#: src/tui.rs:2613
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2609
+#: src/tui.rs:2619
 msgid "SSH keys"
 msgstr "SSH 密钥"
 
-#: src/tui.rs:2610
+#: src/tui.rs:2620
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2611
+#: src/tui.rs:2621
 msgid "disable root SSH password"
 msgstr "禁止 root SSH 密码"
 
-#: src/tui.rs:2612
+#: src/tui.rs:2622
 msgid "push from this device"
 msgstr "从此设备推送"
 
-#: src/tui.rs:2614
+#: src/tui.rs:2624
 msgid "packages"
 msgstr "软件包"
 
-#: src/tui.rs:2642
+#: src/tui.rs:2652
 msgid "The terminal is too small: 60x16 or more."
 msgstr "终端太小：至少需要 60x16。"
 

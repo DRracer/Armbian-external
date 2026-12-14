@@ -372,8 +372,8 @@ msgstr "Lozinka otključava Armbian pri svakom pokretanju."
 
 #: ui/app.slint:2851
 msgctxt "AppWindow"
-msgid "Unlock with a security key"
-msgstr "Otključaj sigurnosnim ključem"
+msgid "Unlock with a FIDO security key (YubiKey)"
+msgstr "Otključaj sigurnosnim ključem FIDO (YubiKey)"
 
 #: ui/app.slint:2852
 msgctxt "AppWindow"
@@ -939,11 +939,11 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "Prijavljen kao {}. Commitovi koriste {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:330 src/tui.rs:1794 src/tui.rs:1926
+#: src/main.rs:330 src/tui.rs:1799 src/tui.rs:1931
 msgid "GitHub setup skipped: {}"
 msgstr "Postavljanje GitHuba preskočeno: {}"
 
-#: src/main.rs:355 src/tui.rs:2311
+#: src/main.rs:355 src/tui.rs:2321
 msgid "The new kernel starts after a restart."
 msgstr "Nova jezgra pokreće se nakon ponovnog pokretanja."
 
@@ -988,27 +988,27 @@ msgstr "Traženje mreža"
 msgid "No networks found."
 msgstr "Nije pronađena nijedna mreža."
 
-#: src/main.rs:1417 src/tui.rs:1688
+#: src/main.rs:1417 src/tui.rs:1693
 msgid "Enter the password of the network."
 msgstr "Unesite lozinku mreže."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1422 src/tui.rs:1693 src/tui.rs:1913
+#: src/main.rs:1422 src/tui.rs:1698 src/tui.rs:1918
 msgid "Connecting to {}"
 msgstr "Spajanje na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1514 src/tui.rs:1756
+#: src/main.rs:1514 src/tui.rs:1761
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Nije učinjeno u probnom pokretanju: dodavanje SSH ključa ovog uređaja na GitHub račun {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1517 src/tui.rs:1753
+#: src/main.rs:1517 src/tui.rs:1758
 msgid "Dry run. Written to {}:"
 msgstr "Probno pokretanje. Zapisano u {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1518 src/main.rs:1522 src/tui.rs:1760 src/tui.rs:1771 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1518 src/main.rs:1522 src/tui.rs:1765 src/tui.rs:1776 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nije moguće zapisati {}: {}"
 
@@ -1022,12 +1022,12 @@ msgstr "{} sadrži datoteku ključa za oporavak. S umetnutim stickom Armbian se 
 msgid "The recovery key file was not written: {}"
 msgstr "Datoteka ključa za oporavak nije zapisana: {}"
 
-#: src/main.rs:1681 src/tui.rs:2090
+#: src/main.rs:1681 src/tui.rs:2100
 msgid "Checking the network"
 msgstr "Provjera mreže"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2577
+#: src/tui.rs:2587
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} ključ s {} · korisnik {}"
@@ -1043,13 +1043,13 @@ msgstr "Postavljanje se nastavlja na {}."
 msgid "no encryption"
 msgstr "bez šifriranja"
 
-#: src/tui.rs:1111 src/tui.rs:2399
+#: src/tui.rs:1111 src/tui.rs:2409
 msgid "passphrase"
 msgstr "lozinka"
 
 #: src/tui.rs:1114
-msgid "security key"
-msgstr "sigurnosni ključ"
+msgid "FIDO security key (YubiKey)"
+msgstr "sigurnosni ključ FIDO (YubiKey)"
 
 #: src/tui.rs:1204
 msgid "Type yes to erase the drive."
@@ -1063,430 +1063,430 @@ msgstr "Upišite lozinku."
 msgid "The passphrases are not the same."
 msgstr "Lozinke nisu iste."
 
-#: src/tui.rs:1465 src/wizard.rs:1336
+#: src/tui.rs:1470 src/wizard.rs:1336
 msgid "Enter a password."
 msgstr "Unesite lozinku."
 
-#: src/tui.rs:1486 src/tui.rs:1882
+#: src/tui.rs:1491 src/tui.rs:1887
 msgid "the passwords do not match"
 msgstr "lozinke se ne podudaraju"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1719
+#: src/tui.rs:1724
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Nije moguće učitati raspored tipkovnice {}. Tipkovnica ostaje nepromijenjena."
 
-#: src/tui.rs:1920 src/wizard.rs:663
+#: src/tui.rs:1925 src/wizard.rs:663
 msgid "Setting the language"
 msgstr "Postavljanje jezika"
 
-#: src/tui.rs:1985 src/tui.rs:1987 src/tui.rs:1998 src/tui.rs:1999 src/tui.rs:2020 src/tui.rs:2021
+#: src/tui.rs:1990 src/tui.rs:1992 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2027 src/tui.rs:2030 src/tui.rs:2031
 msgid "next"
 msgstr "dalje"
 
-#: src/tui.rs:1985 src/tui.rs:1996 src/tui.rs:1998 src/tui.rs:1999 src/tui.rs:2000 src/tui.rs:2001 src/tui.rs:2002 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2012 src/tui.rs:2019 src/tui.rs:2020 src/tui.rs:2021 src/tui.rs:2022
+#: src/tui.rs:1990 src/tui.rs:2001 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2005 src/tui.rs:2006 src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2009 src/tui.rs:2017 src/tui.rs:2028 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2032
 msgid "back"
 msgstr "natrag"
 
-#: src/tui.rs:1985
+#: src/tui.rs:1990
 msgid "quit"
 msgstr "izlaz"
 
-#: src/tui.rs:1987
+#: src/tui.rs:1992
 msgid "customize"
 msgstr "prilagodi"
 
-#: src/tui.rs:1989
+#: src/tui.rs:1994
 msgid "sign in to GitHub"
 msgstr "prijava na GitHub"
 
-#: src/tui.rs:1996
+#: src/tui.rs:2001
 msgid "try again"
 msgstr "pokušaj ponovno"
 
-#: src/tui.rs:1997
+#: src/tui.rs:2002
 msgid "cancel"
 msgstr "odustani"
 
-#: src/tui.rs:2000 src/tui.rs:2001 src/tui.rs:2016
+#: src/tui.rs:2005 src/tui.rs:2006 src/tui.rs:2021
 msgid "finish"
 msgstr "završi"
 
-#: src/tui.rs:2001 src/tui.rs:2002 src/tui.rs:2020 src/tui.rs:2022
+#: src/tui.rs:2006 src/tui.rs:2007 src/tui.rs:2030 src/tui.rs:2032
 msgid "change"
 msgstr "promijeni"
 
-#: src/tui.rs:2002 src/tui.rs:2003 src/tui.rs:2006 src/tui.rs:2018
+#: src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2011 src/tui.rs:2023
 msgid "choose"
 msgstr "odaberi"
 
-#: src/tui.rs:2003 src/tui.rs:2018
+#: src/tui.rs:2008 src/tui.rs:2023
 msgid "select"
 msgstr "izaberi"
 
-#: src/tui.rs:2004
+#: src/tui.rs:2009
 msgid "save"
 msgstr "spremi"
 
-#: src/tui.rs:2007 src/tui.rs:2012
+#: src/tui.rs:2012 src/tui.rs:2017
 msgid "connect"
 msgstr "poveži"
 
-#: src/tui.rs:2008
+#: src/tui.rs:2013
 msgid "scan"
 msgstr "traži"
 
-#: src/tui.rs:2009 src/tui.rs:2197 src/tui.rs:2606
+#: src/tui.rs:2014 src/tui.rs:2207 src/tui.rs:2616
 msgid "keyboard"
 msgstr "tipkovnica"
 
-#: src/tui.rs:2010
+#: src/tui.rs:2015
 msgid "skip"
 msgstr "preskoči"
 
-#: src/tui.rs:2013
+#: src/tui.rs:2018
 msgid "text setup"
 msgstr "tekstno postavljanje"
 
-#: src/tui.rs:2014
+#: src/tui.rs:2019
 msgid "restart now"
 msgstr "ponovno pokreni sada"
 
-#: src/tui.rs:2014
+#: src/tui.rs:2019
 msgid "later"
 msgstr "kasnije"
 
-#: src/tui.rs:2015
+#: src/tui.rs:2020
 msgid "login"
 msgstr "prijava"
 
-#: src/tui.rs:2019 src/tui.rs:2022
+#: src/tui.rs:2027 src/tui.rs:2032
 msgid "erase and install"
 msgstr "izbriši i instaliraj"
 
-#: src/tui.rs:2019
+#: src/tui.rs:2027
 msgid "erase and copy"
 msgstr "izbriši i kopiraj"
 
-#: src/tui.rs:2027
+#: src/tui.rs:2037
 msgid "write the key file to the USB stick"
 msgstr "zapiši datoteku ključa na USB stick"
 
-#: src/tui.rs:2029
+#: src/tui.rs:2039
 msgid "I wrote it down, power off"
 msgstr "zapisao sam, isključi"
 
-#: src/tui.rs:2032
+#: src/tui.rs:2042
 msgid "power off"
 msgstr "isključi"
 
-#: src/tui.rs:2102
+#: src/tui.rs:2112
 msgid "Welcome to Armbian."
 msgstr "Dobro došli u Armbian."
 
-#: src/tui.rs:2106
+#: src/tui.rs:2116
 msgid "@name"
 msgstr "@ime"
 
-#: src/tui.rs:2107
+#: src/tui.rs:2117
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Izradi novi račun – ili upiši @ime i pronaći ću tvoj GitHub."
 
-#: src/tui.rs:2120
+#: src/tui.rs:2130
 msgid "username"
 msgstr "korisničko ime"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2128 src/tui.rs:2261
+#: src/tui.rs:2138 src/tui.rs:2271
 msgid "password for {}"
 msgstr "lozinka za {}"
 
-#: src/tui.rs:2131
+#: src/tui.rs:2141
 msgid "also for root"
 msgstr "vrijedi i za root"
 
-#: src/tui.rs:2135
+#: src/tui.rs:2145
 msgid "repeat the password"
 msgstr "ponovi lozinku"
 
-#: src/tui.rs:2143
+#: src/tui.rs:2153
 msgid "kernel"
 msgstr "jezgra"
 
-#: src/tui.rs:2145
+#: src/tui.rs:2155
 msgid "installed"
 msgstr "instalirano"
 
-#: src/tui.rs:2151
+#: src/tui.rs:2161
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "Druga jezgra instalira se pri prvom pokretanju instaliranog sustava."
 
-#: src/tui.rs:2151
+#: src/tui.rs:2161
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "Druga jezgra instalira se tijekom postavljanja i pokreće se pri sljedećem ponovnom pokretanju."
 
-#: src/tui.rs:2186 src/tui.rs:2607
+#: src/tui.rs:2196 src/tui.rs:2617
 msgid "name"
 msgstr "ime i prezime"
 
-#: src/tui.rs:2187 src/tui.rs:2608
+#: src/tui.rs:2197 src/tui.rs:2618
 msgid "local username"
 msgstr "lokalno korisničko ime"
 
-#: src/tui.rs:2197 src/tui.rs:2605
+#: src/tui.rs:2207 src/tui.rs:2615
 msgid "time zone"
 msgstr "vremenska zona"
 
-#: src/tui.rs:2197 src/tui.rs:2604
+#: src/tui.rs:2207 src/tui.rs:2614
 msgid "language"
 msgstr "jezik"
 
-#: src/tui.rs:2197 src/tui.rs:2613
+#: src/tui.rs:2207 src/tui.rs:2623
 msgid "desktop"
 msgstr "radna površina"
 
-#: src/tui.rs:2210
+#: src/tui.rs:2220
 msgid "Nothing found."
 msgstr "Ništa nije pronađeno."
 
-#: src/tui.rs:2233
+#: src/tui.rs:2243
 msgid "Wi-Fi network"
 msgstr "Wi-Fi mreža"
 
-#: src/tui.rs:2246 src/tui.rs:2247
+#: src/tui.rs:2256 src/tui.rs:2257
 msgid "open"
 msgstr "otvorena"
 
-#: src/tui.rs:2271
+#: src/tui.rs:2281
 msgid "Setup failed"
 msgstr "Postavljanje nije uspjelo"
 
-#: src/tui.rs:2278
+#: src/tui.rs:2288
 msgid "setting up"
 msgstr "postavljam"
 
-#: src/tui.rs:2294
+#: src/tui.rs:2304
 msgid "ready"
 msgstr "spremno"
 
-#: src/tui.rs:2307
+#: src/tui.rs:2317
 msgid "Dry run: nothing changed."
 msgstr "Probno pokretanje: ništa nije promijenjeno."
 
-#: src/tui.rs:2326
+#: src/tui.rs:2336
 msgid "install to another drive?"
 msgstr "instalirati na drugi disk?"
 
-#: src/tui.rs:2328
+#: src/tui.rs:2338
 msgid "Choose where this system runs."
 msgstr "Odaberite gdje se ovaj sustav pokreće."
 
-#: src/tui.rs:2334
+#: src/tui.rs:2344
 msgid "try without installing"
 msgstr "isprobaj bez instalacije"
 
-#: src/tui.rs:2335
+#: src/tui.rs:2345
 msgid "keep running from this media"
 msgstr "nastavi s ovog medija"
 
-#: src/tui.rs:2336
+#: src/tui.rs:2346
 msgid "install to"
 msgstr "instaliraj na"
 
-#: src/tui.rs:2337
+#: src/tui.rs:2347
 msgid "copy to"
 msgstr "kopiraj na"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2363
+#: src/tui.rs:2373
 msgid "All partitions and all data on {} are lost."
 msgstr "Sve particije i svi podaci na {} bit će izgubljeni."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2369
+#: src/tui.rs:2379
 msgid "The install makes new partitions with a {} file system. The next step offers encryption."
 msgstr "Instalacija stvara nove particije s datotečnim sustavom {}. Sljedeći korak nudi šifriranje."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2371
+#: src/tui.rs:2381
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Instalacija stvara nove particije s datotečnim sustavom {}. Za šifriranje ili drugi datotečni sustav koristite armbian-install."
 
-#: src/tui.rs:2374
+#: src/tui.rs:2384
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Kopija je ovaj sustav kakav jest. Za vlastite particije, šifriranje ili datotečni sustav nastavite koristiti ovaj medij i kasnije pokrenite armbian-install."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2378
+#: src/tui.rs:2388
 msgid "type yes to erase {}"
 msgstr "upišite yes za brisanje {}"
 
-#: src/tui.rs:2386
+#: src/tui.rs:2396
 msgid "encryption"
 msgstr "šifriranje"
 
-#: src/tui.rs:2392
+#: src/tui.rs:2402
 msgid "Anyone with the disk can read Armbian."
 msgstr "Tko ima disk, može čitati Armbian."
 
-#: src/tui.rs:2393 src/tui.rs:2406
+#: src/tui.rs:2403 src/tui.rs:2416
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "Lozinka otključava Armbian pri svakom pokretanju."
 
-#: src/tui.rs:2394
+#: src/tui.rs:2404
 msgid "Touch the key at each start. A recovery key unlocks without it."
 msgstr "Dodirnite ključ pri svakom pokretanju. Ključ za oporavak otključava bez njega."
 
-#: src/tui.rs:2399
+#: src/tui.rs:2409
 msgid "confirm passphrase"
 msgstr "potvrdi lozinku"
 
-#: src/tui.rs:2410
+#: src/tui.rs:2420
 msgid "also log in with a touch?"
 msgstr "prijava i dodirom?"
 
-#: src/tui.rs:2412 src/tui.rs:2620
+#: src/tui.rs:2422 src/tui.rs:2630
 msgid "yes"
 msgstr "da"
 
-#: src/tui.rs:2412 src/tui.rs:2620
+#: src/tui.rs:2422 src/tui.rs:2630
 msgid "no"
 msgstr "ne"
 
-#: src/tui.rs:2414
+#: src/tui.rs:2424
 msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
 msgstr "Prijava, zaključani zaslon i sudo: uz praznu lozinku pritisnite Enter, zatim dodirnite ključ."
 
-#: src/tui.rs:2419
+#: src/tui.rs:2429
 msgid "install complete"
 msgstr "instalacija dovršena"
 
-#: src/tui.rs:2420
+#: src/tui.rs:2430
 msgid "copy complete"
 msgstr "kopiranje dovršeno"
 
-#: src/tui.rs:2421
+#: src/tui.rs:2431
 msgid "preparing the install"
 msgstr "priprema instalacije"
 
-#: src/tui.rs:2422
+#: src/tui.rs:2432
 msgid "preparing the copy"
 msgstr "priprema kopije"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2423
+#: src/tui.rs:2433
 msgid "installing to {}"
 msgstr "instalacija na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2424
+#: src/tui.rs:2434
 msgid "copying to {}"
 msgstr "kopiranje na {}"
 
-#: src/tui.rs:2441
+#: src/tui.rs:2451
 msgid "Touch the security key when it blinks. Do not power off."
 msgstr "Dodirnite sigurnosni ključ kad zatreperi. Ne isključujte računalo."
 
-#: src/tui.rs:2443
+#: src/tui.rs:2453
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Provjera diskova i spremanje otvorenih datoteka. Ne isključujte računalo."
 
-#: src/tui.rs:2445
+#: src/tui.rs:2455
 msgid "Do not power off."
 msgstr "Ne isključujte računalo."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2447
+#: src/tui.rs:2457
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Instalacija je trajala {} s. Isključite računalo, uklonite instalacijski medij, a zatim ponovno pokrenite računalo."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2447
+#: src/tui.rs:2457
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Kopiranje je trajalo {} s. Isključite računalo, uklonite instalacijski medij, a zatim ponovno pokrenite računalo."
 
-#: src/tui.rs:2456
+#: src/tui.rs:2466
 msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
 msgstr "Ključ za oporavak. Zapišite ga i čuvajte na sigurnom: otključava Armbian bez sigurnosnog ključa. Više se neće prikazati."
 
-#: src/tui.rs:2464
+#: src/tui.rs:2474
 msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
 msgstr "Neobavezno: umetnite USB stick s FAT ili exFAT. Može čuvati datoteku ključa za oporavak."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2466
+#: src/tui.rs:2476
 msgid "Write the recovery key file to {}"
 msgstr "Zapiši datoteku ključa za oporavak na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2483
+#: src/tui.rs:2493
 msgid "sign in to GitHub as {}"
 msgstr "prijava na GitHub kao {}"
 
-#: src/tui.rs:2492
+#: src/tui.rs:2502
 msgid "Asking GitHub for a code"
 msgstr "Tražim kod od GitHuba"
 
-#: src/tui.rs:2499
+#: src/tui.rs:2509
 msgid "On a phone or a computer, open"
 msgstr "Na mobitelu ili računalu otvori"
 
-#: src/tui.rs:2501
+#: src/tui.rs:2511
 msgid "and enter the code"
 msgstr "i unesi kod"
 
-#: src/tui.rs:2505
+#: src/tui.rs:2515
 msgid "Waiting for GitHub"
 msgstr "Čekam GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2571
+#: src/tui.rs:2581
 msgid "signed in to GitHub as {} · user {}"
 msgstr "prijavljen na GitHub kao {} · korisnik {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2579
+#: src/tui.rs:2589
 msgid "found on {} · user {}"
 msgstr "pronađen na {} · korisnik {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2590
+#: src/tui.rs:2600
 msgid "enter looks up the account on {}"
 msgstr "enter traži račun na {}"
 
-#: src/tui.rs:2595
+#: src/tui.rs:2605
 msgid "only lowercase letters, digits, - and _"
 msgstr "samo mala slova, znamenke, - i _"
 
-#: src/tui.rs:2598
+#: src/tui.rs:2608
 msgid "e.g. linus · @torvalds"
 msgstr "npr. linus · @torvalds"
 
-#: src/tui.rs:2603
+#: src/tui.rs:2613
 msgid "shell"
 msgstr "ljuska"
 
-#: src/tui.rs:2609
+#: src/tui.rs:2619
 msgid "SSH keys"
 msgstr "SSH ključevi"
 
-#: src/tui.rs:2610
+#: src/tui.rs:2620
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2611
+#: src/tui.rs:2621
 msgid "disable root SSH password"
 msgstr "onemogući root SSH lozinku"
 
-#: src/tui.rs:2612
+#: src/tui.rs:2622
 msgid "push from this device"
 msgstr "slanje (push) s ovog uređaja"
 
-#: src/tui.rs:2614
+#: src/tui.rs:2624
 msgid "packages"
 msgstr "paketi"
 
-#: src/tui.rs:2642
+#: src/tui.rs:2652
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminal je premalen: potrebno je 60x16 ili više."
 
