@@ -61,744 +61,754 @@ msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Armbian beállítása"
 
-#: ui/app.slint:1683
+#: ui/app.slint:1686
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "A beállítás sikertelen"
 
-#: ui/app.slint:1683
+#: ui/app.slint:1686
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "A beállítás kész"
 
-#: ui/app.slint:1683
+#: ui/app.slint:1686
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "A próbafuttatás kész"
 
-#: ui/app.slint:1683
+#: ui/app.slint:1686
 msgctxt "AppWindow"
 msgid "Applying settings"
 msgstr "Beállítások alkalmazása"
 
-#: ui/app.slint:1684
+#: ui/app.slint:1687
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "A szöveges beállítás ugyanezeket kérdezi ezen a képernyőn."
 
-#: ui/app.slint:1684
+#: ui/app.slint:1687
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "A GitHub beállítása kimaradt. A bezáráshoz nyomd meg az Entert."
 
-#: ui/app.slint:1684
+#: ui/app.slint:1687
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "A bezáráshoz nyomja meg az Enter billentyűt."
 
-#: ui/app.slint:1706 ui/app.slint:2666
+#: ui/app.slint:1709 ui/app.slint:2670
 msgctxt "AppWindow"
 msgid "minimal"
 msgstr "minimális"
 
-#: ui/app.slint:1706 ui/app.slint:2666
+#: ui/app.slint:1709 ui/app.slint:2670
 msgctxt "AppWindow"
 msgid "mid"
 msgstr "közepes"
 
-#: ui/app.slint:1706 ui/app.slint:2666
+#: ui/app.slint:1709 ui/app.slint:2670
 msgctxt "AppWindow"
 msgid "full"
 msgstr "teljes"
 
-#: ui/app.slint:1742
+#: ui/app.slint:1745
 msgctxt "AppWindow"
 msgid "off"
 msgstr "ki"
 
-#: ui/app.slint:1743
+#: ui/app.slint:1746
+msgctxt "AppWindow"
+msgid "plug in the security key"
+msgstr "csatlakoztasd a biztonsági kulcsot"
+
+#: ui/app.slint:1747
 msgctxt "AppWindow"
 msgid "security key + login"
 msgstr "biztonsági kulcs + bejelentkezés"
 
-#: ui/app.slint:1743 ui/app.slint:3510
+#: ui/app.slint:1747 ui/app.slint:3520
 msgctxt "AppWindow"
 msgid "security key"
 msgstr "biztonsági kulcs"
 
-#: ui/app.slint:1744
+#: ui/app.slint:1748
 msgctxt "AppWindow"
 msgid "passphrases differ"
 msgstr "a jelszavak eltérnek"
 
-#: ui/app.slint:1745
+#: ui/app.slint:1749
 msgctxt "AppWindow"
 msgid "key file, no protection"
 msgstr "kulcsfájl, védelem nélkül"
 
-#: ui/app.slint:1746
+#: ui/app.slint:1750
 msgctxt "AppWindow"
 msgid "passphrase"
 msgstr "jelszó"
 
-#: ui/app.slint:1947
+#: ui/app.slint:1951
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Csatlakozás Wi-Fi-hez"
 
-#: ui/app.slint:1948
+#: ui/app.slint:1952
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Válasszon hálózatot, és adja meg a jelszót."
 
-#: ui/app.slint:1957 ui/app.slint:2481 ui/app.slint:3041
+#: ui/app.slint:1961 ui/app.slint:2485 ui/app.slint:3051
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Billentyűzet"
 
-#: ui/app.slint:1978
+#: ui/app.slint:1982
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Módosítás"
 
-#: ui/app.slint:1991
+#: ui/app.slint:1995
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Keresés"
 
-#: ui/app.slint:2049
+#: ui/app.slint:2053
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Nyílt"
 
-#: ui/app.slint:2110 ui/app.slint:2288
+#: ui/app.slint:2114 ui/app.slint:2292
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Jelszó"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2114
+#: ui/app.slint:2118
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "{} jelszava"
 
-#: ui/app.slint:2148
+#: ui/app.slint:2152
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Csatlakozás  →"
 
-#: ui/app.slint:2162
+#: ui/app.slint:2166
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Most kihagyom"
 
-#: ui/app.slint:2222
+#: ui/app.slint:2226
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Gyors beállítás"
 
-#: ui/app.slint:2224
+#: ui/app.slint:2228
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Hozza létre a fiókját, és fejezze be a beállítást."
 
-#: ui/app.slint:2232
+#: ui/app.slint:2236
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Felhasználónév"
 
-#: ui/app.slint:2233
+#: ui/app.slint:2237
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "felhasználónév vagy @github-user"
 
-#: ui/app.slint:2233
+#: ui/app.slint:2237
 msgctxt "AppWindow"
 msgid "username"
 msgstr "felhasználónév"
 
-#: ui/app.slint:2234
+#: ui/app.slint:2238
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "Írj be egy felhasználónevet helyi fiókhoz, vagy @felhasználó-t a GitHub-profilod importálásához."
 
-#: ui/app.slint:2291
+#: ui/app.slint:2295
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Ez a jelszó egyben a root jelszava is."
 
-#: ui/app.slint:2308
+#: ui/app.slint:2312
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Jelszó újra"
 
-#: ui/app.slint:2313
+#: ui/app.slint:2317
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "A jelszavak nem egyeznek."
 
-#: ui/app.slint:2331 ui/app.slint:2939
+#: ui/app.slint:2335 ui/app.slint:2949
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Testreszabás"
 
-#: ui/app.slint:2341
+#: ui/app.slint:2345
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Próbafuttatás: a beállítások csak fájlba kerülnek."
 
-#: ui/app.slint:2351
+#: ui/app.slint:2355
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Beállítás  →"
 
-#: ui/app.slint:2366
+#: ui/app.slint:2370
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Válassza ki a billentyűzetet"
 
-#: ui/app.slint:2366
+#: ui/app.slint:2370
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Régió és billentyűzet"
 
-#: ui/app.slint:2367
+#: ui/app.slint:2371
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Ezzel a billentyűzettel írja be a Wi-Fi jelszót."
 
-#: ui/app.slint:2447 ui/app.slint:2989
+#: ui/app.slint:2451 ui/app.slint:2999
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Időzóna"
 
-#: ui/app.slint:2464 ui/app.slint:3003
+#: ui/app.slint:2468 ui/app.slint:3013
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Nyelv"
 
-#: ui/app.slint:2499
+#: ui/app.slint:2503
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Időzóna keresése"
 
-#: ui/app.slint:2516
+#: ui/app.slint:2520
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Nyelv keresése"
 
-#: ui/app.slint:2533
+#: ui/app.slint:2537
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Billentyűzet keresése"
 
-#: ui/app.slint:2562 ui/app.slint:2679 ui/app.slint:2774
+#: ui/app.slint:2566 ui/app.slint:2683 ui/app.slint:2778
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Mégse"
 
-#: ui/app.slint:2574 ui/app.slint:2691 ui/app.slint:2786 ui/app.slint:2915 ui/app.slint:3133
+#: ui/app.slint:2578 ui/app.slint:2695 ui/app.slint:2790 ui/app.slint:2925 ui/app.slint:3143
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Kész"
 
-#: ui/app.slint:2626
+#: ui/app.slint:2630
 msgctxt "AppWindow"
 msgid "Choose a desktop"
 msgstr "Válasszon asztali környezetet"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2627
+#: ui/app.slint:2631
 msgctxt "AppWindow"
 msgid "Another desktop downloads during the install and replaces {} at the first start."
 msgstr "Egy másik asztali környezet a telepítés közben töltődik le, és az első indításkor lecseréli ezt: {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2627
+#: ui/app.slint:2631
 msgctxt "AppWindow"
 msgid "Another desktop downloads at setup and replaces {}."
 msgstr "Egy másik asztali környezet a beállításkor töltődik le, és lecseréli ezt: {}."
 
-#: ui/app.slint:2639 ui/app.slint:2756
+#: ui/app.slint:2643 ui/app.slint:2760
 msgctxt "AppWindow"
 msgid "installed"
 msgstr "telepítve"
 
-#: ui/app.slint:2654
+#: ui/app.slint:2658
 msgctxt "AppWindow"
 msgid "Packages"
 msgstr "Csomagok"
 
-#: ui/app.slint:2743
+#: ui/app.slint:2747
 msgctxt "AppWindow"
 msgid "Choose a kernel"
 msgstr "Válasszon kernelt"
 
-#: ui/app.slint:2744
+#: ui/app.slint:2748
 msgctxt "AppWindow"
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "Egy másik kernel a telepített rendszer első indításakor települ."
 
-#: ui/app.slint:2744
+#: ui/app.slint:2748
 msgctxt "AppWindow"
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "Egy másik kernel a beállításkor települ, és a következő újraindításkor indul."
 
-#: ui/app.slint:2827 ui/app.slint:3569
+#: ui/app.slint:2831 ui/app.slint:3579
 msgctxt "AppWindow"
 msgid "Encryption"
 msgstr "Titkosítás"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2828
+#: ui/app.slint:2832
 msgctxt "AppWindow"
 msgid "Armbian on {} cannot be read without the key."
 msgstr "A(z) {} Armbian rendszere kulcs nélkül nem olvasható."
 
-#: ui/app.slint:2836
+#: ui/app.slint:2840
 msgctxt "AppWindow"
 msgid "Encrypt Armbian"
 msgstr "Az Armbian titkosítása"
 
-#: ui/app.slint:2837
+#: ui/app.slint:2841
 msgctxt "AppWindow"
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "Egy jelmondat oldja fel az Armbiant minden indításkor."
 
-#: ui/app.slint:2847
+#: ui/app.slint:2851
 msgctxt "AppWindow"
 msgid "Unlock with a security key"
 msgstr "Feloldás biztonsági kulccsal"
 
-#: ui/app.slint:2848
+#: ui/app.slint:2852
 msgctxt "AppWindow"
 msgid "Touch the key at each start. A recovery key unlocks without it."
 msgstr "Minden indításkor érintsd meg a kulcsot. Nélküle a helyreállítási kulcs old fel."
 
-#: ui/app.slint:2858
+#: ui/app.slint:2860
+msgctxt "AppWindow"
+msgid "Plug in the security key."
+msgstr "Csatlakoztasd a biztonsági kulcsot."
+
+#: ui/app.slint:2868
 msgctxt "AppWindow"
 msgid "Also log in with a touch"
 msgstr "Bejelentkezés érintéssel is"
 
-#: ui/app.slint:2859
+#: ui/app.slint:2869
 msgctxt "AppWindow"
 msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
 msgstr "Bejelentkezés, zárolási képernyő és sudo: üres jelszónál nyomj Entert, majd érintsd meg a kulcsot."
 
-#: ui/app.slint:2872
+#: ui/app.slint:2882
 msgctxt "AppWindow"
 msgid "Passphrase"
 msgstr "Jelmondat"
 
-#: ui/app.slint:2887
+#: ui/app.slint:2897
 msgctxt "AppWindow"
 msgid "Confirm passphrase"
 msgstr "Jelmondat megerősítése"
 
-#: ui/app.slint:2891
+#: ui/app.slint:2901
 msgctxt "AppWindow"
 msgid "The passphrases are not the same."
 msgstr "A jelmondatok nem egyeznek."
 
-#: ui/app.slint:2903
+#: ui/app.slint:2913
 msgctxt "AppWindow"
 msgid "No passphrase: unlocks itself, no protection if stolen."
 msgstr "Jelmondat nélkül: magától nyílik, lopás ellen nem véd."
 
-#: ui/app.slint:2947
+#: ui/app.slint:2957
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Teljes név"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2948 ui/app.slint:2966
+#: ui/app.slint:2958 ui/app.slint:2976
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "innen: {}"
 
-#: ui/app.slint:2965
+#: ui/app.slint:2975
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Helyi felhasználó"
 
-#: ui/app.slint:3020
+#: ui/app.slint:3030
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Parancsértelmező"
 
-#: ui/app.slint:3060 ui/app.slint:3542
+#: ui/app.slint:3070 ui/app.slint:3552
 msgctxt "AppWindow"
 msgid "Desktop"
 msgstr "Asztali környezet"
 
-#: ui/app.slint:3073 ui/app.slint:3556
+#: ui/app.slint:3083 ui/app.slint:3566
 msgctxt "AppWindow"
 msgid "Kernel"
 msgstr "Kernel"
 
-#: ui/app.slint:3087
+#: ui/app.slint:3097
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Root jelszavas SSH-bejelentkezés tiltása"
 
-#: ui/app.slint:3089
+#: ui/app.slint:3099
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "A root SSH-n csak kulccsal jelentkezik be: az importált SSH-kulcsok a rootra is érvényesek."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3101
+#: ui/app.slint:3111
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
 msgstr[0] "{n} SSH-kulcs importálása"
 msgstr[1] "{n} SSH-kulcs importálása"
 
-#: ui/app.slint:3111
+#: ui/app.slint:3121
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "armbian-dotfiles alkalmazása"
 
-#: ui/app.slint:3209
+#: ui/app.slint:3219
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Bezárás"
 
-#: ui/app.slint:3223
+#: ui/app.slint:3233
 msgctxt "AppWindow"
 msgid "Later"
 msgstr "Később"
 
-#: ui/app.slint:3235
+#: ui/app.slint:3245
 msgctxt "AppWindow"
 msgid "Restart now"
 msgstr "Újraindítás most"
 
-#: ui/app.slint:3249
+#: ui/app.slint:3259
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Folytatás szöveges módban"
 
-#: ui/app.slint:3338
+#: ui/app.slint:3348
 msgctxt "AppWindow"
 msgid "Install to another drive?"
 msgstr "Telepítés másik meghajtóra?"
 
-#: ui/app.slint:3339
+#: ui/app.slint:3349
 msgctxt "AppWindow"
 msgid "Install next to Windows?"
 msgstr "Telepíti a Windows mellé?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3340
+#: ui/app.slint:3350
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "Törli: {}?"
 
-#: ui/app.slint:3341
+#: ui/app.slint:3351
 msgctxt "AppWindow"
 msgid "Preparing the install"
 msgstr "A telepítés előkészítése"
 
-#: ui/app.slint:3341
+#: ui/app.slint:3351
 msgctxt "AppWindow"
 msgid "Preparing the copy"
 msgstr "A másolás előkészítése"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3342
+#: ui/app.slint:3352
 msgctxt "AppWindow"
 msgid "Installing to {}"
 msgstr "Telepítés ide: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3342
+#: ui/app.slint:3352
 msgctxt "AppWindow"
 msgid "Copying to {}"
 msgstr "Másolás ide: {}"
 
-#: ui/app.slint:3343
+#: ui/app.slint:3353
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "A telepítés kész"
 
-#: ui/app.slint:3343
+#: ui/app.slint:3353
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "A másolás kész"
 
-#: ui/app.slint:3344
+#: ui/app.slint:3354
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "Válassza ki, honnan fusson a rendszer."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3345
+#: ui/app.slint:3355
 msgctxt "AppWindow"
 msgid "Own partition on {}. Windows and its files stay."
 msgstr "Saját partíció ezen: {}. A Windows és a fájlok maradnak."
 
-#: ui/app.slint:3346
+#: ui/app.slint:3356
 msgctxt "AppWindow"
 msgid "New partitions. Advanced: file system, encryption."
 msgstr "Új partíciók. Speciális: fájlrendszer, titkosítás."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3347
+#: ui/app.slint:3357
 msgctxt "AppWindow"
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "A telepítés új partíciókat hoz létre {} fájlrendszerrel. Titkosításhoz vagy más fájlrendszerhez használja az armbian-install programot."
 
-#: ui/app.slint:3348
+#: ui/app.slint:3358
 msgctxt "AppWindow"
 msgid "Copies this system as it is. Advanced: a new install."
 msgstr "Másolja a rendszert, ahogy van. Speciális: új telepítés."
 
-#: ui/app.slint:3349
+#: ui/app.slint:3359
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "A másolat ez a rendszer a jelenlegi állapotában. Saját partíciókhoz, titkosításhoz vagy fájlrendszerhez használja tovább ezt az adathordozót, és később futtassa az armbian-install programot."
 
-#: ui/app.slint:3350
+#: ui/app.slint:3360
 msgctxt "AppWindow"
 msgid "Touch the security key when it blinks. Do not power off."
 msgstr "Érintsd meg a biztonsági kulcsot, amikor villog. Ne kapcsold ki a gépet."
 
-#: ui/app.slint:3351
+#: ui/app.slint:3361
 msgctxt "AppWindow"
 msgid "Making Windows smaller. This can take some minutes. Do not power off."
 msgstr "A Windows kicsinyítése folyamatban. Ez néhány percig tarthat. Ne kapcsolja ki a gépet."
 
-#: ui/app.slint:3352
+#: ui/app.slint:3362
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "A meghajtók ellenőrzése és a nyitott fájlok mentése. Ne kapcsolja ki a gépet."
 
-#: ui/app.slint:3353
+#: ui/app.slint:3363
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Ne kapcsolja ki a számítógépet."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3354
+#: ui/app.slint:3364
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again. In the boot menu, choose Armbian or Windows."
 msgstr "A telepítés {} másodpercig tartott. Kapcsolja ki a gépet, vegye ki a telepítő adathordozót, majd indítsa újra. A rendszerindító menüben válassza az Armbiant vagy a Windowst."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3355
+#: ui/app.slint:3365
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "A telepítés {} s-ig tartott. Kapcsolja ki a számítógépet, vegye ki a telepítő adathordozót, majd indítsa újra a számítógépet."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3356
+#: ui/app.slint:3366
 msgctxt "AppWindow"
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "A másolás {} s-ig tartott. Kapcsolja ki a számítógépet, vegye ki a telepítő adathordozót, majd indítsa újra a számítógépet."
 
-#: ui/app.slint:3368
+#: ui/app.slint:3378
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Kipróbálás telepítés nélkül"
 
-#: ui/app.slint:3368
+#: ui/app.slint:3378
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Futtatás tovább erről az adathordozóról"
 
-#: ui/app.slint:3369
+#: ui/app.slint:3379
 msgctxt "AppWindow"
 msgid "Install next to Windows on"
 msgstr "Telepítés a Windows mellé ide:"
 
-#: ui/app.slint:3370
+#: ui/app.slint:3380
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "A rendszer telepítése ide"
 
-#: ui/app.slint:3370
+#: ui/app.slint:3380
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "A rendszer másolása ide:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3390
+#: ui/app.slint:3400
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "A(z) {} összes partíciója és minden adata elvész."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3395 ui/app.slint:3442
+#: ui/app.slint:3405 ui/app.slint:3452
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Minden adat törlése: {}"
 
-#: ui/app.slint:3404
+#: ui/app.slint:3414
 msgctxt "AppWindow"
 msgid "Write u-boot to the SPI flash"
 msgstr "u-boot írása az SPI flash-be"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3405
+#: ui/app.slint:3415
 msgctxt "AppWindow"
 msgid "The board starts from {} only this way. It replaces the bootloader in SPI."
 msgstr "A kártya csak így indul erről: {}. Lecseréli az SPI-ben lévő rendszertöltőt."
 
-#: ui/app.slint:3423
+#: ui/app.slint:3433
 msgctxt "AppWindow"
 msgid "New partition"
 msgstr "Új partíció"
 
-#: ui/app.slint:3423
+#: ui/app.slint:3433
 msgctxt "AppWindow"
 msgid "Replace the Linux on"
 msgstr "A Linux cseréje itt:"
 
-#: ui/app.slint:3424
+#: ui/app.slint:3434
 msgctxt "AppWindow"
 msgid "Free space first, then space from Windows"
 msgstr "Először a szabad hely, aztán a Windows helye"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3437
+#: ui/app.slint:3447
 msgctxt "AppWindow"
 msgid "{} is too small for Armbian."
 msgstr "A(z) {} túl kicsi az Armbiannak."
 
-#: ui/app.slint:3443
+#: ui/app.slint:3453
 msgctxt "AppWindow"
 msgid "Windows does not change."
 msgstr "A Windows nem változik."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3456
+#: ui/app.slint:3466
 msgctxt "AppWindow"
 msgid "Size for Armbian: {} GiB"
 msgstr "Az Armbian mérete: {} GiB"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3471
+#: ui/app.slint:3481
 msgctxt "AppWindow"
 msgid "Windows gets {} GiB smaller."
 msgstr "A Windows {} GiB-tal kisebb lesz."
 
-#: ui/app.slint:3472
+#: ui/app.slint:3482
 msgctxt "AppWindow"
 msgid "Only free space is used. Windows does not change."
 msgstr "Csak a szabad hely kerül felhasználásra. A Windows nem változik."
 
-#: ui/app.slint:3479
+#: ui/app.slint:3489
 msgctxt "AppWindow"
 msgid "There is not enough free space for Armbian, and Windows cannot get smaller."
 msgstr "Nincs elég szabad hely az Armbiannak, és a Windows nem kicsinyíthető."
 
-#: ui/app.slint:3491
+#: ui/app.slint:3501
 msgctxt "AppWindow"
 msgid "Back up first: a power cut can damage Windows."
 msgstr "Előbb mentsen: egy áramszünet károsíthatja a Windowst."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3496
+#: ui/app.slint:3506
 msgctxt "AppWindow"
 msgid "Make Windows smaller on {}"
 msgstr "A Windows kicsinyítése itt: {}"
 
-#: ui/app.slint:3509
+#: ui/app.slint:3519
 msgctxt "AppWindow"
 msgid "Advanced"
 msgstr "Speciális"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3510
+#: ui/app.slint:3520
 msgctxt "AppWindow"
 msgid "{} · encrypted"
 msgstr "{} · titkosított"
 
-#: ui/app.slint:3519
+#: ui/app.slint:3529
 msgctxt "AppWindow"
 msgid "File system"
 msgstr "Fájlrendszer"
 
-#: ui/app.slint:3581
+#: ui/app.slint:3592
 msgctxt "AppWindow"
 msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
 msgstr "Helyreállítási kulcs. Írd le, és őrizd biztonságos helyen: biztonsági kulcs nélkül is feloldja az Armbiant. Többé nem jelenik meg."
 
-#: ui/app.slint:3596
+#: ui/app.slint:3607
 msgctxt "AppWindow"
 msgid "I wrote down the recovery key"
 msgstr "Leírtam a helyreállítási kulcsot"
 
-#: ui/app.slint:3607
+#: ui/app.slint:3618
 msgctxt "AppWindow"
 msgid "Writing the recovery key file"
 msgstr "A helyreállítási kulcsfájl írása"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3607
+#: ui/app.slint:3618
 msgctxt "AppWindow"
 msgid "Write the recovery key file to {}"
 msgstr "A helyreállítási kulcsfájl írása ide: {}"
 
-#: ui/app.slint:3617
+#: ui/app.slint:3628
 msgctxt "AppWindow"
 msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
 msgstr "Nem kötelező: csatlakoztass egy FAT vagy exFAT USB-meghajtót. Tárolhat egy helyreállítási kulcsfájlt."
 
-#: ui/app.slint:3643
+#: ui/app.slint:3654
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Indítás telepítés nélkül"
 
-#: ui/app.slint:3643
+#: ui/app.slint:3654
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Ez a média marad, indítás"
 
-#: ui/app.slint:3644
+#: ui/app.slint:3655
 msgctxt "AppWindow"
 msgid "Install next to Windows"
 msgstr "Telepítés a Windows mellé"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3645
+#: ui/app.slint:3656
 msgctxt "AppWindow"
 msgid "Install to {}"
 msgstr "Telepítés ide: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3645
+#: ui/app.slint:3656
 msgctxt "AppWindow"
 msgid "Copy to {}"
 msgstr "Másolás ide: {}"
 
-#: ui/app.slint:3646
+#: ui/app.slint:3657
 msgctxt "AppWindow"
 msgid "Install"
 msgstr "Telepítés"
 
-#: ui/app.slint:3647
+#: ui/app.slint:3658
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Törlés és telepítés"
 
-#: ui/app.slint:3647
+#: ui/app.slint:3658
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Törlés és másolás"
 
-#: ui/app.slint:3648
+#: ui/app.slint:3659
 msgctxt "AppWindow"
 msgid "Powering off"
 msgstr "Kikapcsolás"
 
-#: ui/app.slint:3649
+#: ui/app.slint:3660
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Kikapcsolás"
 
-#: ui/app.slint:3663
+#: ui/app.slint:3674
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Vissza"
@@ -927,15 +937,15 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "Bejelentkezve: {}. A commitok ezt használják: {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:330 src/tui.rs:1634 src/tui.rs:1766
+#: src/main.rs:330 src/tui.rs:1794 src/tui.rs:1926
 msgid "GitHub setup skipped: {}"
 msgstr "A GitHub beállítása kimaradt: {}"
 
-#: src/main.rs:355 src/tui.rs:2140
+#: src/main.rs:355 src/tui.rs:2311
 msgid "The new kernel starts after a restart."
 msgstr "Az új kernel újraindítás után indul."
 
-#: src/main.rs:414 src/tui.rs:1027
+#: src/main.rs:414 src/tui.rs:1059
 msgid "Changes are lost at power-off."
 msgstr "A változások kikapcsoláskor elvesznek."
 
@@ -949,7 +959,7 @@ msgid "The desktop choice cannot be saved: {}"
 msgstr "Az asztali környezet választása nem menthető: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:549 src/tui.rs:1094
+#: src/main.rs:549 src/tui.rs:1131
 msgid "The kernel choice cannot be saved: {}"
 msgstr "A kernel választása nem menthető: {}"
 
@@ -959,7 +969,7 @@ msgid "The install failed: {}"
 msgstr "A telepítés sikertelen: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:591 src/tui.rs:1054
+#: src/main.rs:591 src/tui.rs:1089
 msgid "The copy failed: {}"
 msgstr "A másolás sikertelen: {}"
 
@@ -968,434 +978,512 @@ msgstr "A másolás sikertelen: {}"
 msgid "Cannot save the answers: {}"
 msgstr "A válaszok nem menthetők: {}"
 
-#: src/main.rs:670 src/tui.rs:876
+#: src/main.rs:670 src/tui.rs:908
 msgid "Searching for networks"
 msgstr "Hálózatok keresése"
 
-#: src/main.rs:700 src/tui.rs:905
+#: src/main.rs:700 src/tui.rs:937
 msgid "No networks found."
 msgstr "Nem található hálózat."
 
-#: src/main.rs:1417 src/tui.rs:1528
+#: src/main.rs:1417 src/tui.rs:1688
 msgid "Enter the password of the network."
 msgstr "Adja meg a hálózat jelszavát."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1422 src/tui.rs:1533 src/tui.rs:1753
+#: src/main.rs:1422 src/tui.rs:1693 src/tui.rs:1913
 msgid "Connecting to {}"
 msgstr "Csatlakozás: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1514 src/tui.rs:1596
+#: src/main.rs:1514 src/tui.rs:1756
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Próbafuttatásban nem történik meg: az eszköz SSH-kulcsának hozzáadása a(z) {} GitHub-fiókhoz."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1517 src/tui.rs:1593
+#: src/main.rs:1517 src/tui.rs:1753
 msgid "Dry run. Written to {}:"
 msgstr "Próbafuttatás. Kiírva ide: {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1518 src/main.rs:1522 src/tui.rs:1600 src/tui.rs:1611 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1518 src/main.rs:1522 src/tui.rs:1760 src/tui.rs:1771 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "{} nem írható: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1579
+#: src/main.rs:1579 src/tui.rs:1277
 msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
 msgstr "A(z) {} tartalmazza a helyreállítási kulcsfájlt. Csatlakoztatott meghajtóval az Armbian biztonsági kulcs nélkül indul."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1583
+#: src/main.rs:1583 src/tui.rs:1279
 msgid "The recovery key file was not written: {}"
 msgstr "A helyreállítási kulcsfájl nem lett megírva: {}"
 
-#: src/main.rs:1681 src/tui.rs:1919
+#: src/main.rs:1681 src/tui.rs:2090
 msgid "Checking the network"
 msgstr "Hálózat ellenőrzése"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2347
+#: src/tui.rs:2577
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} kulcs innen: {} · felhasználó {}"
 msgstr[1] "{n} kulcs innen: {} · felhasználó {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:491
+#: src/tui.rs:522
 msgid "The setup continues on {}."
 msgstr "A beállítás itt folytatódik: {}."
 
+#: src/tui.rs:1111
+msgid "no encryption"
+msgstr "titkosítás nélkül"
+
+#: src/tui.rs:1111 src/tui.rs:2399
+msgid "passphrase"
+msgstr "jelszó"
+
 #: src/tui.rs:1114
+msgid "security key"
+msgstr "biztonsági kulcs"
+
+#: src/tui.rs:1204
 msgid "Type yes to erase the drive."
 msgstr "A meghajtó törléséhez írja be: yes"
 
-#: src/tui.rs:1305 src/wizard.rs:1336
+#: src/tui.rs:1235
+msgid "Type a passphrase."
+msgstr "Írj be egy jelszót."
+
+#: src/tui.rs:1255
+msgid "The passphrases are not the same."
+msgstr "A jelmondatok nem egyeznek."
+
+#: src/tui.rs:1465 src/wizard.rs:1336
 msgid "Enter a password."
 msgstr "Adjon meg egy jelszót."
 
-#: src/tui.rs:1326 src/tui.rs:1722
+#: src/tui.rs:1486 src/tui.rs:1882
 msgid "the passwords do not match"
 msgstr "a jelszavak nem egyeznek"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1559
+#: src/tui.rs:1719
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "A(z) {} billentyűzetkiosztás nem tölthető be. A billentyűzet nem változik."
 
-#: src/tui.rs:1760 src/wizard.rs:663
+#: src/tui.rs:1920 src/wizard.rs:663
 msgid "Setting the language"
 msgstr "Nyelv beállítása"
 
-#: src/tui.rs:1825 src/tui.rs:1827 src/tui.rs:1838 src/tui.rs:1839
+#: src/tui.rs:1985 src/tui.rs:1987 src/tui.rs:1998 src/tui.rs:1999 src/tui.rs:2020 src/tui.rs:2021
 msgid "next"
 msgstr "tovább"
 
-#: src/tui.rs:1825 src/tui.rs:1836 src/tui.rs:1838 src/tui.rs:1839 src/tui.rs:1840 src/tui.rs:1841 src/tui.rs:1842 src/tui.rs:1843 src/tui.rs:1844 src/tui.rs:1852 src/tui.rs:1859
+#: src/tui.rs:1985 src/tui.rs:1996 src/tui.rs:1998 src/tui.rs:1999 src/tui.rs:2000 src/tui.rs:2001 src/tui.rs:2002 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2012 src/tui.rs:2019 src/tui.rs:2020 src/tui.rs:2021 src/tui.rs:2022
 msgid "back"
 msgstr "vissza"
 
-#: src/tui.rs:1825
+#: src/tui.rs:1985
 msgid "quit"
 msgstr "kilépés"
 
-#: src/tui.rs:1827
+#: src/tui.rs:1987
 msgid "customize"
 msgstr "testreszabás"
 
-#: src/tui.rs:1829
+#: src/tui.rs:1989
 msgid "sign in to GitHub"
 msgstr "bejelentkezés a GitHubra"
 
-#: src/tui.rs:1836
+#: src/tui.rs:1996
 msgid "try again"
 msgstr "újra"
 
-#: src/tui.rs:1837
+#: src/tui.rs:1997
 msgid "cancel"
 msgstr "mégse"
 
-#: src/tui.rs:1840 src/tui.rs:1841 src/tui.rs:1856
+#: src/tui.rs:2000 src/tui.rs:2001 src/tui.rs:2016
 msgid "finish"
 msgstr "befejezés"
 
-#: src/tui.rs:1841 src/tui.rs:1842
+#: src/tui.rs:2001 src/tui.rs:2002 src/tui.rs:2020 src/tui.rs:2022
 msgid "change"
 msgstr "módosítás"
 
-#: src/tui.rs:1842 src/tui.rs:1843 src/tui.rs:1846 src/tui.rs:1858
+#: src/tui.rs:2002 src/tui.rs:2003 src/tui.rs:2006 src/tui.rs:2018
 msgid "choose"
 msgstr "kiválasztás"
 
-#: src/tui.rs:1843 src/tui.rs:1858
+#: src/tui.rs:2003 src/tui.rs:2018
 msgid "select"
 msgstr "kijelölés"
 
-#: src/tui.rs:1844
+#: src/tui.rs:2004
 msgid "save"
 msgstr "mentés"
 
-#: src/tui.rs:1847 src/tui.rs:1852
+#: src/tui.rs:2007 src/tui.rs:2012
 msgid "connect"
 msgstr "csatlakozás"
 
-#: src/tui.rs:1848
+#: src/tui.rs:2008
 msgid "scan"
 msgstr "keresés"
 
-#: src/tui.rs:1849 src/tui.rs:2026 src/tui.rs:2376
+#: src/tui.rs:2009 src/tui.rs:2197 src/tui.rs:2606
 msgid "keyboard"
 msgstr "billentyűzet"
 
-#: src/tui.rs:1850
+#: src/tui.rs:2010
 msgid "skip"
 msgstr "kihagyás"
 
-#: src/tui.rs:1853
+#: src/tui.rs:2013
 msgid "text setup"
 msgstr "szöveges beállítás"
 
-#: src/tui.rs:1854
+#: src/tui.rs:2014
 msgid "restart now"
 msgstr "újraindítás most"
 
-#: src/tui.rs:1854
+#: src/tui.rs:2014
 msgid "later"
 msgstr "később"
 
-#: src/tui.rs:1855
+#: src/tui.rs:2015
 msgid "login"
 msgstr "bejelentkezés"
 
-#: src/tui.rs:1859
+#: src/tui.rs:2019 src/tui.rs:2022
 msgid "erase and install"
 msgstr "törlés és telepítés"
 
-#: src/tui.rs:1859
+#: src/tui.rs:2019
 msgid "erase and copy"
 msgstr "törlés és másolás"
 
-#: src/tui.rs:1861
+#: src/tui.rs:2027
+msgid "write the key file to the USB stick"
+msgstr "kulcsfájl írása az USB-meghajtóra"
+
+#: src/tui.rs:2029
+msgid "I wrote it down, power off"
+msgstr "leírtam, kikapcsolás"
+
+#: src/tui.rs:2032
 msgid "power off"
 msgstr "kikapcsolás"
 
-#: src/tui.rs:1931
+#: src/tui.rs:2102
 msgid "Welcome to Armbian."
 msgstr "Üdvözöl az Armbian."
 
-#: src/tui.rs:1935
+#: src/tui.rs:2106
 msgid "@name"
 msgstr "@név"
 
-#: src/tui.rs:1936
+#: src/tui.rs:2107
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Hozz létre egy új fiókot – vagy írd be: @név, és megkeresem a GitHubodat."
 
-#: src/tui.rs:1949
+#: src/tui.rs:2120
 msgid "username"
 msgstr "felhasználónév"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1957 src/tui.rs:2090
+#: src/tui.rs:2128 src/tui.rs:2261
 msgid "password for {}"
 msgstr "{} jelszava"
 
-#: src/tui.rs:1960
+#: src/tui.rs:2131
 msgid "also for root"
 msgstr "a root jelszava is"
 
-#: src/tui.rs:1964
+#: src/tui.rs:2135
 msgid "repeat the password"
 msgstr "ismételd meg a jelszót"
 
-#: src/tui.rs:1972
+#: src/tui.rs:2143
 msgid "kernel"
 msgstr "kernel"
 
-#: src/tui.rs:1974
+#: src/tui.rs:2145
 msgid "installed"
 msgstr "telepítve"
 
-#: src/tui.rs:1980
+#: src/tui.rs:2151
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "Egy másik kernel a telepített rendszer első indításakor települ."
 
-#: src/tui.rs:1980
+#: src/tui.rs:2151
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "Egy másik kernel a beállításkor települ, és a következő újraindításkor indul."
 
-#: src/tui.rs:2015 src/tui.rs:2377
+#: src/tui.rs:2186 src/tui.rs:2607
 msgid "name"
 msgstr "teljes név"
 
-#: src/tui.rs:2016 src/tui.rs:2378
+#: src/tui.rs:2187 src/tui.rs:2608
 msgid "local username"
 msgstr "helyi felhasználónév"
 
-#: src/tui.rs:2026 src/tui.rs:2375
+#: src/tui.rs:2197 src/tui.rs:2605
 msgid "time zone"
 msgstr "időzóna"
 
-#: src/tui.rs:2026 src/tui.rs:2374
+#: src/tui.rs:2197 src/tui.rs:2604
 msgid "language"
 msgstr "nyelv"
 
-#: src/tui.rs:2026 src/tui.rs:2383
+#: src/tui.rs:2197 src/tui.rs:2613
 msgid "desktop"
 msgstr "asztali környezet"
 
-#: src/tui.rs:2039
+#: src/tui.rs:2210
 msgid "Nothing found."
 msgstr "Nincs találat."
 
-#: src/tui.rs:2062
+#: src/tui.rs:2233
 msgid "Wi-Fi network"
 msgstr "Wi-Fi hálózat"
 
-#: src/tui.rs:2075 src/tui.rs:2076
+#: src/tui.rs:2246 src/tui.rs:2247
 msgid "open"
 msgstr "nyílt"
 
-#: src/tui.rs:2100
+#: src/tui.rs:2271
 msgid "Setup failed"
 msgstr "A beállítás sikertelen"
 
-#: src/tui.rs:2107
+#: src/tui.rs:2278
 msgid "setting up"
 msgstr "beállítás"
 
-#: src/tui.rs:2123
+#: src/tui.rs:2294
 msgid "ready"
 msgstr "kész"
 
-#: src/tui.rs:2136
+#: src/tui.rs:2307
 msgid "Dry run: nothing changed."
 msgstr "Próbafuttatás: semmi sem változott."
 
-#: src/tui.rs:2155
+#: src/tui.rs:2326
 msgid "install to another drive?"
 msgstr "telepítés másik meghajtóra?"
 
-#: src/tui.rs:2157
+#: src/tui.rs:2328
 msgid "Choose where this system runs."
 msgstr "Válassza ki, honnan fusson a rendszer."
 
-#: src/tui.rs:2163
+#: src/tui.rs:2334
 msgid "try without installing"
 msgstr "kipróbálás telepítés nélkül"
 
-#: src/tui.rs:2164
+#: src/tui.rs:2335
 msgid "keep running from this media"
 msgstr "futtatás tovább erről az adathordozóról"
 
-#: src/tui.rs:2165
+#: src/tui.rs:2336
 msgid "install to"
 msgstr "telepítés ide"
 
-#: src/tui.rs:2166
+#: src/tui.rs:2337
 msgid "copy to"
 msgstr "másolás ide:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2192
+#: src/tui.rs:2363
 msgid "All partitions and all data on {} are lost."
 msgstr "A(z) {} összes partíciója és minden adata elvész."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2196
+#: src/tui.rs:2369
+msgid "The install makes new partitions with a {} file system. The next step offers encryption."
+msgstr "A telepítés új partíciókat hoz létre {} fájlrendszerrel. A következő lépés titkosítást kínál."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:2371
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "A telepítés új partíciókat hoz létre {} fájlrendszerrel. Titkosításhoz vagy más fájlrendszerhez használja az armbian-install programot."
 
-#: src/tui.rs:2198
+#: src/tui.rs:2374
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "A másolat ez a rendszer a jelenlegi állapotában. Saját partíciókhoz, titkosításhoz vagy fájlrendszerhez használja tovább ezt az adathordozót, és később futtassa az armbian-install programot."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2202
+#: src/tui.rs:2378
 msgid "type yes to erase {}"
 msgstr "a(z) {} törléséhez írja be: yes"
 
-#: src/tui.rs:2212
+#: src/tui.rs:2386
+msgid "encryption"
+msgstr "titkosítás"
+
+#: src/tui.rs:2392
+msgid "Anyone with the disk can read Armbian."
+msgstr "Aki hozzáfér a lemezhez, olvashatja az Armbiant."
+
+#: src/tui.rs:2393 src/tui.rs:2406
+msgid "A passphrase unlocks Armbian at each start."
+msgstr "Egy jelmondat oldja fel az Armbiant minden indításkor."
+
+#: src/tui.rs:2394
+msgid "Touch the key at each start. A recovery key unlocks without it."
+msgstr "Minden indításkor érintsd meg a kulcsot. Nélküle a helyreállítási kulcs old fel."
+
+#: src/tui.rs:2399
+msgid "confirm passphrase"
+msgstr "jelszó megerősítése"
+
+#: src/tui.rs:2410
+msgid "also log in with a touch?"
+msgstr "bejelentkezés érintéssel is?"
+
+#: src/tui.rs:2412 src/tui.rs:2620
+msgid "yes"
+msgstr "igen"
+
+#: src/tui.rs:2412 src/tui.rs:2620
+msgid "no"
+msgstr "nem"
+
+#: src/tui.rs:2414
+msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
+msgstr "Bejelentkezés, zárolási képernyő és sudo: üres jelszónál nyomj Entert, majd érintsd meg a kulcsot."
+
+#: src/tui.rs:2419
 msgid "install complete"
 msgstr "a telepítés kész"
 
-#: src/tui.rs:2213
+#: src/tui.rs:2420
 msgid "copy complete"
 msgstr "a másolás kész"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2421
 msgid "preparing the install"
 msgstr "a telepítés előkészítése"
 
-#: src/tui.rs:2215
+#: src/tui.rs:2422
 msgid "preparing the copy"
 msgstr "a másolás előkészítése"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2216
+#: src/tui.rs:2423
 msgid "installing to {}"
 msgstr "telepítés ide: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2217
+#: src/tui.rs:2424
 msgid "copying to {}"
 msgstr "másolás ide: {}"
 
-#: src/tui.rs:2234
+#: src/tui.rs:2441
+msgid "Touch the security key when it blinks. Do not power off."
+msgstr "Érintsd meg a biztonsági kulcsot, amikor villog. Ne kapcsold ki a gépet."
+
+#: src/tui.rs:2443
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "A meghajtók ellenőrzése és a nyitott fájlok mentése. Ne kapcsolja ki a gépet."
 
-#: src/tui.rs:2236
+#: src/tui.rs:2445
 msgid "Do not power off."
 msgstr "Ne kapcsolja ki a számítógépet."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2238
+#: src/tui.rs:2447
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "A telepítés {} s-ig tartott. Kapcsolja ki a számítógépet, vegye ki a telepítő adathordozót, majd indítsa újra a számítógépet."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2238
+#: src/tui.rs:2447
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "A másolás {} s-ig tartott. Kapcsolja ki a számítógépet, vegye ki a telepítő adathordozót, majd indítsa újra a számítógépet."
 
+#: src/tui.rs:2456
+msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
+msgstr "Helyreállítási kulcs. Írd le, és őrizd biztonságos helyen: biztonsági kulcs nélkül is feloldja az Armbiant. Többé nem jelenik meg."
+
+#: src/tui.rs:2464
+msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
+msgstr "Nem kötelező: csatlakoztass egy FAT vagy exFAT USB-meghajtót. Tárolhat egy helyreállítási kulcsfájlt."
+
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2253
+#: src/tui.rs:2466
+msgid "Write the recovery key file to {}"
+msgstr "A helyreállítási kulcsfájl írása ide: {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:2483
 msgid "sign in to GitHub as {}"
 msgstr "bejelentkezés a GitHubra mint {}"
 
-#: src/tui.rs:2262
+#: src/tui.rs:2492
 msgid "Asking GitHub for a code"
 msgstr "Kód kérése a GitHubtól"
 
-#: src/tui.rs:2269
+#: src/tui.rs:2499
 msgid "On a phone or a computer, open"
 msgstr "Telefonon vagy számítógépen nyisd meg:"
 
-#: src/tui.rs:2271
+#: src/tui.rs:2501
 msgid "and enter the code"
 msgstr "és írd be a kódot"
 
-#: src/tui.rs:2275
+#: src/tui.rs:2505
 msgid "Waiting for GitHub"
 msgstr "Várakozás a GitHubra"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2341
+#: src/tui.rs:2571
 msgid "signed in to GitHub as {} · user {}"
 msgstr "GitHubra bejelentkezve: {} · felhasználó {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2349
+#: src/tui.rs:2579
 msgid "found on {} · user {}"
 msgstr "megtalálva itt: {} · felhasználó {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2360
+#: src/tui.rs:2590
 msgid "enter looks up the account on {}"
 msgstr "enter megkeresi a fiókot itt: {}"
 
-#: src/tui.rs:2365
+#: src/tui.rs:2595
 msgid "only lowercase letters, digits, - and _"
 msgstr "csak kisbetűk, számjegyek, - és _"
 
-#: src/tui.rs:2368
+#: src/tui.rs:2598
 msgid "e.g. linus · @torvalds"
 msgstr "pl. linus · @torvalds"
 
-#: src/tui.rs:2373
+#: src/tui.rs:2603
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2379
+#: src/tui.rs:2609
 msgid "SSH keys"
 msgstr "SSH-kulcsok"
 
-#: src/tui.rs:2380
+#: src/tui.rs:2610
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2381
+#: src/tui.rs:2611
 msgid "disable root SSH password"
 msgstr "root SSH-jelszó tiltása"
 
-#: src/tui.rs:2382
+#: src/tui.rs:2612
 msgid "push from this device"
 msgstr "push erről az eszközről"
 
-#: src/tui.rs:2384
+#: src/tui.rs:2614
 msgid "packages"
 msgstr "csomagok"
 
-#: src/tui.rs:2390
-msgid "yes"
-msgstr "igen"
-
-#: src/tui.rs:2390
-msgid "no"
-msgstr "nem"
-
-#: src/tui.rs:2412
+#: src/tui.rs:2642
 msgid "The terminal is too small: 60x16 or more."
 msgstr "A terminál túl kicsi: legalább 60x16 kell."
 

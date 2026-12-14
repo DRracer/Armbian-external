@@ -148,6 +148,12 @@ enum Inst {
     Choose,
     /// Type "yes": the whole drive is erased.
     Confirm,
+    /// A live install: no encryption, a passphrase or a security key (Left and Right).
+    Crypt,
+    CryptPass,
+    CryptPass2,
+    /// With a security key: the key logs the user in too (Left and Right).
+    CryptLogin,
     Copying,
     Copied,
 }
@@ -364,6 +370,21 @@ struct App {
     inst_rx: Option<Receiver<CloneMsg>>,
     // The seconds of the copy, for the last page.
     inst_secs: u64,
+    /// Encryption of a live install: 0 none, 1 passphrase, 2 security key.
+    crypt: usize,
+    crypt_pass: String,
+    crypt_pass2: String,
+    crypt_login: bool,
+    /// The install runs with a security key: it asks for touches.
+    crypt_key: bool,
+    /// The recovery key and LUKS UUID of a security key install.
+    recovery: Option<(String, String)>,
+    /// USB sticks for the recovery key file, and when they were listed.
+    sticks: Vec<(String, String)>,
+    sticks_at: Option<Instant>,
+    /// The result of the write to a stick. stick_done: the stick has the file.
+    stick_msg: String,
+    stick_done: bool,
     exit: Option<i32>,
 }
 
@@ -445,6 +466,16 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         inst_error: String::new(),
         inst_rx: None,
         inst_secs: 0,
+        crypt: 0,
+        crypt_pass: String::new(),
+        crypt_pass2: String::new(),
+        crypt_login: true,
+        crypt_key: false,
+        recovery: None,
+        sticks: vec![],
+        sticks_at: None,
+        stick_msg: String::new(),
+        stick_done: false,
         exit: None,
     };
     // Kernel messages on the console would scroll the screen: only emergencies show.
@@ -559,6 +590,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
             }
             app.apply_messages();
             app.install_messages();
+            app.poll_sticks();
             if last_ip.elapsed() >= Duration::from_secs(3) {
                 last_ip = Instant::now();
                 // A "@user" lookup needs the network.
@@ -1048,15 +1080,91 @@ impl App {
             Some(Ok(secs)) => {
                 self.progress = 1.0;
                 self.inst_secs = secs;
+                self.recovery = clone::take_recovery();
                 self.inst = Inst::Copied;
             }
             Some(Err(e)) => {
+                // A failed install: its recovery key does not stay in /run.
+                let _ = clone::take_recovery();
                 self.inst_error = fill(&tr("The copy failed: {}"), &[&e]);
                 self.inst = Inst::Choose;
             }
             None => return,
         }
         self.inst_rx = None;
+    }
+
+    /// After a security key install: the USB sticks for the recovery key file, every 2 s.
+    fn poll_sticks(&mut self) {
+        if self.inst != Inst::Copied || self.recovery.is_none() || self.stick_done {
+            return;
+        }
+        if self.sticks_at.is_some_and(|t| t.elapsed() < Duration::from_secs(2)) {
+            return;
+        }
+        self.sticks_at = Some(Instant::now());
+        self.sticks = clone::recovery_sticks();
+    }
+
+    /// The encryption choices of a live install: a security key only while one is plugged in.
+    fn crypt_opts(&self) -> Vec<String> {
+        let mut o = vec![tr("no encryption"), tr("passphrase")];
+        let key = clone::copies().into_iter().find(|t| t.dev == self.inst_dev()).is_some_and(|t| t.adv.as_ref().is_some_and(|a| a.key));
+        if key && clone::key_present() {
+            o.push(tr("security key"));
+        }
+        o
+    }
+
+    /// Start the copy or install of the chosen row with `c`.
+    fn start_copy(&mut self, c: clone::Choice) {
+        let dev = self.inst_dev();
+        let Some(t) = clone::copies().into_iter().find(|t| t.dev == dev).cloned() else { return };
+        self.error.clear();
+        self.inst_error.clear();
+        // A live ISO: the copy takes the kernel request to the installed system.
+        let mut kern = None;
+        if clone::live() && !self.w.dry_run {
+            kern = self.w.kernel_choice();
+            if let Err(e) = wizard::kernel_request(kern.as_deref()) {
+                // The Confirm screen shows self.error.
+                self.error = fill(&tr("The kernel choice cannot be saved: {}"), &[&e.to_string()]);
+                self.inst = Inst::Confirm;
+                return;
+            }
+        }
+        self.crypt_key = c.security_key;
+        // The passphrases do not stay in memory longer than needed.
+        self.crypt_pass.clear();
+        self.crypt_pass2.clear();
+        self.recovery = None;
+        self.sticks.clear();
+        self.sticks_at = None;
+        self.stick_msg.clear();
+        self.stick_done = false;
+        self.inst = Inst::Copying;
+        // No percentage yet: "preparing the copy" until the first one.
+        self.progress = -1.0;
+        let (tx, rx) = channel();
+        self.inst_rx = Some(rx);
+        std::thread::spawn(move || {
+            if let Some(b) = kern {
+                wizard::kernel_download(&b);
+            }
+            let p = tx.clone();
+            let r = clone::run(&t, &c, move |x| {
+                let _ = p.send(CloneMsg::Progress(x));
+            });
+            let _ = tx.send(CloneMsg::End(r));
+        });
+    }
+
+    /// The encrypted install: the choice of the Crypt steps.
+    fn start_crypt(&mut self) {
+        let key = self.crypt == 2;
+        let user = if key && self.crypt_login && !self.w.dry_run { self.w.form.username.clone() } else { String::new() };
+        let c = clone::Choice { encrypt: true, passphrase: if key { String::new() } else { self.crypt_pass.clone() }, security_key: key, login_user: user, ..clone::Choice::default() };
+        self.start_copy(c);
     }
 
     fn key_install(&mut self, k: KeyEvent) {
@@ -1084,32 +1192,14 @@ impl App {
                     let dev = self.inst_dev();
                     let Some(t) = clone::copies().into_iter().find(|t| t.dev == dev).cloned() else { return };
                     self.error.clear();
-                    self.inst_error.clear();
-                    // A live ISO: the copy takes the kernel request to the installed system.
-                    let mut kern = None;
-                    if clone::live() && !self.w.dry_run {
-                        kern = self.w.kernel_choice();
-                        if let Err(e) = wizard::kernel_request(kern.as_deref()) {
-                            // The Confirm screen shows self.error.
-                            self.error = fill(&tr("The kernel choice cannot be saved: {}"), &[&e.to_string()]);
-                            return;
-                        }
+                    // A live install that armbian-install can encrypt: the encryption step.
+                    if clone::live() && t.adv.as_ref().is_some_and(|a| a.crypt) {
+                        self.crypt = 0;
+                        self.crypt_login = true;
+                        self.inst = Inst::Crypt;
+                    } else {
+                        self.start_copy(clone::Choice::default());
                     }
-                    self.inst = Inst::Copying;
-                    // No percentage yet: "preparing the copy" until the first one.
-                    self.progress = -1.0;
-                    let (tx, rx) = channel();
-                    self.inst_rx = Some(rx);
-                    std::thread::spawn(move || {
-                        if let Some(b) = kern {
-                            wizard::kernel_download(&b);
-                        }
-                        let p = tx.clone();
-                        let r = clone::run(&t, &clone::Choice::default(), move |x| {
-                            let _ = p.send(CloneMsg::Progress(x));
-                        });
-                        let _ = tx.send(CloneMsg::End(r));
-                    });
                 }
                 KeyCode::Enter => self.error = tr("Type yes to erase the drive."),
                 _ => {
@@ -1118,12 +1208,82 @@ impl App {
                     }
                 }
             },
-            Inst::Copying => {}
-            Inst::Copied => {
-                if k.code == KeyCode::Enter {
-                    let _ = clone::poweroff();
+            Inst::Crypt => {
+                let n = self.crypt_opts().len();
+                match k.code {
+                    KeyCode::Left => self.crypt = (self.crypt + n - 1) % n,
+                    KeyCode::Right => self.crypt = (self.crypt + 1) % n,
+                    KeyCode::Esc => self.inst = Inst::Confirm,
+                    KeyCode::Enter => match self.crypt.min(n - 1) {
+                        0 => self.start_copy(clone::Choice::default()),
+                        1 => {
+                            self.crypt_pass.clear();
+                            self.crypt_pass2.clear();
+                            self.error.clear();
+                            self.inst = Inst::CryptPass;
+                        }
+                        _ => self.inst = Inst::CryptLogin,
+                    },
+                    _ => {}
                 }
             }
+            Inst::CryptPass => match k.code {
+                KeyCode::Esc => {
+                    self.error.clear();
+                    self.inst = Inst::Crypt;
+                }
+                KeyCode::Enter if self.crypt_pass.is_empty() => self.error = tr("Type a passphrase."),
+                KeyCode::Enter => {
+                    self.error.clear();
+                    self.inst = Inst::CryptPass2;
+                }
+                _ => {
+                    if Self::type_into(&mut self.crypt_pass, &k) {
+                        self.error.clear();
+                    }
+                }
+            },
+            Inst::CryptPass2 => match k.code {
+                KeyCode::Esc => {
+                    self.crypt_pass2.clear();
+                    self.error.clear();
+                    self.inst = Inst::CryptPass;
+                }
+                KeyCode::Enter if self.crypt_pass2 == self.crypt_pass => self.start_crypt(),
+                KeyCode::Enter => {
+                    self.crypt_pass2.clear();
+                    self.error = tr("The passphrases are not the same.");
+                }
+                _ => {
+                    if Self::type_into(&mut self.crypt_pass2, &k) {
+                        self.error.clear();
+                    }
+                }
+            },
+            Inst::CryptLogin => match k.code {
+                KeyCode::Left | KeyCode::Right => self.crypt_login = !self.crypt_login,
+                KeyCode::Esc => self.inst = Inst::Crypt,
+                KeyCode::Enter => self.start_crypt(),
+                _ => {}
+            },
+            Inst::Copying => {}
+            Inst::Copied => match k.code {
+                KeyCode::Char('w') if self.recovery.is_some() && !self.stick_done && !self.sticks.is_empty() => {
+                    let (key, uuid) = self.recovery.clone().unwrap_or_default();
+                    let (label, dev) = self.sticks[0].clone();
+                    match clone::write_recovery_stick(&key, &uuid, &dev) {
+                        Ok(_) => {
+                            self.stick_done = true;
+                            self.stick_msg = fill(&tr("{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."), &[&label]);
+                        }
+                        Err(e) => self.stick_msg = fill(&tr("The recovery key file was not written: {}"), &[&e]),
+                    }
+                }
+                KeyCode::Enter => {
+                    let _ = clone::poweroff();
+                }
+                _ => {}
+            },
         }
     }
 
@@ -1857,7 +2017,18 @@ impl App {
             Screen::Install => match self.inst {
                 Inst::Choose => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("select"))],
                 Inst::Confirm => vec![("enter".into(), if clone::live() { tr("erase and install") } else { tr("erase and copy") }), ("esc".into(), tr("back"))],
+                Inst::Crypt => vec![(self.g.leftright.into(), tr("change")), ("enter".into(), tr("next")), ("esc".into(), tr("back"))],
+                Inst::CryptPass | Inst::CryptPass2 => vec![("enter".into(), tr("next")), ("esc".into(), tr("back"))],
+                Inst::CryptLogin => vec![(self.g.leftright.into(), tr("change")), ("enter".into(), tr("erase and install")), ("esc".into(), tr("back"))],
                 Inst::Copying => vec![],
+                Inst::Copied if self.recovery.is_some() && !self.stick_done => {
+                    let mut h = vec![];
+                    if !self.sticks.is_empty() {
+                        h.push(("w".into(), tr("write the key file to the USB stick")));
+                    }
+                    h.push(("enter".into(), tr("I wrote it down, power off")));
+                    h
+                }
                 Inst::Copied => vec![("enter".into(), tr("power off"))],
             },
             _ => vec![],
@@ -2192,8 +2363,13 @@ impl App {
                         b.extend(self.para(&fill(&tr("All partitions and all data on {} are lost."), &[&dev]), p.err, max).into_iter().map(Some));
                         b.push(None);
                         let about = if clone::live() {
-                            let fs = clone::copies().into_iter().find(|t| t.dev == dev).map(clone::default_fs).unwrap_or("ext4");
-                            fill(&tr("The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."), &[fs])
+                            let t = clone::copies().into_iter().find(|t| t.dev == dev);
+                            let fs = t.map(clone::default_fs).unwrap_or("ext4");
+                            if t.is_some_and(|t| t.adv.as_ref().is_some_and(|a| a.crypt)) {
+                                fill(&tr("The install makes new partitions with a {} file system. The next step offers encryption."), &[fs])
+                            } else {
+                                fill(&tr("The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."), &[fs])
+                            }
                         } else {
                             tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
                         };
@@ -2205,6 +2381,37 @@ impl App {
                         if !self.error.is_empty() {
                             self.hint_line(&self.error, p.err, max, &mut b);
                         }
+                    }
+                    Inst::Crypt => {
+                        b.push(Some(vec![Span::styled(tr("encryption"), self.st(p.dim))]));
+                        b.push(None);
+                        let opts = self.crypt_opts();
+                        let at = self.crypt.min(opts.len() - 1);
+                        b.push(Some(vec![Span::styled(format!("< {} >", opts[at]), self.st(p.bright))]));
+                        let text = match at {
+                            0 => tr("Anyone with the disk can read Armbian."),
+                            1 => tr("A passphrase unlocks Armbian at each start."),
+                            _ => tr("Touch the key at each start. A recovery key unlocks without it."),
+                        };
+                        self.hint_line(&text, p.dim, max, &mut b);
+                    }
+                    Inst::CryptPass | Inst::CryptPass2 => {
+                        let (label, value) = if self.inst == Inst::CryptPass { (tr("passphrase"), &self.crypt_pass) } else { (tr("confirm passphrase"), &self.crypt_pass2) };
+                        b.push(Some(vec![Span::styled(label, self.st(p.dim))]));
+                        b.push(None);
+                        b.push(Some(self.input(value, true, max)));
+                        if !self.error.is_empty() {
+                            self.hint_line(&self.error, p.err, max, &mut b);
+                        } else {
+                            self.hint_line(&tr("A passphrase unlocks Armbian at each start."), p.dim, max, &mut b);
+                        }
+                    }
+                    Inst::CryptLogin => {
+                        b.push(Some(vec![Span::styled(tr("also log in with a touch?"), self.st(p.dim))]));
+                        b.push(None);
+                        let v = if self.crypt_login { tr("yes") } else { tr("no") };
+                        b.push(Some(vec![Span::styled(format!("< {v} >"), self.st(p.bright))]));
+                        self.hint_line(&tr("Login, lock screen and sudo: press Enter on an empty password, then touch the key."), p.dim, max, &mut b);
                     }
                     Inst::Copying | Inst::Copied => {
                         let live = clone::live();
@@ -2230,7 +2437,9 @@ impl App {
                             ]));
                         }
                         b.push(None);
-                        let note = if self.inst == Inst::Copying && self.progress < 0.0 {
+                        let note = if self.inst == Inst::Copying && self.progress < 0.0 && self.crypt_key {
+                            tr("Touch the security key when it blinks. Do not power off.")
+                        } else if self.inst == Inst::Copying && self.progress < 0.0 {
                             tr("Checking the drives and saving open files. Do not power off.")
                         } else if self.inst == Inst::Copying {
                             tr("Do not power off.")
@@ -2239,6 +2448,27 @@ impl App {
                             fill(&done, &[&self.inst_secs.to_string()])
                         };
                         b.extend(self.para(&note, p.dim, max).into_iter().map(Some));
+                        // A security key install: the recovery key, or the stick that has it.
+                        if self.inst == Inst::Copied {
+                            if let Some((key, _)) = &self.recovery {
+                                b.push(None);
+                                if !self.stick_done {
+                                    b.extend(self.para(&tr("Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."), p.err, max).into_iter().map(Some));
+                                    b.push(None);
+                                    b.push(Some(vec![Span::styled(key.clone(), self.st(p.bright).add_modifier(Modifier::BOLD))]));
+                                    b.push(None);
+                                }
+                                let msg = if !self.stick_msg.is_empty() {
+                                    self.stick_msg.clone()
+                                } else if self.sticks.is_empty() {
+                                    tr("Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file.")
+                                } else {
+                                    fill(&tr("Write the recovery key file to {}"), &[&self.sticks[0].0])
+                                };
+                                let color = if self.stick_msg.is_empty() || self.stick_done { p.dim } else { p.err };
+                                b.extend(self.para(&msg, color, max).into_iter().map(Some));
+                            }
+                        }
                     }
                 }
             }
