@@ -30,6 +30,76 @@ pub const DEFER_FLAG: &str = "/root/.defer_rootfs_resize";
 /// armbian-firstlogin keeps the resize deferred with this preset.
 pub const DEFER_VAR: &str = "PRESET_DEFER_ROOTFS_RESIZE";
 const INSTALL: &str = "armbian-install";
+/// armbian-install writes the recovery key of a security key install here.
+const RECOVERY: &str = "/run/armbian-firstrun-gui.recovery";
+
+/// A FIDO2 security key is plugged in: a hidraw node with the FIDO usage page 0xF1D0.
+pub fn key_present() -> bool {
+    let Ok(dir) = std::fs::read_dir("/sys/class/hidraw") else { return false };
+    dir.flatten().any(|e| std::fs::read(e.path().join("device/report_descriptor")).is_ok_and(|d| d.windows(3).any(|w| w == [0x06, 0xd0, 0xf1])))
+}
+
+/// The recovery key of the last install and the LUKS UUID, once: the file goes away.
+pub fn take_recovery() -> Option<(String, String)> {
+    let text = std::fs::read_to_string(RECOVERY).ok()?;
+    let _ = std::fs::remove_file(RECOVERY);
+    parse_recovery(&text)
+}
+
+/// armbian-install writes the recovery key on line 1, the LUKS UUID on line 2.
+fn parse_recovery(text: &str) -> Option<(String, String)> {
+    let mut l = text.lines().map(str::trim);
+    let key = l.next().filter(|k| !k.is_empty())?.to_string();
+    Some((key, l.next().unwrap_or("").to_string()))
+}
+
+/// The USB stick partitions for a recovery key file: (label, device). The label shows
+/// the name of the stick and its size.
+pub fn recovery_sticks() -> Vec<(String, String)> {
+    output(&["--api", "recovery-usb-list"]).map(|t| parse_sticks(&t)).unwrap_or_default()
+}
+
+fn parse_sticks(tsv: &str) -> Vec<(String, String)> {
+    tsv.lines()
+        .filter_map(|l| {
+            let f: Vec<&str> = l.split('\t').collect();
+            let dev = f.first().filter(|d| d.starts_with("/dev/"))?;
+            let size = f.get(2).and_then(|s| s.trim().parse::<u64>().ok()).unwrap_or(0);
+            let name = f.get(1).map(|s| s.trim()).filter(|s| !s.is_empty()).unwrap_or("USB");
+            Some((format!("{name} · {} · {dev}", size_text(size)), dev.to_string()))
+        })
+        .collect()
+}
+
+/// Write a recovery key file to the USB stick partition `dev`. Ok: the file name.
+pub fn write_recovery_stick(key: &str, uuid: &str, dev: &str) -> Result<String, String> {
+    let o = Command::new(INSTALL)
+        .args(["--api", "recovery-usb", "--luks", &format!("UUID={uuid}"), "--usb", dev])
+        .env("CRYPTROOT_RECOVERY_KEY", key)
+        .stdin(Stdio::null())
+        .output()
+        .map_err(|e| format!("{INSTALL}: {e}"))?;
+    if o.status.success() {
+        Ok(String::from_utf8_lossy(&o.stdout).trim().to_string())
+    } else {
+        Err(String::from_utf8_lossy(&o.stderr).trim().to_string())
+    }
+}
+
+/// The security key logs `user` in (armbian-security-key enroll-login). A live ISO copies
+/// the result to the installed system. Waits for a touch.
+fn enroll_login(user: &str) -> Result<(), String> {
+    let o = Command::new("armbian-security-key")
+        .args(["enroll-login", user])
+        .stdin(Stdio::null())
+        .output()
+        .map_err(|e| format!("armbian-security-key: {e}"))?;
+    if o.status.success() {
+        Ok(())
+    } else {
+        Err(String::from_utf8_lossy(&o.stderr).trim().to_string())
+    }
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Target {
@@ -55,6 +125,8 @@ pub struct Advanced {
     pub fs: Vec<String>,
     /// The boot mode can have an encrypted root.
     pub crypt: bool,
+    /// A security key can unlock the encrypted root (`--security-key`).
+    pub key: bool,
 }
 
 /// The Advanced choices for boot mode `mode` ("uefi-dualboot", "uefi").
@@ -62,7 +134,8 @@ pub fn parse_advanced(json: &str, mode: &str) -> Option<Advanced> {
     let v: serde_json::Value = serde_json::from_str(json).ok()?;
     let m = v["modes"].as_array()?.iter().find(|m| m["id"] == mode)?;
     let fs: Vec<String> = v["fs"].as_array()?.iter().filter_map(|f| f.as_str().map(String::from)).collect();
-    (!fs.is_empty()).then(|| Advanced { fs, crypt: m["crypt"].as_bool().unwrap_or(false) })
+    let crypt = m["crypt"].as_bool().unwrap_or(false);
+    (!fs.is_empty()).then(|| Advanced { fs, crypt, key: crypt && v["security_key"].as_bool().unwrap_or(false) })
 }
 
 /// The choices of the user for one run.
@@ -80,6 +153,10 @@ pub struct Choice {
     /// The passphrase of the encrypted root. Empty: a key file in the initramfs
     /// unlocks it at each start (`--autounlock`).
     pub passphrase: String,
+    /// A security key unlocks the encrypted root. The install prints a recovery key.
+    pub security_key: bool,
+    /// This user also logs in with the security key. Empty: no.
+    pub login_user: String,
     /// Next to Windows: the user agreed that Windows gets smaller.
     pub shrink_ok: bool,
 }
@@ -484,6 +561,9 @@ fn install_args(t: &Target, c: &Choice, live: bool, efi: bool) -> Vec<String> {
         if c.passphrase.is_empty() {
             a.push("--autounlock");
         }
+        if c.security_key && t.adv.as_ref().is_some_and(|a| a.key) {
+            a.extend(["--security-key", "--recovery-key-file", RECOVERY]);
+        }
     }
     a.push("--yes");
     a.into_iter().map(String::from).collect()
@@ -503,6 +583,10 @@ fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), St
     }
     // An install copies the files: the installed system must not keep the resize deferred.
     // A failure gives it back: the wizard offers the drives only with it.
+    // The login key first: the copy takes it to the installed system.
+    if !c.login_user.is_empty() {
+        enroll_login(&c.login_user).map_err(|e| format!("The security key was not registered for {}: {e}", c.login_user))?;
+    }
     let removed = installs(t, c, live()) && std::fs::remove_file(DEFER_FLAG).is_ok();
     let r = start(t, c, progress);
     if r.is_err() && removed {
@@ -513,6 +597,7 @@ fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), St
 
 /// Run armbian-install for `t` and report its percentages.
 fn start(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), String> {
+    let _ = std::fs::remove_file(RECOVERY);
     let mut cmd = Command::new(INSTALL);
     cmd.args(install_args(t, c, live(), efi()));
     // armbian-install reads the passphrase from CRYPTROOT_PASSPHRASE: no file, no command line.
@@ -633,10 +718,27 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
     }
 
     #[test]
+    fn recovery_file_and_sticks() {
+        assert_eq!(parse_recovery("11111-22222\nabcd-ef\n"), Some(("11111-22222".into(), "abcd-ef".into())));
+        assert_eq!(parse_recovery("11111-22222\n"), Some(("11111-22222".into(), String::new())));
+        assert_eq!(parse_recovery("\n"), None);
+        let s = parse_sticks("/dev/sda1\tKEYS\t8000000000\n/dev/sdb1\t\t1000000000\nbad\n");
+        assert_eq!(s.len(), 2);
+        assert_eq!(s[0].1, "/dev/sda1");
+        assert!(s[0].0.starts_with("KEYS · "));
+        assert!(s[1].0.starts_with("USB · "));
+    }
+
+    #[test]
     fn advanced_choices() {
         let a = parse_advanced(OPTIONS, "uefi-dualboot").unwrap();
         assert_eq!(a.fs, ["ext4", "btrfs", "f2fs"]);
         assert!(a.crypt);
+        // An older armbian-install: no security key.
+        assert!(!a.key);
+        let k = OPTIONS.replace(r#""error":"","#, r#""error":"","security_key":true,"#);
+        assert!(parse_advanced(&k, "uefi").unwrap().key);
+        assert!(!parse_advanced(&k.replace(r#""desc":"UEFI","crypt":true"#, r#""desc":"UEFI","crypt":false"#), "uefi").unwrap().key);
         // A mode without encryption, and a mode that the drive does not have.
         assert!(!parse_advanced(&OPTIONS.replace(r#""desc":"UEFI","crypt":true"#, r#""desc":"UEFI","crypt":false"#), "uefi").unwrap().crypt);
         assert!(parse_advanced(OPTIONS, "sd").is_none());
@@ -690,6 +792,12 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         // No passphrase: a key file unlocks the root.
         let auto = Choice { passphrase: String::new(), ..enc.clone() };
         assert!(install_args(&dual, &auto, false, true).join(" ").ends_with("--encrypt --autounlock --yes"));
+        // A security key: the recovery key goes to a file, not to the output.
+        let key = Choice { security_key: true, ..auto.clone() };
+        assert!(!install_args(&dual, &key, false, true).join(" ").contains("--security-key"));
+        let kdual = Target { adv: Some(Advanced { key: true, ..dual.adv.clone().unwrap() }), ..dual.clone() };
+        assert!(install_args(&kdual, &key, false, true).join(" ").ends_with(&format!("--encrypt --autounlock --security-key --recovery-key-file {RECOVERY} --yes")));
+        assert!(!install_args(&kdual, &Choice { encrypt: false, ..key.clone() }, false, true).join(" ").contains("--security-key"));
         // A drive whose mode cannot encrypt: no encryption.
         let plain = Target { adv: Some(Advanced { crypt: false, ..dual.adv.clone().unwrap() }), ..dual.clone() };
         assert!(!install_args(&plain, &enc, false, true).join(" ").contains("--encrypt"));

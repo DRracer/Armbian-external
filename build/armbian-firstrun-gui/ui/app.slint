@@ -1559,8 +1559,30 @@ export component AppWindow inherits Window {
     in-out property <bool> install-encrypt;
     in-out property <string> install-pass;
     in-out property <string> install-pass2;
+    // A security key unlocks the encrypted root: armbian-install offers it, a key is plugged in.
+    in property <bool> install-key-offer;
+    in property <bool> install-key-present;
+    in-out property <bool> install-key;
+    out property <bool> install-key-on: root.install-encrypt && root.install-crypt && root.install-key-offer && root.install-key && root.install-key-present;
+    // The recovery key of a security key install, shown once after the install.
+    in property <string> install-recovery;
+    // The LUKS UUID of the install: the recovery key file on a USB stick names it.
+    in property <string> install-recovery-uuid;
+    in-out property <bool> install-recovery-sure;
+    callback install-key-poll();
+    // The key also logs the user in: login screens and sudo after an empty password.
+    in-out property <bool> install-login-key;
+    // A recovery key file on a USB stick, after the install. The sticks: label and device.
+    in property <[string]> install-sticks;
+    in property <[string]> install-stick-devs;
+    // 0: not written, 1: writing, 2: written, 3: failed.
+    in property <int> install-stick-state;
+    in property <string> install-stick-msg;
+    callback install-stick-poll();
+    callback install-stick-write(string);
+    out property <bool> install-off-ok: root.install-recovery == "" || root.install-recovery-sure || root.install-stick-state == 2;
     // Both empty: a key file unlocks the root at each start.
-    out property <bool> install-pass-ok: !root.install-encrypt || root.install-pass == root.install-pass2;
+    out property <bool> install-pass-ok: !root.install-encrypt || root.install-key-on || root.install-pass == root.install-pass2;
     // An encrypted root needs 2 GiB more: /boot stays unencrypted on its own partition.
     // armbian-install needs more than 4096 MiB for an encrypted /boot and root: 5 GiB at least.
     out property <int> install-min-now: root.install-encrypt ? max(root.install-size-min + 2, 5) : root.install-size-min;
@@ -1638,7 +1660,7 @@ export component AppWindow inherits Window {
     in property <string> language-switch;
     callback toggle-english();
     in-out property <bool> screen-key-active;
-    property <bool> screen-keyboard-visible: InputCapabilities.has-touchscreen && TextInputInterface.text-input-focused && ((root.page >= 1 && root.page <= 3) || root.page == 5 || root.page == 8) && !root.wifi-busy;
+    property <bool> screen-keyboard-visible: InputCapabilities.has-touchscreen && TextInputInterface.text-input-focused && ((root.page >= 1 && root.page <= 3) || root.page == 5 || root.page == 8 || root.page == 9) && !root.wifi-busy;
     property <length> screen-keyboard-height: min(280 * root.px, root.height * 0.4);
     property <length> content-height: root.height - (root.screen-keyboard-visible ? root.screen-keyboard-height : 0px);
     // With the on-screen keyboard open, decorations hide and the content scrolls.
@@ -1716,7 +1738,19 @@ export component AppWindow inherits Window {
         root.kern-return = root.page;
         root.page = 7;
     }
-    function open-desktops() {
+    // The Encryption row of page 5: the choice in short. Its page is 9.
+    property <string> crypt-label: !root.install-encrypt ? @tr("off")
+        : root.install-key-on ? (root.install-login-key ? @tr("security key + login") : @tr("security key"))
+        : !root.install-pass-ok ? @tr("passphrases differ")
+        : root.install-pass == "" ? @tr("key file, no protection")
+        : @tr("passphrase");
+    function open-crypt() {
+        root.page = 9;
+    }
+    function close-crypt() {
+        root.page = 5;
+    }
+        function open-desktops() {
         root.desk-saved-index = root.desk-index;
         root.desk-saved-tier = root.desk-tier;
         root.desk-return = root.page;
@@ -2758,6 +2792,135 @@ export component AppWindow inherits Window {
                     }
                 }
 
+                // 9: Encryption of the install. Opened from the Advanced section of page 5.
+                if root.page == 9: crypt := FocusScope {
+                    vertical-stretch: 1;
+                    // A key plugged in or out: the security key row follows.
+                    Timer {
+                        interval: 1s;
+                        running: root.install-key-offer && root.install-encrypt;
+                        triggered => {
+                            root.install-key-poll();
+                        }
+                    }
+                    key-pressed(event) => {
+                        if event.text == Key.Escape || (event.text == Key.Return && root.install-pass-ok) {
+                            root.close-crypt();
+                            return accept;
+                        }
+                        return reject;
+                    }
+                    Timer {
+                        interval: 1ms;
+                        running: true;
+                        triggered => {
+                            self.running = false;
+                            crypt.focus();
+                        }
+                    }
+
+                    VerticalLayout {
+                        spacing: root.gap;
+                        Heading {
+                            px: root.px;
+                            small: true;
+                            title: @tr("Encryption");
+                            subtitle: root.dense ? "" : @tr("Armbian on {} cannot be read without the key.", root.install-dev);
+                        }
+
+                            if root.install-crypt: CheckRow {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                text: @tr("Encrypt Armbian");
+                                detail: @tr("A passphrase unlocks Armbian at each start.");
+                                wrap-detail: true;
+                                checked <=> root.install-encrypt;
+                            }
+
+                            if root.install-crypt && root.install-encrypt && root.install-key-offer && root.install-key-present: CheckRow {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                text: @tr("Unlock with a security key");
+                                detail: @tr("Touch the key at each start. A recovery key unlocks without it.");
+                                wrap-detail: true;
+                                checked <=> root.install-key;
+                            }
+
+                            if root.install-key-on: CheckRow {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                text: @tr("Also log in with a touch");
+                                detail: @tr("Login, lock screen and sudo: press Enter on an empty password, then touch the key.");
+                                wrap-detail: true;
+                                checked <=> root.install-login-key;
+                            }
+
+                            if root.install-crypt && root.install-encrypt && !root.install-key-on: HorizontalLayout {
+                                spacing: 16 * root.px;
+                                // Each field in a column from the top: an error under one does not move the other.
+                                VerticalLayout {
+                                    alignment: start;
+                                    Field {
+                                        px: root.px;
+                                        dense: root.dense;
+                                        label: @tr("Passphrase");
+                                        text <=> root.install-pass;
+                                        password: true;
+                                        watch: root.content-height;
+                                        reveal(y, h) => {
+                                            root.reveal(y, h);
+                                        }
+                                    }
+                                }
+
+                                VerticalLayout {
+                                    alignment: start;
+                                    Field {
+                                        px: root.px;
+                                        dense: root.dense;
+                                        label: @tr("Confirm passphrase");
+                                        text <=> root.install-pass2;
+                                        password: true;
+                                        invalid: root.install-pass2 != "" && root.install-pass2 != root.install-pass;
+                                        error-text: self.invalid ? @tr("The passphrases are not the same.") : "";
+                                        watch: root.content-height;
+                                        reveal(y, h) => {
+                                            root.reveal(y, h);
+                                        }
+                                    }
+                                }
+                            }
+
+                            if root.install-crypt && root.install-encrypt && root.install-pass == "" && !root.install-key-on: Note {
+                                px: root.px;
+                                error: true;
+                                text: @tr("No passphrase: unlocks itself, no protection if stolen.");
+                            }
+
+                        HorizontalLayout {
+                            alignment: end;
+                            PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                primary: true;
+                                enabled: root.install-pass-ok;
+                                text: @tr("Done");
+                                clicked => {
+                                    root.close-crypt();
+                                }
+                            }
+                        }
+                    }
+                }
+
                 // 8: Customize. The optional settings on their own page. Escape or Done: back.
                 if root.page == 8: cust := FocusScope {
                     vertical-stretch: 1;
@@ -3094,6 +3257,22 @@ export component AppWindow inherits Window {
                 // 5: copy this system to another drive, or keep running from this media.
                 if root.page == 5: install := FocusScope {
                     vertical-stretch: 1;
+                    // A key plugged in or out: the security key row follows.
+                    Timer {
+                        interval: 1s;
+                        running: root.install-state == 1 && root.install-key-offer && root.install-encrypt;
+                        triggered => {
+                            root.install-key-poll();
+                        }
+                    }
+                    // A USB stick plugged in: the button to write the recovery key file follows.
+                    Timer {
+                        interval: 2s;
+                        running: root.install-state == 3 && root.install-recovery != "" && root.install-stick-state != 1 && root.install-stick-state != 2;
+                        triggered => {
+                            root.install-stick-poll();
+                        }
+                    }
                     // A state change removes controls. The focus must not stay on a removed one:
                     // Enter does nothing then. After the copy, the Power off button takes it.
                     property <int> state: root.install-state;
@@ -3168,6 +3347,7 @@ export component AppWindow inherits Window {
                                 : root.install-state == 1 && root.install-live ? @tr("The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install.", root.install-fs)
                                 : root.install-state == 1 && root.install-fs-copy != "" ? @tr("Copies this system as it is. Advanced: a new install.")
                                 : root.install-state == 1 ? @tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
+                                : root.install-state == 2 && root.progress < 0 && root.install-key-on ? @tr("Touch the security key when it blinks. Do not power off.")
                                 : root.install-state == 2 && root.progress < 0 && root.install-dual && root.install-shrink ? @tr("Making Windows smaller. This can take some minutes. Do not power off.")
                                 : root.install-state == 2 && root.progress < 0 ? @tr("Checking the drives and saving open files. Do not power off.")
                                 : root.install-state == 2 ? @tr("Do not power off.")
@@ -3327,7 +3507,7 @@ export component AppWindow inherits Window {
                             }
                             px: root.px;
                             text: @tr("Advanced");
-                            summary: (root.install-encrypt ? @tr("{} · encrypted", root.install-fs) : root.install-fs) + (root.desk-changed ? " · " + root.desk-label : "") + (root.kern-offer && root.kern-index != root.kern-now ? " · " + root.kern-label : "");
+                            summary: (root.install-encrypt ? @tr("{} · encrypted", root.install-fs) : root.install-fs) + (root.install-key-on ? " · " + @tr("security key") : "") + (root.desk-changed ? " · " + root.desk-label : "") + (root.kern-offer && root.kern-index != root.kern-now ? " · " + root.kern-label : "");
                             open <=> root.install-adv-open;
                         }
 
@@ -3380,57 +3560,64 @@ export component AppWindow inherits Window {
                             }
                         }
 
-                        if root.install-state == 1 && root.install-adv && root.install-adv-open && root.install-crypt: CheckRow {
+                        if root.install-state == 1 && root.install-adv && root.install-adv-open && root.install-crypt: SettingRow {
+                            height: 40 * root.px;
                             reveal(y, h) => {
                                 root.reveal(y, h);
                             }
                             px: root.px;
-                            text: @tr("Encrypt Armbian");
-                            detail: @tr("A passphrase unlocks Armbian at each start.");
-                            wrap-detail: true;
-                            checked <=> root.install-encrypt;
-                        }
-
-                        if root.install-state == 1 && root.install-adv && root.install-adv-open && root.install-crypt && root.install-encrypt: HorizontalLayout {
-                            spacing: 16 * root.px;
-                            // Each field in a column from the top: an error under one does not move the other.
-                            VerticalLayout {
-                                alignment: start;
-                                Field {
-                                    px: root.px;
-                                    dense: root.dense;
-                                    label: @tr("Passphrase");
-                                    text <=> root.install-pass;
-                                    password: true;
-                                    watch: root.content-height;
-                                    reveal(y, h) => {
-                                        root.reveal(y, h);
-                                    }
-                                }
-                            }
-
-                            VerticalLayout {
-                                alignment: start;
-                                Field {
-                                    px: root.px;
-                                    dense: root.dense;
-                                    label: @tr("Confirm passphrase");
-                                    text <=> root.install-pass2;
-                                    password: true;
-                                    invalid: root.install-pass2 != "" && root.install-pass2 != root.install-pass;
-                                    error-text: self.invalid ? @tr("The passphrases are not the same.") : "";
-                                    watch: root.content-height;
-                                    reveal(y, h) => {
-                                        root.reveal(y, h);
-                                    }
-                                }
+                            label: @tr("Encryption");
+                            value: root.crypt-label;
+                            clicked => {
+                                root.open-crypt();
                             }
                         }
 
-                        if root.install-state == 1 && root.install-adv && root.install-adv-open && root.install-crypt && root.install-encrypt && root.install-pass == "": Note {
-                            px: root.px;
-                            error: true;
-                            text: @tr("No passphrase: unlocks itself, no protection if stolen.");
+                        if root.install-state == 3 && root.install-recovery != "": VerticalLayout {
+                            spacing: 8 * root.px;
+                            // The stick has the recovery key file: the stick is the recovery. No key to write down.
+                            if root.install-stick-state != 2: Note {
+                                px: root.px;
+                                error: true;
+                                text: @tr("Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again.");
+                            }
+                            if root.install-stick-state != 2: Text {
+                                text: root.install-recovery;
+                                color: Theme.text;
+                                font-size: 22 * root.px;
+                                font-family: "monospace";
+                                horizontal-alignment: center;
+                                wrap: word-wrap;
+                            }
+                            if root.install-stick-state != 2: CheckRow {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                text: @tr("I wrote down the recovery key");
+                                checked <=> root.install-recovery-sure;
+                            }
+
+                            if root.install-sticks.length > 0 && root.install-stick-state != 2: PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                wide: true;
+                                enabled: root.install-stick-state != 1;
+                                text: root.install-stick-state == 1 ? @tr("Writing the recovery key file") : @tr("Write the recovery key file to {}", root.install-sticks[0]);
+                                clicked => {
+                                    root.install-stick-write(root.install-stick-devs[0]);
+                                }
+                            }
+
+                            Note {
+                                px: root.px;
+                                error: root.install-stick-state == 3;
+                                text: root.install-stick-msg != "" ? root.install-stick-msg
+                                    : root.install-sticks.length == 0 ? @tr("Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file.")
+                                    : "";
+                            }
                         }
 
                         if root.install-state >= 2: HorizontalLayout {
@@ -3452,7 +3639,8 @@ export component AppWindow inherits Window {
                             px: root.px;
                             primary: true;
                             wide: true;
-                            enabled: (root.install-state != 1 || root.install-ok) && !root.install-off;
+                            enabled: (root.install-state != 1 || root.install-ok) && !root.install-off
+                                && (root.install-state != 3 || root.install-off-ok);
                             text: root.install-state == 0 ? (root.install-choice == 0 ? (root.install-live ? @tr("Start without installing") : @tr("Keep this media and start"))
                                     : root.install-kinds[root.install-choice] == 2 ? @tr("Install next to Windows")
                                     : root.install-live ? @tr("Install to {}", root.install-devs[root.install-choice]) : @tr("Copy to {}", root.install-devs[root.install-choice]))

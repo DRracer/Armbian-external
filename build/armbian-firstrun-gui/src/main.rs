@@ -485,6 +485,17 @@ fn install_go(ui: &AppWindow) {
                     ui.set_install_fs(if as_is.is_empty() { first.into() } else { as_is.as_str().into() });
                     ui.set_install_fs_list(ModelRc::new(VecModel::from(fs)));
                     ui.set_install_crypt(adv.crypt);
+                    ui.set_install_key_offer(adv.key);
+                    ui.set_install_key_present(adv.key && clone::key_present());
+                    ui.set_install_key(false);
+                    ui.set_install_login_key(true);
+                    ui.set_install_recovery("".into());
+                    ui.set_install_recovery_uuid("".into());
+                    ui.set_install_recovery_sure(false);
+                    ui.set_install_sticks(ModelRc::default());
+                    ui.set_install_stick_devs(ModelRc::default());
+                    ui.set_install_stick_state(0);
+                    ui.set_install_stick_msg("".into());
                     ui.set_install_adv_open(false);
                     ui.set_install_encrypt(false);
                     ui.set_install_pass("".into());
@@ -512,7 +523,10 @@ fn install_go(ui: &AppWindow) {
                 size: u32::try_from(ui.get_install_size()).unwrap_or(0),
                 fs: ui.get_install_fs().to_string(),
                 encrypt: ui.get_install_encrypt() && t.adv.as_ref().is_some_and(|a| a.crypt),
-                passphrase: ui.get_install_pass().to_string(),
+                // A security key replaces the passphrase.
+                passphrase: if ui.get_install_key_on() { String::new() } else { ui.get_install_pass().to_string() },
+                security_key: ui.get_install_key_on(),
+                login_user: if ui.get_install_key_on() && ui.get_install_login_key() && !ui.get_dry_run() { ui.get_username().to_string() } else { String::new() },
                 shrink_ok: ui.get_install_shrink() && ui.get_install_sure(),
             };
             ui.set_install_error("".into());
@@ -564,11 +578,16 @@ fn install_go(ui: &AppWindow) {
                 }
                 let _ = weak.upgrade_in_event_loop(move |ui| match r {
                     Ok(secs) => {
+                        let (key, uuid) = clone::take_recovery().unwrap_or_default();
+                        ui.set_install_recovery(key.into());
+                        ui.set_install_recovery_uuid(uuid.into());
                         ui.set_progress(1.0);
                         ui.set_install_seconds(secs.try_into().unwrap_or(i32::MAX));
                         ui.set_install_state(3);
                     }
                     Err(e) => {
+                        // A failed install: its recovery key does not stay in /run.
+                        let _ = clone::take_recovery();
                         let text = if dual { tr("The install failed: {}") } else { tr("The copy failed: {}") };
                         ui.set_install_error(fill(&text, &[&e]).into());
                         ui.set_install_state(0);
@@ -576,7 +595,8 @@ fn install_go(ui: &AppWindow) {
                 });
             });
         }
-        3 if !ui.get_install_off() => {
+        // A recovery key: power off only when the user wrote it down.
+        3 if !ui.get_install_off() && ui.get_install_off_ok() => {
             // The page shows "Powering off" at once. A failure enables the button again.
             ui.set_install_off(true);
             let weak = ui.as_weak();
@@ -1524,6 +1544,47 @@ fn main() {
     {
         let weak = ui.as_weak();
         ui.on_install_go(move || install_go(&weak.unwrap()));
+    }
+    {
+        // Advanced: the security key row shows while a key is plugged in.
+        let weak = ui.as_weak();
+        ui.on_install_key_poll(move || {
+            let ui = weak.unwrap();
+            ui.set_install_key_present(clone::key_present());
+        });
+        // After a security key install: the USB sticks for a recovery key file.
+        let weak = ui.as_weak();
+        ui.on_install_stick_poll(move || {
+            let ui = weak.unwrap();
+            let sticks = clone::recovery_sticks();
+            let labels: Vec<SharedString> = sticks.iter().map(|(l, _)| l.as_str().into()).collect();
+            let devs: Vec<SharedString> = sticks.iter().map(|(_, d)| d.as_str().into()).collect();
+            ui.set_install_sticks(ModelRc::new(VecModel::from(labels)));
+            ui.set_install_stick_devs(ModelRc::new(VecModel::from(devs)));
+        });
+        let weak = ui.as_weak();
+        ui.on_install_stick_write(move |dev| {
+            let ui = weak.unwrap();
+            let key = ui.get_install_recovery().to_string();
+            let uuid = ui.get_install_recovery_uuid().to_string();
+            let label = slint::Model::row_data(&ui.get_install_sticks(), 0).map(|l| l.to_string()).unwrap_or_else(|| dev.to_string());
+            ui.set_install_stick_state(1);
+            ui.set_install_stick_msg("".into());
+            let weak = ui.as_weak();
+            std::thread::spawn(move || {
+                let r = clone::write_recovery_stick(&key, &uuid, &dev);
+                let _ = weak.upgrade_in_event_loop(move |ui| match r {
+                    Ok(_) => {
+                        ui.set_install_stick_state(2);
+                        ui.set_install_stick_msg(fill(&tr("{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."), &[&label]).into());
+                    }
+                    Err(e) => {
+                        ui.set_install_stick_state(3);
+                        ui.set_install_stick_msg(fill(&tr("The recovery key file was not written: {}"), &[&e]).into());
+                    }
+                });
+            });
+        });
         let weak = ui.as_weak();
         ui.on_install_back(move || {
             let ui = weak.unwrap();
