@@ -5,7 +5,7 @@ method: build
 # packaging in build/aether/debian/.
 upstream:
   url: https://github.com/omacom/aether
-  ref: v5.0.2
+  ref: v5.1.0
   bump_group: omarchy
 releases:
 - forky
