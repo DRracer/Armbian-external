@@ -623,7 +623,16 @@ fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), St
         let r = enroll_login(&c.login_user);
         TOUCH.store(TOUCH_NONE, Ordering::SeqCst);
         progress(-1.0);
-        r.map_err(|e| format!("The security key was not registered for {}: {e}", c.login_user))?;
+        if let Err(e) = r {
+            // The helper can fail after it saved the key: the PAM setup comes last. The user is
+            // new and had no key before, so all its keys go.
+            let undo = remove_login(&c.login_user);
+            let e = format!("The security key was not registered for {}: {e}", c.login_user);
+            return Err(match undo {
+                Ok(()) => e,
+                Err(u) => format!("{e}\nThe key may still log in: {u}"),
+            });
+        }
     }
     let removed = installs(t, c, live()) && std::fs::remove_file(DEFER_FLAG).is_ok();
     let r = start(t, c, progress);
@@ -632,9 +641,19 @@ fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), St
     }
     // A failed install: the login key goes too. A retry without it must not copy it.
     if r.is_err() && !c.login_user.is_empty() {
-        let _ = Command::new("armbian-security-key").args(["remove-login", &c.login_user]).stdin(Stdio::null()).output();
+        let _ = remove_login(&c.login_user);
     }
     r
+}
+
+/// Remove all login keys of `user`.
+fn remove_login(user: &str) -> Result<(), String> {
+    let o = Command::new("armbian-security-key").args(["remove-login", user]).stdin(Stdio::null()).output().map_err(|e| e.to_string())?;
+    if o.status.success() {
+        Ok(())
+    } else {
+        Err(String::from_utf8_lossy(&o.stderr).trim().to_string())
+    }
 }
 
 /// Run armbian-install for `t` and report its percentages.
