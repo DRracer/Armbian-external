@@ -574,8 +574,8 @@ fn install_args(t: &Target, c: &Choice, live: bool, efi: bool) -> Vec<String> {
         Kind::Dual(_) => vec!["--target", dev, "--boot", "uefi-dualboot", "--fs", fs, "--size", &size, "--progress"],
         // A live ISO: armbian-install picks the file system. btrfs clones the ISO image.
         Kind::Copy if live => match chosen {
-            Some(fs) => vec!["--target", dev, "--boot", boot, "--fs", fs],
-            None => vec!["--target", dev, "--boot", boot],
+            Some(fs) => vec!["--target", dev, "--boot", boot, "--fs", fs, "--progress"],
+            None => vec!["--target", dev, "--boot", boot, "--progress"],
         },
         Kind::Copy if installs(t, c, live) => vec!["--target", dev, "--boot", "uefi", "--fs", fs, "--progress"],
         Kind::Copy => {
@@ -715,6 +715,22 @@ pub fn poweroff() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn touch_from_install() {
+        let dir = std::env::temp_dir().join("frg-touch-test");
+        std::fs::create_dir_all(&dir).unwrap();
+        let fake = dir.join("armbian-install");
+        std::fs::write(&fake, "#!/bin/sh\necho 5\necho touch create\nsleep 0.3\necho touch confirm\nsleep 0.3\necho touch done\necho 100\n").unwrap();
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
+        std::env::set_var("PATH", format!("{}:{}", dir.display(), std::env::var("PATH").unwrap_or_default()));
+        let t = Target { dev: "/dev/null".into(), label: String::new(), model: String::new(), kind: Kind::Copy, adv: None, spi: false };
+        let mut seen = Vec::new();
+        let r = start(&t, &Choice::default(), &mut |_p| seen.push(TOUCH.load(Ordering::SeqCst)));
+        eprintln!("seen {seen:?} r {r:?}");
+        assert_eq!(seen, vec![TOUCH_NONE, TOUCH_CREATE, TOUCH_CONFIRM, TOUCH_NONE, TOUCH_NONE]);
+    }
 
     #[test]
     fn touch_lines() {
@@ -872,10 +888,10 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         let enc_as_is = Choice { fs: "as is".into(), ..enc.clone() };
         assert_eq!(install_args(&copy_adv, &enc_as_is, false, true).join(" "), "--target /dev/vdb --boot uefi --fs ext4 --progress --encrypt --yes");
         let none = Choice::default();
-        assert_eq!(install_args(&copy, &none, true, true).join(" "), "--target /dev/vdb --boot uefi --yes");
-        assert_eq!(install_args(&copy, &none, true, false).join(" "), "--target /dev/vdb --boot bios --yes");
+        assert_eq!(install_args(&copy, &none, true, true).join(" "), "--target /dev/vdb --boot uefi --progress --yes");
+        assert_eq!(install_args(&copy, &none, true, false).join(" "), "--target /dev/vdb --boot bios --progress --yes");
         let btrfs = Choice { fs: "btrfs".into(), ..Choice::default() };
-        assert_eq!(install_args(&copy_adv, &btrfs, true, true).join(" "), "--target /dev/vdb --boot uefi --fs btrfs --yes");
+        assert_eq!(install_args(&copy_adv, &btrfs, true, true).join(" "), "--target /dev/vdb --boot uefi --fs btrfs --progress --yes");
     }
 
     #[test]
