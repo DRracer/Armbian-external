@@ -1042,8 +1042,8 @@ msgstr "{} に書き込めません: {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1602 src/tui.rs:1305
-msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
-msgstr "{} に回復キーファイルがあります。この USB メモリを挿したままなら、セキュリティキーなしで Armbian が起動します。"
+msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."
+msgstr "{} に回復キーファイルがあります。この USB メモリを挿したままなら、セキュリティキーなしで Armbian が起動します。この USB メモリはこのデバイスから離して保管してください。"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1606 src/tui.rs:1307

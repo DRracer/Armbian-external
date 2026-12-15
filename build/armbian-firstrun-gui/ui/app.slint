@@ -1589,7 +1589,7 @@ export component AppWindow inherits Window {
     callback install-stick-write(string);
     // A security key install without its recovery key: no power off.
     in property <bool> install-recovery-missing;
-    out property <bool> install-off-ok: !root.install-recovery-missing && root.install-stick-state != 1 && (root.install-recovery == "" || root.install-recovery-sure || root.install-stick-state == 2);
+    out property <bool> install-off-ok: !root.install-recovery-missing && root.install-stick-state != 1 && (root.install-recovery == "" || root.install-recovery-sure);
     // Both empty: a key file unlocks the root at each start.
     out property <bool> install-pass-ok: !root.install-encrypt || root.install-key-on || root.install-pass == root.install-pass2;
     // An encrypted root needs 2 GiB more: /boot stays unencrypted on its own partition.
@@ -3598,13 +3598,13 @@ export component AppWindow inherits Window {
 
                         if root.install-state == 3 && root.install-recovery != "": VerticalLayout {
                             spacing: 8 * root.px;
-                            // The stick has the recovery key file: the stick is the recovery. No key to write down.
-                            if root.install-stick-state != 2: Note {
+                            // Also with a stick: a new stick needs the recovery key, and the key opens a disk without the stick.
+                            Note {
                                 px: root.px;
                                 error: true;
                                 text: @tr("Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again.");
                             }
-                            if root.install-stick-state != 2: Text {
+                            Text {
                                 text: root.install-recovery;
                                 color: Theme.text;
                                 font-size: 22 * root.px;
@@ -3612,7 +3612,7 @@ export component AppWindow inherits Window {
                                 horizontal-alignment: center;
                                 wrap: word-wrap;
                             }
-                            if root.install-stick-state != 2: CheckRow {
+                            CheckRow {
                                 reveal(y, h) => {
                                     root.reveal(y, h);
                                 }

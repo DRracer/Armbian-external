@@ -1044,8 +1044,8 @@ msgstr "{} nem írható: {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1602 src/tui.rs:1305
-msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
-msgstr "A(z) {} tartalmazza a helyreállítási kulcsfájlt. Csatlakoztatott meghajtóval az Armbian biztonsági kulcs nélkül indul."
+msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."
+msgstr "A(z) {} tartalmazza a helyreállítási kulcsfájlt. Csatlakoztatott meghajtóval az Armbian biztonsági kulcs nélkül indul. A meghajtót ettől az eszköztől külön tárold."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1606 src/tui.rs:1307

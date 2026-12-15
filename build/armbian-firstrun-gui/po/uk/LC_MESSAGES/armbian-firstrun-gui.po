@@ -1046,8 +1046,8 @@ msgstr "Не вдалося записати {}: {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1602 src/tui.rs:1305
-msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
-msgstr "На {} записано файл ключа відновлення. З цим накопичувачем Armbian запускається без ключа безпеки."
+msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."
+msgstr "На {} записано файл ключа відновлення. З цим накопичувачем Armbian запускається без ключа безпеки. Зберігайте накопичувач окремо від цього пристрою."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1606 src/tui.rs:1307

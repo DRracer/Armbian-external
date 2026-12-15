@@ -1046,8 +1046,8 @@ msgstr "Nu se poate scrie {}: {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1602 src/tui.rs:1305
-msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
-msgstr "{} conține fișierul cheii de recuperare. Cu stickul conectat, Armbian pornește fără cheia de securitate."
+msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."
+msgstr "{} conține fișierul cheii de recuperare. Cu stickul conectat, Armbian pornește fără cheia de securitate. Păstrează stickul departe de acest dispozitiv."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1606 src/tui.rs:1307

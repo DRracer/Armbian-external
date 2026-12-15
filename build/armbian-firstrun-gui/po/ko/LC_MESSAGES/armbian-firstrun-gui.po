@@ -1042,8 +1042,8 @@ msgstr "{}에 쓸 수 없습니다: {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1602 src/tui.rs:1305
-msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
-msgstr "{}에 복구 키 파일이 있습니다. 이 USB 메모리를 꽂으면 보안 키 없이 Armbian이 시작됩니다."
+msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."
+msgstr "{}에 복구 키 파일이 있습니다. 이 USB 메모리를 꽂으면 보안 키 없이 Armbian이 시작됩니다. 이 USB 메모리는 이 장치와 떨어진 곳에 보관하세요."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1606 src/tui.rs:1307

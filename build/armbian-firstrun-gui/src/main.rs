@@ -1599,7 +1599,7 @@ fn main() {
                 let _ = weak.upgrade_in_event_loop(move |ui| match r {
                     Ok(_) => {
                         ui.set_install_stick_state(2);
-                        ui.set_install_stick_msg(fill(&tr("{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."), &[&label]).into());
+                        ui.set_install_stick_msg(fill(&tr("{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."), &[&label]).into());
                     }
                     Err(e) => {
                         ui.set_install_stick_state(3);

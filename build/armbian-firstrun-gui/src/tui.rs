@@ -1302,14 +1302,14 @@ impl App {
                     match clone::write_recovery_stick(&key, &uuid, &dev) {
                         Ok(_) => {
                             self.stick_done = true;
-                            self.stick_msg = fill(&tr("{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."), &[&label]);
+                            self.stick_msg = fill(&tr("{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."), &[&label]);
                         }
                         Err(e) => self.stick_msg = fill(&tr("The recovery key file was not written: {}"), &[&e]),
                     }
                 }
                 // A recovery key on the screen: p powers off, not Enter. A YubiKey types its OTP
                 // and Enter at a stray touch. Its OTP has the modhex letters only: no p, no w.
-                KeyCode::Char('p') if self.recovery.is_some() && !self.stick_done => {
+                KeyCode::Char('p') if off_key(self.recovery.is_some(), self.recovery_missing) == Some(KeyCode::Char('p')) => {
                     let _ = clone::poweroff();
                 }
                 // No recovery key: install again.
@@ -1318,7 +1318,7 @@ impl App {
                     self.recovery_missing = false;
                     self.install_start();
                 }
-                KeyCode::Enter if (self.recovery.is_none() && !self.recovery_missing) || self.stick_done => {
+                KeyCode::Enter if off_key(self.recovery.is_some(), self.recovery_missing) == Some(KeyCode::Enter) => {
                     let _ = clone::poweroff();
                 }
                 _ => {}
@@ -2079,9 +2079,9 @@ impl App {
                 Inst::CryptPass | Inst::CryptPass2 => vec![("enter".into(), tr("next")), ("esc".into(), tr("back"))],
                 Inst::CryptLogin => vec![(self.g.leftright.into(), tr("change")), ("enter".into(), tr("erase and install")), ("esc".into(), tr("back"))],
                 Inst::Copying => vec![],
-                Inst::Copied if self.recovery.is_some() && !self.stick_done => {
+                Inst::Copied if self.recovery.is_some() => {
                     let mut h = vec![];
-                    if !self.sticks.is_empty() {
+                    if !self.stick_done && !self.sticks.is_empty() {
                         h.push(("w".into(), tr("write the key file to the USB stick")));
                     }
                     h.push(("p".into(), tr("I wrote it down, power off")));
@@ -2522,12 +2522,11 @@ impl App {
                         if self.inst == Inst::Copied {
                             if let Some((key, _)) = &self.recovery {
                                 b.push(None);
-                                if !self.stick_done {
-                                    b.extend(self.para(&tr("Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."), p.err, max).into_iter().map(Some));
-                                    b.push(None);
-                                    b.push(Some(vec![Span::styled(key.clone(), self.st(p.bright).add_modifier(Modifier::BOLD))]));
-                                    b.push(None);
-                                }
+                                // Also with a stick: a new stick needs the recovery key.
+                                b.extend(self.para(&tr("Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."), p.err, max).into_iter().map(Some));
+                                b.push(None);
+                                b.push(Some(vec![Span::styled(key.clone(), self.st(p.bright).add_modifier(Modifier::BOLD))]));
+                                b.push(None);
                                 let msg = if !self.stick_msg.is_empty() {
                                     self.stick_msg.clone()
                                 } else if self.sticks.is_empty() {
@@ -2773,9 +2772,31 @@ impl App {
     }
 }
 
+/// The key that powers off on the done page of an install. A recovery key on the page: p,
+/// also after a USB stick took the key file. The stick does not replace the key: a new
+/// stick needs it. None: no recovery key after a security key install, install again.
+fn off_key(recovery: bool, missing: bool) -> Option<KeyCode> {
+    if missing {
+        None
+    } else if recovery {
+        Some(KeyCode::Char('p'))
+    } else {
+        Some(KeyCode::Enter)
+    }
+}
+
 #[cfg(test)]
 mod session_tests {
     use super::*;
+
+    #[test]
+    fn power_off_needs_the_recovery_key_written_down() {
+        // A recovery key on the page: p, the "I wrote it down" key. Enter does not power off.
+        assert_eq!(off_key(true, false), Some(KeyCode::Char('p')));
+        // No security key: Enter. A security key install without its key: install again.
+        assert_eq!(off_key(false, false), Some(KeyCode::Enter));
+        assert_eq!(off_key(false, true), None);
+    }
 
     #[test]
     fn busy_lock_preserves_its_owner_until_release() {

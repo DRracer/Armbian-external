@@ -1044,8 +1044,8 @@ msgstr "Impossible d'écrire {} : {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1602 src/tui.rs:1305
-msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
-msgstr "{} contient le fichier de clé de récupération. Avec la clé USB branchée, Armbian démarre sans la clé de sécurité."
+msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."
+msgstr "{} contient le fichier de clé de récupération. Avec la clé USB branchée, Armbian démarre sans la clé de sécurité. Rangez la clé USB loin de cet appareil."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1606 src/tui.rs:1307

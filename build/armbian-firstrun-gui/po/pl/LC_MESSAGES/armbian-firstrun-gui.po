@@ -1046,8 +1046,8 @@ msgstr "Nie można zapisać {}: {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1602 src/tui.rs:1305
-msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
-msgstr "{} zawiera plik klucza odzyskiwania. Z podłączonym pendrive'em Armbian uruchomi się bez klucza bezpieczeństwa."
+msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."
+msgstr "{} zawiera plik klucza odzyskiwania. Z podłączonym pendrive'em Armbian uruchomi się bez klucza bezpieczeństwa. Przechowuj pendrive'a z dala od tego urządzenia."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1606 src/tui.rs:1307

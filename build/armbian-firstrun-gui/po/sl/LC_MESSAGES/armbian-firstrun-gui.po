@@ -1048,8 +1048,8 @@ msgstr "Ni mogoče zapisati {}: {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1602 src/tui.rs:1305
-msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
-msgstr "{} ima datoteko obnovitvenega ključa. Z vstavljenim ključkom se Armbian zažene brez varnostnega ključa."
+msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."
+msgstr "{} ima datoteko obnovitvenega ključa. Z vstavljenim ključkom se Armbian zažene brez varnostnega ključa. Ključek hrani ločeno od te naprave."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1606 src/tui.rs:1307

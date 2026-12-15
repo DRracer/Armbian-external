@@ -1044,7 +1044,7 @@ msgstr ""
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:1602 src/tui.rs:1305
-msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
+msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key. Keep the stick away from this device."
 msgstr ""
 
 #. Keep the {} and {n} places: the program fills them.
