@@ -582,21 +582,27 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
             Input::None => {}
             // All events: crossterm keeps the rest of a read (a paste) for the next calls.
             // A hangup between the calls must not reach crossterm.
-            Input::Ready => loop {
-                match event::poll(Duration::ZERO) {
-                    Ok(true) => match event::read() {
-                        Ok(Event::Key(k)) if k.kind != KeyEventKind::Release => app.key(k),
-                        // SIGWINCH: everything draws again.
-                        Ok(Event::Resize(..)) => app.redraw = true,
-                        Ok(_) => {}
-                        Err(_) => break,
-                    },
-                    _ => break,
+            Input::Ready => {
+                // An Enter queued behind a step change acts on a step that the user did not
+                // see, e.g. it skips the passphrase prompt: drop it. Typed text stays.
+                let step = (app.screen, app.inst);
+                loop {
+                    match event::poll(Duration::ZERO) {
+                        Ok(true) => match event::read() {
+                            Ok(Event::Key(k)) if k.code == KeyCode::Enter && (app.screen, app.inst) != step => {}
+                            Ok(Event::Key(k)) if k.kind != KeyEventKind::Release => app.key(k),
+                            // SIGWINCH: everything draws again.
+                            Ok(Event::Resize(..)) => app.redraw = true,
+                            Ok(_) => {}
+                            Err(_) => break,
+                        },
+                        _ => break,
+                    }
+                    if wait_input(0) == Input::Gone {
+                        break;
+                    }
                 }
-                if wait_input(0) == Input::Gone {
-                    break;
-                }
-            },
+            }
         }
         if app.demo.is_none() {
             while let Ok(msg) = rx.try_recv() {
