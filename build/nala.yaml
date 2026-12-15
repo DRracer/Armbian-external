@@ -5,10 +5,10 @@ method: build
 # Local packaging in build/nala/debian/, from upstream debian/ with the
 # upstream-cargo build. Rust 1.88 or newer: see debian/rules.
 # Patch: no ratatui scrolling-regions. The Linux console has no CSI S.
-revision: 3
+revision: 1
 upstream:
   url: https://gitlab.com/volian/nala
-  ref: v0.18.4
+  ref: v0.18.5
 releases: all
 architectures:
 - amd64
