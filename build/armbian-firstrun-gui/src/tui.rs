@@ -384,6 +384,8 @@ struct App {
     touch_login: bool,
     /// The recovery key and LUKS UUID of a security key install.
     recovery: Option<(String, String)>,
+    /// A security key install without its recovery key: no power off.
+    recovery_missing: bool,
     /// USB sticks for the recovery key file, and when they were listed.
     sticks: Vec<(String, String)>,
     sticks_at: Option<Instant>,
@@ -478,6 +480,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         crypt_key: false,
         touch_login: false,
         recovery: None,
+        recovery_missing: false,
         sticks: vec![],
         sticks_at: None,
         stick_msg: String::new(),
@@ -1093,6 +1096,7 @@ impl App {
                 self.progress = 1.0;
                 self.inst_secs = secs;
                 self.recovery = clone::take_recovery();
+                self.recovery_missing = self.crypt_key && self.recovery.is_none();
                 self.inst = Inst::Copied;
             }
             Some(Err(e)) => {
@@ -1151,6 +1155,7 @@ impl App {
         self.crypt_pass.clear();
         self.crypt_pass2.clear();
         self.recovery = None;
+        self.recovery_missing = false;
         self.sticks.clear();
         self.sticks_at = None;
         self.stick_msg.clear();
@@ -1227,7 +1232,11 @@ impl App {
                     KeyCode::Left => self.crypt = (self.crypt + n - 1) % n,
                     KeyCode::Right => self.crypt = (self.crypt + 1) % n,
                     KeyCode::Esc => self.inst = Inst::Confirm,
-                    KeyCode::Enter => match self.crypt.min(n - 1) {
+                    KeyCode::Enter => match {
+                        // The key went away: the shown choice is the one that counts.
+                        self.crypt = self.crypt.min(n - 1);
+                        self.crypt
+                    } {
                         0 => self.start_copy(clone::Choice::default()),
                         1 => {
                             self.crypt_pass.clear();
@@ -1297,7 +1306,7 @@ impl App {
                 KeyCode::Char('p') if self.recovery.is_some() && !self.stick_done => {
                     let _ = clone::poweroff();
                 }
-                KeyCode::Enter if self.recovery.is_none() || self.stick_done => {
+                KeyCode::Enter if (self.recovery.is_none() && !self.recovery_missing) || self.stick_done => {
                     let _ = clone::poweroff();
                 }
                 _ => {}
@@ -2057,6 +2066,7 @@ impl App {
                     h.push(("p".into(), tr("I wrote it down, power off")));
                     h
                 }
+                Inst::Copied if self.recovery_missing => vec![],
                 Inst::Copied => vec![("enter".into(), tr("power off"))],
             },
             _ => vec![],
@@ -2480,6 +2490,10 @@ impl App {
                         };
                         b.extend(self.para(&note, p.dim, max).into_iter().map(Some));
                         // A security key install: the recovery key, or the stick that has it.
+                        if self.inst == Inst::Copied && self.recovery_missing {
+                            b.push(None);
+                            b.extend(self.para(&tr("The recovery key is missing. Without the security key, Armbian does not start. Install again."), p.err, max).into_iter().map(Some));
+                        }
                         if self.inst == Inst::Copied {
                             if let Some((key, _)) = &self.recovery {
                                 b.push(None);
@@ -2498,6 +2512,11 @@ impl App {
                                 };
                                 let color = if self.stick_msg.is_empty() || self.stick_done { p.dim } else { p.err };
                                 b.extend(self.para(&msg, color, max).into_iter().map(Some));
+                                // After a failed write: the stick that w writes to now.
+                                if !self.stick_msg.is_empty() && !self.stick_done && !self.sticks.is_empty() {
+                                    let to = fill(&tr("Write the recovery key file to {}"), &[&self.sticks[0].0]);
+                                    b.extend(self.para(&to, p.dim, max).into_iter().map(Some));
+                                }
                             }
                         }
                     }

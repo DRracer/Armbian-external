@@ -1587,7 +1587,9 @@ export component AppWindow inherits Window {
     in property <string> install-stick-msg;
     callback install-stick-poll();
     callback install-stick-write(string);
-    out property <bool> install-off-ok: root.install-stick-state != 1 && (root.install-recovery == "" || root.install-recovery-sure || root.install-stick-state == 2);
+    // A security key install without its recovery key: no power off.
+    in property <bool> install-recovery-missing;
+    out property <bool> install-off-ok: !root.install-recovery-missing && root.install-stick-state != 1 && (root.install-recovery == "" || root.install-recovery-sure || root.install-stick-state == 2);
     // Both empty: a key file unlocks the root at each start.
     out property <bool> install-pass-ok: !root.install-encrypt || root.install-key-on || root.install-pass == root.install-pass2;
     // An encrypted root needs 2 GiB more: /boot stays unencrypted on its own partition.
@@ -3588,6 +3590,12 @@ export component AppWindow inherits Window {
                             }
                         }
 
+                        if root.install-state == 3 && root.install-recovery-missing: Note {
+                            px: root.px;
+                            error: true;
+                            text: @tr("The recovery key is missing. Without the security key, Armbian does not start. Install again.");
+                        }
+
                         if root.install-state == 3 && root.install-recovery != "": VerticalLayout {
                             spacing: 8 * root.px;
                             // The stick has the recovery key file: the stick is the recovery. No key to write down.
@@ -3626,12 +3634,18 @@ export component AppWindow inherits Window {
                                 }
                             }
 
+                            // The stick that the button writes to, also after a failed write.
+                            if root.install-sticks.length > 0 && root.install-stick-state != 2: Note {
+                                px: root.px;
+                                text: root.install-sticks[0];
+                            }
+
                             Note {
                                 px: root.px;
                                 error: root.install-stick-state == 3;
                                 text: root.install-stick-msg != "" ? root.install-stick-msg
                                     : root.install-sticks.length == 0 ? @tr("Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file.")
-                                    : root.install-sticks[0];
+                                    : "";
                             }
                         }
 

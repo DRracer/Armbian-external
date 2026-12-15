@@ -497,6 +497,7 @@ fn install_go(ui: &AppWindow) {
                     ui.set_install_recovery("".into());
                     ui.set_install_recovery_uuid("".into());
                     ui.set_install_recovery_sure(false);
+                    ui.set_install_recovery_missing(false);
                     ui.set_install_sticks(ModelRc::default());
                     ui.set_install_stick_devs(ModelRc::default());
                     ui.set_install_stick_state(0);
@@ -575,6 +576,7 @@ fn install_go(ui: &AppWindow) {
                 }
                 let w = weak.clone();
                 let login = !c.login_user.is_empty();
+                let key_install = c.security_key;
                 let r = clone::run(&t, &c, move |p| {
                     let touch = clone::touch_text(login).unwrap_or_default();
                     let _ = w.upgrade_in_event_loop(move |ui| {
@@ -590,6 +592,8 @@ fn install_go(ui: &AppWindow) {
                 let _ = weak.upgrade_in_event_loop(move |ui| match r {
                     Ok(secs) => {
                         let (key, uuid) = clone::take_recovery().unwrap_or_default();
+                        // A security key install without its recovery key: no power off.
+                        ui.set_install_recovery_missing(key_install && key.is_empty());
                         ui.set_install_recovery(key.into());
                         ui.set_install_recovery_uuid(uuid.into());
                         ui.set_progress(1.0);
