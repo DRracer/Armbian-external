@@ -688,6 +688,12 @@ fn start(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), S
     }
 }
 
+/// Install again after an install without its recovery key: the drive scan needs the flag
+/// that the install removed.
+pub fn retry() {
+    let _ = std::fs::File::create(DEFER_FLAG);
+}
+
 /// Keep running from this media: the deferred resize runs now. A live ISO has no resize.
 pub fn keep() {
     if live() {

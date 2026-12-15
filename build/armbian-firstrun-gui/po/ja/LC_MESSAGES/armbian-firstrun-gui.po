@@ -88,8 +88,8 @@ msgstr "テキストモードのセットアップが、この画面で同じ質
 
 #: ui/app.slint:1693
 msgctxt "AppWindow"
-msgid "The GitHub setup was skipped. Press Enter to close."
-msgstr "GitHub のセットアップはスキップされました。Enter で閉じます。"
+msgid "Read the notes below. Then press Enter to close."
+msgstr "下の注意を読んでください。その後 Enter で閉じます。"
 
 #: ui/app.slint:1693
 msgctxt "AppWindow"
@@ -813,6 +813,11 @@ msgstr "電源を切る"
 
 #: ui/app.slint:3693
 msgctxt "AppWindow"
+msgid "Install again"
+msgstr "もう一度インストール"
+
+#: ui/app.slint:3693
+msgctxt "AppWindow"
 msgid "Back"
 msgstr "戻る"
 
@@ -929,22 +934,26 @@ msgstr "GitHub からコードを取得できませんでした (HTTP {})。"
 msgid "GitHub did not give the account (HTTP {})."
 msgstr "GitHub からアカウントを取得できませんでした (HTTP {})。"
 
-#: src/github.rs:247
+#: src/github.rs:248
 msgid "Cannot make an SSH key (ssh-keygen)."
 msgstr "SSH 鍵を作成できません (ssh-keygen)。"
 
+#: src/github.rs:276
+msgid "The security key made no push key. Push uses the key of this device, without a touch."
+msgstr "セキュリティキーは push 用の鍵を作成しませんでした。push はこのデバイスの鍵をタッチなしで使います。"
+
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:278
+#: src/github.rs:285
 msgid "GitHub did not give its SSH host keys (HTTP {})."
 msgstr "GitHub の SSH ホスト鍵を取得できませんでした (HTTP {})。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:304
+#: src/github.rs:311
 msgid "GitHub did not add the SSH key (HTTP {}): {}"
 msgstr "GitHub に SSH 鍵を追加できませんでした (HTTP {}): {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:307
+#: src/github.rs:314
 msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}. Remove the key in the GitHub settings."
 msgstr "GitHub は鍵「{}」をログイン用に追加しましたが、署名用には追加しませんでした (HTTP {}): {}。GitHub の設定でこの鍵を削除してください。"
 
@@ -953,561 +962,565 @@ msgstr "GitHub は鍵「{}」をログイン用に追加しましたが、署名
 msgid "Signed in as {}. Commits use {}."
 msgstr "{} としてサインインしました。コミットには {} を使います。"
 
-#: src/main.rs:327 src/wizard.rs:656
+#: src/main.rs:329 src/wizard.rs:656
 msgid "Touch the security key: it makes the GitHub push key."
 msgstr "セキュリティキーにタッチしてください。GitHub への push 用の鍵を作成します。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:335 src/tui.rs:1826 src/tui.rs:1958
+#: src/main.rs:339 src/tui.rs:1846 src/tui.rs:1979
 msgid "GitHub setup skipped: {}"
 msgstr "GitHub のセットアップをスキップしました: {}"
 
-#: src/main.rs:360 src/tui.rs:2349
+#: src/main.rs:368 src/tui.rs:2370
 msgid "The new kernel starts after a restart."
 msgstr "新しいカーネルは再起動後に起動します。"
 
-#: src/main.rs:419 src/tui.rs:1074
+#: src/main.rs:427 src/tui.rs:1080
 msgid "Changes are lost at power-off."
 msgstr "変更は電源を切ると失われます。"
 
-#: src/main.rs:482
+#: src/main.rs:490
 msgid "as is"
 msgstr "そのまま"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:546
+#: src/main.rs:554
 msgid "The desktop choice cannot be saved: {}"
 msgstr "デスクトップの選択を保存できません: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:555 src/tui.rs:1147
+#: src/main.rs:563 src/tui.rs:1153
 msgid "The kernel choice cannot be saved: {}"
 msgstr "カーネルの選択を保存できません: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:606
+#: src/main.rs:614
 msgid "The install failed: {}"
 msgstr "インストールに失敗しました: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:606 src/tui.rs:1105
+#: src/main.rs:614 src/tui.rs:1111
 msgid "The copy failed: {}"
 msgstr "コピーに失敗しました: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:634
+#: src/main.rs:642
 msgid "Cannot save the answers: {}"
 msgstr "回答を保存できません: {}"
 
-#: src/main.rs:685 src/tui.rs:917
+#: src/main.rs:693 src/tui.rs:922
 msgid "Searching for networks"
 msgstr "ネットワークを検索しています"
 
-#: src/main.rs:715 src/tui.rs:946
+#: src/main.rs:723 src/tui.rs:951
 msgid "No networks found."
 msgstr "ネットワークが見つかりません。"
 
-#: src/main.rs:1432 src/tui.rs:1715
+#: src/main.rs:1440 src/tui.rs:1727
 msgid "Enter the password of the network."
 msgstr "ネットワークのパスワードを入力してください。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1437 src/tui.rs:1720 src/tui.rs:1945
+#: src/main.rs:1445 src/tui.rs:1732 src/tui.rs:1966
 msgid "Connecting to {}"
 msgstr "{} に接続しています"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1529 src/tui.rs:1783
+#: src/main.rs:1537 src/tui.rs:1795
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "ドライランでは行いません: このデバイスの SSH 鍵を GitHub アカウント {} に追加。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1532 src/tui.rs:1780
+#: src/main.rs:1540 src/tui.rs:1792
 msgid "Dry run. Written to {}:"
 msgstr "ドライラン。{} に書き込みました:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1533 src/main.rs:1537 src/tui.rs:1787 src/tui.rs:1798 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1541 src/main.rs:1545 src/tui.rs:1799 src/tui.rs:1810 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "{} に書き込めません: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1594 src/tui.rs:1299
+#: src/main.rs:1602 src/tui.rs:1305
 msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
 msgstr "{} に回復キーファイルがあります。この USB メモリを挿したままなら、セキュリティキーなしで Armbian が起動します。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1598 src/tui.rs:1301
+#: src/main.rs:1606 src/tui.rs:1307
 msgid "The recovery key file was not written: {}"
 msgstr "回復キーファイルを書き込めませんでした: {}"
 
-#: src/main.rs:1696 src/tui.rs:2128
+#: src/main.rs:1710 src/tui.rs:2149
 msgid "Checking the network"
 msgstr "ネットワークを確認しています"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2627
+#: src/tui.rs:2652
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{} の鍵 {n} 個 · ユーザー {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:531
+#: src/tui.rs:536
 msgid "The setup continues on {}."
 msgstr "セットアップは {} で続行されます。"
 
-#: src/tui.rs:1127
+#: src/tui.rs:1133
 msgid "no encryption"
 msgstr "暗号化なし"
 
-#: src/tui.rs:1127 src/tui.rs:2437
+#: src/tui.rs:1133 src/tui.rs:2462
 msgid "passphrase"
 msgstr "パスフレーズ"
 
-#: src/tui.rs:1130
+#: src/tui.rs:1136
 msgid "FIDO security key (YubiKey)"
 msgstr "FIDO セキュリティキー (YubiKey)"
 
-#: src/tui.rs:1222
+#: src/tui.rs:1228
 msgid "Type yes to erase the drive."
 msgstr "ドライブを消去するには yes と入力してください。"
 
-#: src/tui.rs:1257
+#: src/tui.rs:1263
 msgid "Type a passphrase."
 msgstr "パスフレーズを入力してください。"
 
-#: src/tui.rs:1277
+#: src/tui.rs:1283
 msgid "The passphrases are not the same."
 msgstr "パスフレーズが一致しません。"
 
-#: src/tui.rs:1492 src/wizard.rs:1337
+#: src/tui.rs:1504 src/wizard.rs:1337
 msgid "Enter a password."
 msgstr "パスワードを入力してください。"
 
-#: src/tui.rs:1513 src/tui.rs:1914
+#: src/tui.rs:1525 src/tui.rs:1935
 msgid "the passwords do not match"
 msgstr "パスワードが一致しません"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1746
+#: src/tui.rs:1758
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "キーボードレイアウト {} を読み込めません。キーボードは変更されません。"
 
-#: src/tui.rs:1952 src/wizard.rs:664
+#: src/tui.rs:1973 src/wizard.rs:664
 msgid "Setting the language"
 msgstr "言語を設定しています"
 
-#: src/tui.rs:2017 src/tui.rs:2019 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2054 src/tui.rs:2057 src/tui.rs:2058
+#: src/tui.rs:2038 src/tui.rs:2040 src/tui.rs:2051 src/tui.rs:2052 src/tui.rs:2075 src/tui.rs:2078 src/tui.rs:2079
 msgid "next"
 msgstr "次へ"
 
-#: src/tui.rs:2017 src/tui.rs:2028 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2032 src/tui.rs:2033 src/tui.rs:2034 src/tui.rs:2035 src/tui.rs:2036 src/tui.rs:2044 src/tui.rs:2055 src/tui.rs:2057 src/tui.rs:2058 src/tui.rs:2059
+#: src/tui.rs:2038 src/tui.rs:2049 src/tui.rs:2051 src/tui.rs:2052 src/tui.rs:2053 src/tui.rs:2054 src/tui.rs:2055 src/tui.rs:2056 src/tui.rs:2057 src/tui.rs:2065 src/tui.rs:2076 src/tui.rs:2078 src/tui.rs:2079 src/tui.rs:2080
 msgid "back"
 msgstr "戻る"
 
-#: src/tui.rs:2017
+#: src/tui.rs:2038
 msgid "quit"
 msgstr "終了"
 
-#: src/tui.rs:2019
+#: src/tui.rs:2040
 msgid "customize"
 msgstr "カスタマイズ"
 
-#: src/tui.rs:2021
+#: src/tui.rs:2042
 msgid "sign in to GitHub"
 msgstr "GitHub にサインイン"
 
-#: src/tui.rs:2028
+#: src/tui.rs:2049
 msgid "try again"
 msgstr "再試行"
 
-#: src/tui.rs:2029
+#: src/tui.rs:2050
 msgid "cancel"
 msgstr "キャンセル"
 
-#: src/tui.rs:2032 src/tui.rs:2033 src/tui.rs:2048
+#: src/tui.rs:2053 src/tui.rs:2054 src/tui.rs:2069
 msgid "finish"
 msgstr "完了"
 
-#: src/tui.rs:2033 src/tui.rs:2034 src/tui.rs:2057 src/tui.rs:2059
+#: src/tui.rs:2054 src/tui.rs:2055 src/tui.rs:2078 src/tui.rs:2080
 msgid "change"
 msgstr "変更"
 
-#: src/tui.rs:2034 src/tui.rs:2035 src/tui.rs:2038 src/tui.rs:2050
+#: src/tui.rs:2055 src/tui.rs:2056 src/tui.rs:2059 src/tui.rs:2071
 msgid "choose"
 msgstr "選ぶ"
 
-#: src/tui.rs:2035 src/tui.rs:2050
+#: src/tui.rs:2056 src/tui.rs:2071
 msgid "select"
 msgstr "選択"
 
-#: src/tui.rs:2036
+#: src/tui.rs:2057
 msgid "save"
 msgstr "保存"
 
-#: src/tui.rs:2039 src/tui.rs:2044
+#: src/tui.rs:2060 src/tui.rs:2065
 msgid "connect"
 msgstr "接続"
 
-#: src/tui.rs:2040
+#: src/tui.rs:2061
 msgid "scan"
 msgstr "スキャン"
 
-#: src/tui.rs:2041 src/tui.rs:2235 src/tui.rs:2656
+#: src/tui.rs:2062 src/tui.rs:2256 src/tui.rs:2681
 msgid "keyboard"
 msgstr "キーボード"
 
-#: src/tui.rs:2042
+#: src/tui.rs:2063
 msgid "skip"
 msgstr "スキップ"
 
-#: src/tui.rs:2045
+#: src/tui.rs:2066
 msgid "text setup"
 msgstr "テキスト設定"
 
-#: src/tui.rs:2046
+#: src/tui.rs:2067
 msgid "restart now"
 msgstr "今すぐ再起動"
 
-#: src/tui.rs:2046
+#: src/tui.rs:2067
 msgid "later"
 msgstr "後で"
 
-#: src/tui.rs:2047
+#: src/tui.rs:2068
 msgid "login"
 msgstr "ログイン"
 
-#: src/tui.rs:2054 src/tui.rs:2059
+#: src/tui.rs:2075 src/tui.rs:2080
 msgid "erase and install"
 msgstr "消去してインストール"
 
-#: src/tui.rs:2054
+#: src/tui.rs:2075
 msgid "erase and copy"
 msgstr "消去してコピー"
 
-#: src/tui.rs:2064
+#: src/tui.rs:2085
 msgid "write the key file to the USB stick"
 msgstr "キーファイルを USB メモリに書き込む"
 
-#: src/tui.rs:2066
+#: src/tui.rs:2087
 msgid "I wrote it down, power off"
 msgstr "書き留めた、電源オフ"
 
-#: src/tui.rs:2070
+#: src/tui.rs:2090
+msgid "install again"
+msgstr "もう一度インストール"
+
+#: src/tui.rs:2091
 msgid "power off"
 msgstr "電源を切る"
 
-#: src/tui.rs:2140
+#: src/tui.rs:2161
 msgid "Welcome to Armbian."
 msgstr "Armbian へようこそ。"
 
-#: src/tui.rs:2144
+#: src/tui.rs:2165
 msgid "@name"
 msgstr "@名前"
 
-#: src/tui.rs:2145
+#: src/tui.rs:2166
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "新しいアカウントを作成 – または @名前 と入力すると GitHub を検索します。"
 
-#: src/tui.rs:2158
+#: src/tui.rs:2179
 msgid "username"
 msgstr "ユーザー名"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2166 src/tui.rs:2299
+#: src/tui.rs:2187 src/tui.rs:2320
 msgid "password for {}"
 msgstr "{} のパスワード"
 
-#: src/tui.rs:2169
+#: src/tui.rs:2190
 msgid "also for root"
 msgstr "root にも適用"
 
-#: src/tui.rs:2173
+#: src/tui.rs:2194
 msgid "repeat the password"
 msgstr "パスワードをもう一度"
 
-#: src/tui.rs:2181
+#: src/tui.rs:2202
 msgid "kernel"
 msgstr "カーネル"
 
-#: src/tui.rs:2183
+#: src/tui.rs:2204
 msgid "installed"
 msgstr "インストール済み"
 
-#: src/tui.rs:2189
+#: src/tui.rs:2210
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "別のカーネルは、インストールしたシステムの初回起動時にインストールされます。"
 
-#: src/tui.rs:2189
+#: src/tui.rs:2210
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "別のカーネルはセットアップ中にインストールされ、次回の再起動で起動します。"
 
-#: src/tui.rs:2224 src/tui.rs:2657
+#: src/tui.rs:2245 src/tui.rs:2682
 msgid "name"
 msgstr "氏名"
 
-#: src/tui.rs:2225 src/tui.rs:2658
+#: src/tui.rs:2246 src/tui.rs:2683
 msgid "local username"
 msgstr "ローカルユーザー名"
 
-#: src/tui.rs:2235 src/tui.rs:2655
+#: src/tui.rs:2256 src/tui.rs:2680
 msgid "time zone"
 msgstr "タイムゾーン"
 
-#: src/tui.rs:2235 src/tui.rs:2654
+#: src/tui.rs:2256 src/tui.rs:2679
 msgid "language"
 msgstr "言語"
 
-#: src/tui.rs:2235 src/tui.rs:2663
+#: src/tui.rs:2256 src/tui.rs:2688
 msgid "desktop"
 msgstr "デスクトップ"
 
-#: src/tui.rs:2248
+#: src/tui.rs:2269
 msgid "Nothing found."
 msgstr "見つかりませんでした。"
 
-#: src/tui.rs:2271
+#: src/tui.rs:2292
 msgid "Wi-Fi network"
 msgstr "Wi-Fi ネットワーク"
 
-#: src/tui.rs:2284 src/tui.rs:2285
+#: src/tui.rs:2305 src/tui.rs:2306
 msgid "open"
 msgstr "オープン"
 
-#: src/tui.rs:2309
+#: src/tui.rs:2330
 msgid "Setup failed"
 msgstr "セットアップに失敗しました"
 
-#: src/tui.rs:2316
+#: src/tui.rs:2337
 msgid "setting up"
 msgstr "セットアップ中"
 
-#: src/tui.rs:2332
+#: src/tui.rs:2353
 msgid "ready"
 msgstr "準備完了"
 
-#: src/tui.rs:2345
+#: src/tui.rs:2366
 msgid "Dry run: nothing changed."
 msgstr "ドライラン: 何も変更していません。"
 
-#: src/tui.rs:2364
+#: src/tui.rs:2389
 msgid "install to another drive?"
 msgstr "別のドライブにインストールしますか?"
 
-#: src/tui.rs:2366
+#: src/tui.rs:2391
 msgid "Choose where this system runs."
 msgstr "このシステムを実行する場所を選んでください。"
 
-#: src/tui.rs:2372
+#: src/tui.rs:2397
 msgid "try without installing"
 msgstr "インストールせずに試す"
 
-#: src/tui.rs:2373
+#: src/tui.rs:2398
 msgid "keep running from this media"
 msgstr "このメディアから引き続き実行"
 
-#: src/tui.rs:2374
+#: src/tui.rs:2399
 msgid "install to"
 msgstr "インストール先"
 
-#: src/tui.rs:2375
+#: src/tui.rs:2400
 msgid "copy to"
 msgstr "コピー先"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2401
+#: src/tui.rs:2426
 msgid "All partitions and all data on {} are lost."
 msgstr "{} のすべてのパーティションとデータが失われます。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2407
+#: src/tui.rs:2432
 msgid "The install makes new partitions with a {} file system. The next step offers encryption."
 msgstr "インストールは {} ファイルシステムの新しいパーティションを作成します。次の手順で暗号化を選べます。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2409
+#: src/tui.rs:2434
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "インストールでは {} ファイルシステムの新しいパーティションを作成します。暗号化や別のファイルシステムには armbian-install を使ってください。"
 
-#: src/tui.rs:2412
+#: src/tui.rs:2437
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "コピーはこのシステムそのままです。独自のパーティション、暗号化、ファイルシステムを使う場合は、このメディアから引き続き実行し、後で armbian-install を使ってください。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2416
+#: src/tui.rs:2441
 msgid "type yes to erase {}"
 msgstr "{} を消去するには yes と入力"
 
-#: src/tui.rs:2424
+#: src/tui.rs:2449
 msgid "encryption"
 msgstr "暗号化"
 
-#: src/tui.rs:2430
+#: src/tui.rs:2455
 msgid "Anyone with the disk can read Armbian."
 msgstr "ディスクを持つ人は誰でも Armbian を読み取れます。"
 
-#: src/tui.rs:2431 src/tui.rs:2444
+#: src/tui.rs:2456 src/tui.rs:2469
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "起動するたびにパスフレーズで Armbian のロックを解除します。"
 
-#: src/tui.rs:2432
+#: src/tui.rs:2457
 msgid "Touch the key at each start. A recovery key unlocks without it."
 msgstr "起動のたびにキーにタッチします。キーがなくても回復キーでロックを解除できます。"
 
-#: src/tui.rs:2437
+#: src/tui.rs:2462
 msgid "confirm passphrase"
 msgstr "パスフレーズの確認"
 
-#: src/tui.rs:2448
+#: src/tui.rs:2473
 msgid "also log in with a touch?"
 msgstr "タッチでもログインしますか?"
 
-#: src/tui.rs:2450 src/tui.rs:2670
+#: src/tui.rs:2475 src/tui.rs:2695
 msgid "yes"
 msgstr "はい"
 
-#: src/tui.rs:2450 src/tui.rs:2670
+#: src/tui.rs:2475 src/tui.rs:2695
 msgid "no"
 msgstr "いいえ"
 
-#: src/tui.rs:2452
+#: src/tui.rs:2477
 msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
 msgstr "ログイン、ロック画面、sudo: パスワードを空のまま Enter を押し、キーにタッチします。"
 
-#: src/tui.rs:2457
+#: src/tui.rs:2482
 msgid "install complete"
 msgstr "インストール完了"
 
-#: src/tui.rs:2458
+#: src/tui.rs:2483
 msgid "copy complete"
 msgstr "コピー完了"
 
-#: src/tui.rs:2459
+#: src/tui.rs:2484
 msgid "preparing the install"
 msgstr "インストールを準備しています"
 
-#: src/tui.rs:2460
+#: src/tui.rs:2485
 msgid "preparing the copy"
 msgstr "コピーを準備しています"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2461
+#: src/tui.rs:2486
 msgid "installing to {}"
 msgstr "{} にインストールしています"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2462
+#: src/tui.rs:2487
 msgid "copying to {}"
 msgstr "{} にコピー中"
 
-#: src/tui.rs:2482
+#: src/tui.rs:2507
 msgid "Touch the security key when it blinks. Do not power off."
 msgstr "セキュリティキーが点滅したらタッチしてください。電源を切らないでください。"
 
-#: src/tui.rs:2484
+#: src/tui.rs:2509
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "ドライブを確認し、開いているファイルを保存しています。電源を切らないでください。"
 
-#: src/tui.rs:2486
+#: src/tui.rs:2511
 msgid "Do not power off."
 msgstr "電源を切らないでください。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2488
+#: src/tui.rs:2513
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "インストールにかかった時間: {} 秒。電源を切り、インストールメディアを取り外してから、コンピューターを再起動してください。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2488
+#: src/tui.rs:2513
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "コピーにかかった時間: {} 秒。電源を切り、インストールメディアを取り外してから、コンピューターを再起動してください。"
 
-#: src/tui.rs:2495
+#: src/tui.rs:2520
 msgid "The recovery key is missing. Without the security key, Armbian does not start. Install again."
 msgstr "回復キーがありません。セキュリティキーがないと Armbian は起動しません。もう一度インストールしてください。"
 
-#: src/tui.rs:2501
+#: src/tui.rs:2526
 msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
 msgstr "回復キー。書き留めて安全に保管してください。セキュリティキーなしで Armbian のロックを解除できます。再表示されません。"
 
-#: src/tui.rs:2509
+#: src/tui.rs:2534
 msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
 msgstr "任意: FAT または exFAT の USB メモリを挿してください。回復キーファイルを保存できます。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2511 src/tui.rs:2517
+#: src/tui.rs:2536 src/tui.rs:2542
 msgid "Write the recovery key file to {}"
 msgstr "回復キーファイルを {} に書き込む"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2533
+#: src/tui.rs:2558
 msgid "sign in to GitHub as {}"
 msgstr "{} として GitHub にサインイン"
 
-#: src/tui.rs:2542
+#: src/tui.rs:2567
 msgid "Asking GitHub for a code"
 msgstr "GitHub にコードを要求しています"
 
-#: src/tui.rs:2549
+#: src/tui.rs:2574
 msgid "On a phone or a computer, open"
 msgstr "スマートフォンまたはパソコンで"
 
-#: src/tui.rs:2551
+#: src/tui.rs:2576
 msgid "and enter the code"
 msgstr "を開き、コードを入力します"
 
-#: src/tui.rs:2555
+#: src/tui.rs:2580
 msgid "Waiting for GitHub"
 msgstr "GitHub を待っています"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2621
+#: src/tui.rs:2646
 msgid "signed in to GitHub as {} · user {}"
 msgstr "{} として GitHub にサインイン済み · ユーザー {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2629
+#: src/tui.rs:2654
 msgid "found on {} · user {}"
 msgstr "{} で見つかりました · ユーザー {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2640
+#: src/tui.rs:2665
 msgid "enter looks up the account on {}"
 msgstr "enter で {} のアカウントを検索"
 
-#: src/tui.rs:2645
+#: src/tui.rs:2670
 msgid "only lowercase letters, digits, - and _"
 msgstr "小文字、数字、- と _ のみ"
 
-#: src/tui.rs:2648
+#: src/tui.rs:2673
 msgid "e.g. linus · @torvalds"
 msgstr "例: linus · @torvalds"
 
-#: src/tui.rs:2653
+#: src/tui.rs:2678
 msgid "shell"
 msgstr "シェル"
 
-#: src/tui.rs:2659
+#: src/tui.rs:2684
 msgid "SSH keys"
 msgstr "SSH 鍵"
 
-#: src/tui.rs:2660
+#: src/tui.rs:2685
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2661
+#: src/tui.rs:2686
 msgid "disable root SSH password"
 msgstr "root の SSH パスワードを無効化"
 
-#: src/tui.rs:2662
+#: src/tui.rs:2687
 msgid "push from this device"
 msgstr "このデバイスから push"
 
-#: src/tui.rs:2664
+#: src/tui.rs:2689
 msgid "packages"
 msgstr "パッケージ"
 
-#: src/tui.rs:2692
+#: src/tui.rs:2717
 msgid "The terminal is too small: 60x16 or more."
 msgstr "端末が小さすぎます: 60x16 以上が必要です。"
 

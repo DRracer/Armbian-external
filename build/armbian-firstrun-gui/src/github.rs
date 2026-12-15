@@ -231,7 +231,8 @@ fn cmd_out(cmd: &str, args: &[&str]) -> String {
 /// (id_ed25519_sk) is the login key: a push needs a touch. Commits stay signed without one.
 /// `touch`: true while ssh-keygen waits for the touch, then false.
 /// `user`: the Linux username, for the key comment.
-pub fn prepare(s: &SignedIn, user: &str, push: bool, mut touch: impl FnMut(bool)) -> Result<(), String> {
+/// Ok(Some(text)): a note for the user, the push key is not on the security key.
+pub fn prepare(s: &SignedIn, user: &str, push: bool, mut touch: impl FnMut(bool)) -> Result<Option<String>, String> {
     let dir = BUNDLE;
     let _ = fs::remove_dir_all(dir);
     fs::DirBuilder::new().mode(0o700).create(dir).map_err(|e| format!("{dir}: {e}"))?;
@@ -251,6 +252,8 @@ pub fn prepare(s: &SignedIn, user: &str, push: bool, mut touch: impl FnMut(bool)
     let body = serde_json::json!({ "title": title, "key": public }).to_string();
     // The login key on the security key. No touch or another failure: the file key logs in.
     let mut login_body = body.clone();
+    let mut login_title = title.clone();
+    let mut note = None;
     if push && crate::clone::key_present() {
         let sk = format!("{dir}/id_ed25519_sk");
         touch(true);
@@ -263,10 +266,14 @@ pub fn prepare(s: &SignedIn, user: &str, push: bool, mut touch: impl FnMut(bool)
             .is_ok_and(|s| s.success());
         touch(false);
         match fs::read_to_string(format!("{sk}.pub")) {
-            Ok(p) if ok => login_body = serde_json::json!({ "title": sk_title(&title), "key": p.trim() }).to_string(),
+            Ok(p) if ok => {
+                login_title = sk_title(&title);
+                login_body = serde_json::json!({ "title": login_title, "key": p.trim() }).to_string();
+            }
             _ => {
                 let _ = fs::remove_file(&sk);
                 let _ = fs::remove_file(format!("{sk}.pub"));
+                note = Some(tr("The security key made no push key. Push uses the key of this device, without a touch."));
             }
         }
     }
@@ -304,11 +311,11 @@ pub fn prepare(s: &SignedIn, user: &str, push: bool, mut touch: impl FnMut(bool)
                 fill(&tr("GitHub did not add the SSH key (HTTP {}): {}"), &[&code.to_string(), &msg])
             } else {
                 // The login key is on the account already: name it, so the user can remove it.
-                fill(&tr("GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}. Remove the key in the GitHub settings."), &[&title, &code.to_string(), &msg])
+                fill(&tr("GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}. Remove the key in the GitHub settings."), &[&login_title, &code.to_string(), &msg])
             });
         }
     }
-    Ok(())
+    Ok(note)
 }
 
 #[cfg(test)]

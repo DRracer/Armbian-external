@@ -1690,7 +1690,7 @@ export component AppWindow inherits Window {
     property <length> logo-size: (self.dense ? 30 : 40) * self.px;
     property <bool> with-log: self.page == 4 && (self.failed || self.dry-run || self.warned);
     property <string> apply-title: self.failed ? @tr("Setup failed") : self.warned ? @tr("Setup complete") : self.dry-run ? @tr("Dry run complete") : @tr("Applying settings");
-    property <string> apply-status: self.failed ? @tr("The text setup asks the same questions on this screen.") : self.warned ? @tr("The GitHub setup was skipped. Press Enter to close.") : self.dry-run ? @tr("Press Enter to close.") : "";
+    property <string> apply-status: self.failed ? @tr("The text setup asks the same questions on this screen.") : self.warned ? @tr("Read the notes below. Then press Enter to close.") : self.dry-run ? @tr("Press Enter to close.") : "";
     // Which region list shows: 0 time zone, 1 language, 2 keyboard. Set before change-region().
     in-out property <int> region-tab: 0;
     // The Customize page shows: the region lists and the desktop page return to it.
@@ -3319,7 +3319,7 @@ export component AppWindow inherits Window {
                             root.install-sure = !root.install-sure;
                             return accept;
                         }
-                        if root.install-state == 1 && event.text == Key.Escape {
+                        if (root.install-state == 1 || (root.install-state == 3 && root.install-recovery-missing)) && event.text == Key.Escape {
                             root.install-back();
                             return accept;
                         }
@@ -3684,13 +3684,13 @@ export component AppWindow inherits Window {
                             }
                         }
 
-                        if root.install-state == 1: PillButton {
+                        if root.install-state == 1 || (root.install-state == 3 && root.install-recovery-missing): PillButton {
                             reveal(y, h) => {
                                 root.reveal(y, h);
                             }
                             px: root.px;
                             wide: true;
-                            text: @tr("Back");
+                            text: root.install-state == 3 ? @tr("Install again") : @tr("Back");
                             clicked => {
                                 root.install-back();
                             }

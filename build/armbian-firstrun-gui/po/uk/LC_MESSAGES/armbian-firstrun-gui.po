@@ -88,8 +88,8 @@ msgstr "Текстове налаштування поставить ті сам
 
 #: ui/app.slint:1693
 msgctxt "AppWindow"
-msgid "The GitHub setup was skipped. Press Enter to close."
-msgstr "Налаштування GitHub пропущено. Натисни Enter, щоб закрити."
+msgid "Read the notes below. Then press Enter to close."
+msgstr "Прочитайте примітки нижче. Потім натисніть Enter, щоб закрити."
 
 #: ui/app.slint:1693
 msgctxt "AppWindow"
@@ -815,6 +815,11 @@ msgstr "Вимкнути"
 
 #: ui/app.slint:3693
 msgctxt "AppWindow"
+msgid "Install again"
+msgstr "Встановити знову"
+
+#: ui/app.slint:3693
+msgctxt "AppWindow"
 msgid "Back"
 msgstr "Назад"
 
@@ -933,22 +938,26 @@ msgstr "GitHub не видав код (HTTP {})."
 msgid "GitHub did not give the account (HTTP {})."
 msgstr "GitHub не видав обліковий запис (HTTP {})."
 
-#: src/github.rs:247
+#: src/github.rs:248
 msgid "Cannot make an SSH key (ssh-keygen)."
 msgstr "Не вдалося створити SSH-ключ (ssh-keygen)."
 
+#: src/github.rs:276
+msgid "The security key made no push key. Push uses the key of this device, without a touch."
+msgstr "Ключ безпеки не створив ключ для push. Push використовує ключ цього пристрою, без дотику."
+
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:278
+#: src/github.rs:285
 msgid "GitHub did not give its SSH host keys (HTTP {})."
 msgstr "GitHub не видав свої SSH-ключі хоста (HTTP {})."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:304
+#: src/github.rs:311
 msgid "GitHub did not add the SSH key (HTTP {}): {}"
 msgstr "GitHub не додав SSH-ключ (HTTP {}): {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:307
+#: src/github.rs:314
 msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}. Remove the key in the GitHub settings."
 msgstr "GitHub додав ключ \"{}\" для входу, але не для підпису (HTTP {}): {}. Видали ключ у налаштуваннях GitHub."
 
@@ -957,100 +966,100 @@ msgstr "GitHub додав ключ \"{}\" для входу, але не для 
 msgid "Signed in as {}. Commits use {}."
 msgstr "Вхід виконано як {}. Коміти використовують {}."
 
-#: src/main.rs:327 src/wizard.rs:656
+#: src/main.rs:329 src/wizard.rs:656
 msgid "Touch the security key: it makes the GitHub push key."
 msgstr "Торкніться ключа безпеки: він створює ключ для push на GitHub."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:335 src/tui.rs:1826 src/tui.rs:1958
+#: src/main.rs:339 src/tui.rs:1846 src/tui.rs:1979
 msgid "GitHub setup skipped: {}"
 msgstr "Налаштування GitHub пропущено: {}"
 
-#: src/main.rs:360 src/tui.rs:2349
+#: src/main.rs:368 src/tui.rs:2370
 msgid "The new kernel starts after a restart."
 msgstr "Нове ядро запуститься після перезавантаження."
 
-#: src/main.rs:419 src/tui.rs:1074
+#: src/main.rs:427 src/tui.rs:1080
 msgid "Changes are lost at power-off."
 msgstr "Зміни втрачаються після вимкнення."
 
-#: src/main.rs:482
+#: src/main.rs:490
 msgid "as is"
 msgstr "як є"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:546
+#: src/main.rs:554
 msgid "The desktop choice cannot be saved: {}"
 msgstr "Не вдається зберегти вибір робочого столу: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:555 src/tui.rs:1147
+#: src/main.rs:563 src/tui.rs:1153
 msgid "The kernel choice cannot be saved: {}"
 msgstr "Не вдається зберегти вибір ядра: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:606
+#: src/main.rs:614
 msgid "The install failed: {}"
 msgstr "Помилка встановлення: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:606 src/tui.rs:1105
+#: src/main.rs:614 src/tui.rs:1111
 msgid "The copy failed: {}"
 msgstr "Помилка копіювання: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:634
+#: src/main.rs:642
 msgid "Cannot save the answers: {}"
 msgstr "Не вдалося зберегти відповіді: {}"
 
-#: src/main.rs:685 src/tui.rs:917
+#: src/main.rs:693 src/tui.rs:922
 msgid "Searching for networks"
 msgstr "Пошук мереж"
 
-#: src/main.rs:715 src/tui.rs:946
+#: src/main.rs:723 src/tui.rs:951
 msgid "No networks found."
 msgstr "Мережі не знайдено."
 
-#: src/main.rs:1432 src/tui.rs:1715
+#: src/main.rs:1440 src/tui.rs:1727
 msgid "Enter the password of the network."
 msgstr "Введіть пароль мережі."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1437 src/tui.rs:1720 src/tui.rs:1945
+#: src/main.rs:1445 src/tui.rs:1732 src/tui.rs:1966
 msgid "Connecting to {}"
 msgstr "Підключення до {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1529 src/tui.rs:1783
+#: src/main.rs:1537 src/tui.rs:1795
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Не виконується під час пробного запуску: додавання SSH-ключа цього пристрою до облікового запису GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1532 src/tui.rs:1780
+#: src/main.rs:1540 src/tui.rs:1792
 msgid "Dry run. Written to {}:"
 msgstr "Пробний запуск. Записано в {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1533 src/main.rs:1537 src/tui.rs:1787 src/tui.rs:1798 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1541 src/main.rs:1545 src/tui.rs:1799 src/tui.rs:1810 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Не вдалося записати {}: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1594 src/tui.rs:1299
+#: src/main.rs:1602 src/tui.rs:1305
 msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
 msgstr "На {} записано файл ключа відновлення. З цим накопичувачем Armbian запускається без ключа безпеки."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1598 src/tui.rs:1301
+#: src/main.rs:1606 src/tui.rs:1307
 msgid "The recovery key file was not written: {}"
 msgstr "Файл ключа відновлення не записано: {}"
 
-#: src/main.rs:1696 src/tui.rs:2128
+#: src/main.rs:1710 src/tui.rs:2149
 msgid "Checking the network"
 msgstr "Перевірка мережі"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2627
+#: src/tui.rs:2652
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} ключ з {} · користувач {}"
@@ -1058,462 +1067,466 @@ msgstr[1] "{n} ключі з {} · користувач {}"
 msgstr[2] "{n} ключів з {} · користувач {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:531
+#: src/tui.rs:536
 msgid "The setup continues on {}."
 msgstr "Налаштування продовжується на {}."
 
-#: src/tui.rs:1127
+#: src/tui.rs:1133
 msgid "no encryption"
 msgstr "без шифрування"
 
-#: src/tui.rs:1127 src/tui.rs:2437
+#: src/tui.rs:1133 src/tui.rs:2462
 msgid "passphrase"
 msgstr "пароль"
 
-#: src/tui.rs:1130
+#: src/tui.rs:1136
 msgid "FIDO security key (YubiKey)"
 msgstr "ключ безпеки FIDO (YubiKey)"
 
-#: src/tui.rs:1222
+#: src/tui.rs:1228
 msgid "Type yes to erase the drive."
 msgstr "Введіть yes, щоб стерти диск."
 
-#: src/tui.rs:1257
+#: src/tui.rs:1263
 msgid "Type a passphrase."
 msgstr "Введіть пароль."
 
-#: src/tui.rs:1277
+#: src/tui.rs:1283
 msgid "The passphrases are not the same."
 msgstr "Парольні фрази не збігаються."
 
-#: src/tui.rs:1492 src/wizard.rs:1337
+#: src/tui.rs:1504 src/wizard.rs:1337
 msgid "Enter a password."
 msgstr "Введіть пароль."
 
-#: src/tui.rs:1513 src/tui.rs:1914
+#: src/tui.rs:1525 src/tui.rs:1935
 msgid "the passwords do not match"
 msgstr "паролі не збігаються"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1746
+#: src/tui.rs:1758
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Не вдалося завантажити розкладку {}. Розкладка не зміниться."
 
-#: src/tui.rs:1952 src/wizard.rs:664
+#: src/tui.rs:1973 src/wizard.rs:664
 msgid "Setting the language"
 msgstr "Налаштування мови"
 
-#: src/tui.rs:2017 src/tui.rs:2019 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2054 src/tui.rs:2057 src/tui.rs:2058
+#: src/tui.rs:2038 src/tui.rs:2040 src/tui.rs:2051 src/tui.rs:2052 src/tui.rs:2075 src/tui.rs:2078 src/tui.rs:2079
 msgid "next"
 msgstr "далі"
 
-#: src/tui.rs:2017 src/tui.rs:2028 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2032 src/tui.rs:2033 src/tui.rs:2034 src/tui.rs:2035 src/tui.rs:2036 src/tui.rs:2044 src/tui.rs:2055 src/tui.rs:2057 src/tui.rs:2058 src/tui.rs:2059
+#: src/tui.rs:2038 src/tui.rs:2049 src/tui.rs:2051 src/tui.rs:2052 src/tui.rs:2053 src/tui.rs:2054 src/tui.rs:2055 src/tui.rs:2056 src/tui.rs:2057 src/tui.rs:2065 src/tui.rs:2076 src/tui.rs:2078 src/tui.rs:2079 src/tui.rs:2080
 msgid "back"
 msgstr "назад"
 
-#: src/tui.rs:2017
+#: src/tui.rs:2038
 msgid "quit"
 msgstr "вихід"
 
-#: src/tui.rs:2019
+#: src/tui.rs:2040
 msgid "customize"
 msgstr "налаштувати"
 
-#: src/tui.rs:2021
+#: src/tui.rs:2042
 msgid "sign in to GitHub"
 msgstr "увійти в GitHub"
 
-#: src/tui.rs:2028
+#: src/tui.rs:2049
 msgid "try again"
 msgstr "спробувати ще раз"
 
-#: src/tui.rs:2029
+#: src/tui.rs:2050
 msgid "cancel"
 msgstr "скасувати"
 
-#: src/tui.rs:2032 src/tui.rs:2033 src/tui.rs:2048
+#: src/tui.rs:2053 src/tui.rs:2054 src/tui.rs:2069
 msgid "finish"
 msgstr "завершити"
 
-#: src/tui.rs:2033 src/tui.rs:2034 src/tui.rs:2057 src/tui.rs:2059
+#: src/tui.rs:2054 src/tui.rs:2055 src/tui.rs:2078 src/tui.rs:2080
 msgid "change"
 msgstr "змінити"
 
-#: src/tui.rs:2034 src/tui.rs:2035 src/tui.rs:2038 src/tui.rs:2050
+#: src/tui.rs:2055 src/tui.rs:2056 src/tui.rs:2059 src/tui.rs:2071
 msgid "choose"
 msgstr "вибрати"
 
-#: src/tui.rs:2035 src/tui.rs:2050
+#: src/tui.rs:2056 src/tui.rs:2071
 msgid "select"
 msgstr "позначити"
 
-#: src/tui.rs:2036
+#: src/tui.rs:2057
 msgid "save"
 msgstr "зберегти"
 
-#: src/tui.rs:2039 src/tui.rs:2044
+#: src/tui.rs:2060 src/tui.rs:2065
 msgid "connect"
 msgstr "підключити"
 
-#: src/tui.rs:2040
+#: src/tui.rs:2061
 msgid "scan"
 msgstr "пошук"
 
-#: src/tui.rs:2041 src/tui.rs:2235 src/tui.rs:2656
+#: src/tui.rs:2062 src/tui.rs:2256 src/tui.rs:2681
 msgid "keyboard"
 msgstr "клавіатура"
 
-#: src/tui.rs:2042
+#: src/tui.rs:2063
 msgid "skip"
 msgstr "пропустити"
 
-#: src/tui.rs:2045
+#: src/tui.rs:2066
 msgid "text setup"
 msgstr "текстовий режим"
 
-#: src/tui.rs:2046
+#: src/tui.rs:2067
 msgid "restart now"
 msgstr "перезавантажити зараз"
 
-#: src/tui.rs:2046
+#: src/tui.rs:2067
 msgid "later"
 msgstr "пізніше"
 
-#: src/tui.rs:2047
+#: src/tui.rs:2068
 msgid "login"
 msgstr "вхід"
 
-#: src/tui.rs:2054 src/tui.rs:2059
+#: src/tui.rs:2075 src/tui.rs:2080
 msgid "erase and install"
 msgstr "стерти й встановити"
 
-#: src/tui.rs:2054
+#: src/tui.rs:2075
 msgid "erase and copy"
 msgstr "стерти й скопіювати"
 
-#: src/tui.rs:2064
+#: src/tui.rs:2085
 msgid "write the key file to the USB stick"
 msgstr "записати файл ключа на USB-накопичувач"
 
-#: src/tui.rs:2066
+#: src/tui.rs:2087
 msgid "I wrote it down, power off"
 msgstr "записав, вимкнути"
 
-#: src/tui.rs:2070
+#: src/tui.rs:2090
+msgid "install again"
+msgstr "встановити знову"
+
+#: src/tui.rs:2091
 msgid "power off"
 msgstr "вимкнути"
 
-#: src/tui.rs:2140
+#: src/tui.rs:2161
 msgid "Welcome to Armbian."
 msgstr "Ласкаво просимо до Armbian."
 
-#: src/tui.rs:2144
+#: src/tui.rs:2165
 msgid "@name"
 msgstr "@ім'я"
 
-#: src/tui.rs:2145
+#: src/tui.rs:2166
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Створи новий обліковий запис – або введи @ім'я, і я знайду твій GitHub."
 
-#: src/tui.rs:2158
+#: src/tui.rs:2179
 msgid "username"
 msgstr "ім'я користувача"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2166 src/tui.rs:2299
+#: src/tui.rs:2187 src/tui.rs:2320
 msgid "password for {}"
 msgstr "пароль для {}"
 
-#: src/tui.rs:2169
+#: src/tui.rs:2190
 msgid "also for root"
 msgstr "також для root"
 
-#: src/tui.rs:2173
+#: src/tui.rs:2194
 msgid "repeat the password"
 msgstr "повтори пароль"
 
-#: src/tui.rs:2181
+#: src/tui.rs:2202
 msgid "kernel"
 msgstr "ядро"
 
-#: src/tui.rs:2183
+#: src/tui.rs:2204
 msgid "installed"
 msgstr "встановлено"
 
-#: src/tui.rs:2189
+#: src/tui.rs:2210
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "Інше ядро встановлюється під час першого запуску встановленої системи."
 
-#: src/tui.rs:2189
+#: src/tui.rs:2210
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "Інше ядро встановлюється під час налаштування та запускається під час наступного перезавантаження."
 
-#: src/tui.rs:2224 src/tui.rs:2657
+#: src/tui.rs:2245 src/tui.rs:2682
 msgid "name"
 msgstr "повне ім'я"
 
-#: src/tui.rs:2225 src/tui.rs:2658
+#: src/tui.rs:2246 src/tui.rs:2683
 msgid "local username"
 msgstr "локальне ім'я користувача"
 
-#: src/tui.rs:2235 src/tui.rs:2655
+#: src/tui.rs:2256 src/tui.rs:2680
 msgid "time zone"
 msgstr "часовий пояс"
 
-#: src/tui.rs:2235 src/tui.rs:2654
+#: src/tui.rs:2256 src/tui.rs:2679
 msgid "language"
 msgstr "мова"
 
-#: src/tui.rs:2235 src/tui.rs:2663
+#: src/tui.rs:2256 src/tui.rs:2688
 msgid "desktop"
 msgstr "робочий стіл"
 
-#: src/tui.rs:2248
+#: src/tui.rs:2269
 msgid "Nothing found."
 msgstr "Нічого не знайдено."
 
-#: src/tui.rs:2271
+#: src/tui.rs:2292
 msgid "Wi-Fi network"
 msgstr "мережа Wi-Fi"
 
-#: src/tui.rs:2284 src/tui.rs:2285
+#: src/tui.rs:2305 src/tui.rs:2306
 msgid "open"
 msgstr "відкрита"
 
-#: src/tui.rs:2309
+#: src/tui.rs:2330
 msgid "Setup failed"
 msgstr "Помилка налаштування"
 
-#: src/tui.rs:2316
+#: src/tui.rs:2337
 msgid "setting up"
 msgstr "налаштування"
 
-#: src/tui.rs:2332
+#: src/tui.rs:2353
 msgid "ready"
 msgstr "готово"
 
-#: src/tui.rs:2345
+#: src/tui.rs:2366
 msgid "Dry run: nothing changed."
 msgstr "Пробний запуск: нічого не змінено."
 
-#: src/tui.rs:2364
+#: src/tui.rs:2389
 msgid "install to another drive?"
 msgstr "встановити на інший диск?"
 
-#: src/tui.rs:2366
+#: src/tui.rs:2391
 msgid "Choose where this system runs."
 msgstr "Виберіть, звідки працюватиме система."
 
-#: src/tui.rs:2372
+#: src/tui.rs:2397
 msgid "try without installing"
 msgstr "спробувати без встановлення"
 
-#: src/tui.rs:2373
+#: src/tui.rs:2398
 msgid "keep running from this media"
 msgstr "залишитися на цьому носії"
 
-#: src/tui.rs:2374
+#: src/tui.rs:2399
 msgid "install to"
 msgstr "встановити на"
 
-#: src/tui.rs:2375
+#: src/tui.rs:2400
 msgid "copy to"
 msgstr "скопіювати на"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2401
+#: src/tui.rs:2426
 msgid "All partitions and all data on {} are lost."
 msgstr "Усі розділи й усі дані на {} буде втрачено."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2407
+#: src/tui.rs:2432
 msgid "The install makes new partitions with a {} file system. The next step offers encryption."
 msgstr "Встановлення створює нові розділи з файловою системою {}. Наступний крок запропонує шифрування."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2409
+#: src/tui.rs:2434
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Встановлення створює нові розділи з файловою системою {}. Для шифрування чи іншої файлової системи використовуйте armbian-install."
 
-#: src/tui.rs:2412
+#: src/tui.rs:2437
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Копія — це система в поточному вигляді. Для власних розділів, шифрування чи файлової системи продовжуйте працювати з цього носія і пізніше запустіть armbian-install."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2416
+#: src/tui.rs:2441
 msgid "type yes to erase {}"
 msgstr "введіть yes, щоб стерти {}"
 
-#: src/tui.rs:2424
+#: src/tui.rs:2449
 msgid "encryption"
 msgstr "шифрування"
 
-#: src/tui.rs:2430
+#: src/tui.rs:2455
 msgid "Anyone with the disk can read Armbian."
 msgstr "Будь-хто з диском може прочитати Armbian."
 
-#: src/tui.rs:2431 src/tui.rs:2444
+#: src/tui.rs:2456 src/tui.rs:2469
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "Парольна фраза розблоковує Armbian під час кожного запуску."
 
-#: src/tui.rs:2432
+#: src/tui.rs:2457
 msgid "Touch the key at each start. A recovery key unlocks without it."
 msgstr "Торкайтеся ключа під час кожного запуску. Ключ відновлення розблоковує без нього."
 
-#: src/tui.rs:2437
+#: src/tui.rs:2462
 msgid "confirm passphrase"
 msgstr "підтвердіть пароль"
 
-#: src/tui.rs:2448
+#: src/tui.rs:2473
 msgid "also log in with a touch?"
 msgstr "входити також дотиком?"
 
-#: src/tui.rs:2450 src/tui.rs:2670
+#: src/tui.rs:2475 src/tui.rs:2695
 msgid "yes"
 msgstr "так"
 
-#: src/tui.rs:2450 src/tui.rs:2670
+#: src/tui.rs:2475 src/tui.rs:2695
 msgid "no"
 msgstr "ні"
 
-#: src/tui.rs:2452
+#: src/tui.rs:2477
 msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
 msgstr "Вхід, екран блокування та sudo: за порожнього пароля натисніть Enter, потім торкніться ключа."
 
-#: src/tui.rs:2457
+#: src/tui.rs:2482
 msgid "install complete"
 msgstr "встановлення завершено"
 
-#: src/tui.rs:2458
+#: src/tui.rs:2483
 msgid "copy complete"
 msgstr "копіювання завершено"
 
-#: src/tui.rs:2459
+#: src/tui.rs:2484
 msgid "preparing the install"
 msgstr "підготовка встановлення"
 
-#: src/tui.rs:2460
+#: src/tui.rs:2485
 msgid "preparing the copy"
 msgstr "підготовка копії"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2461
+#: src/tui.rs:2486
 msgid "installing to {}"
 msgstr "встановлення на {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2462
+#: src/tui.rs:2487
 msgid "copying to {}"
 msgstr "копіювання на {}"
 
-#: src/tui.rs:2482
+#: src/tui.rs:2507
 msgid "Touch the security key when it blinks. Do not power off."
 msgstr "Торкніться ключа безпеки, коли він заблимає. Не вимикайте комп'ютер."
 
-#: src/tui.rs:2484
+#: src/tui.rs:2509
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Перевірка дисків і збереження відкритих файлів. Не вимикайте комп’ютер."
 
-#: src/tui.rs:2486
+#: src/tui.rs:2511
 msgid "Do not power off."
 msgstr "Не вимикайте комп’ютер."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2488
+#: src/tui.rs:2513
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Встановлення тривало {} с. Вимкніть комп’ютер, вийміть інсталяційний носій, потім знову увімкніть комп’ютер."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2488
+#: src/tui.rs:2513
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Копіювання тривало {} с. Вимкніть комп’ютер, вийміть інсталяційний носій, потім знову увімкніть комп’ютер."
 
-#: src/tui.rs:2495
+#: src/tui.rs:2520
 msgid "The recovery key is missing. Without the security key, Armbian does not start. Install again."
 msgstr "Ключ відновлення відсутній. Без ключа безпеки Armbian не запуститься. Встановіть знову."
 
-#: src/tui.rs:2501
+#: src/tui.rs:2526
 msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
 msgstr "Ключ відновлення. Запишіть його та зберігайте в надійному місці: він розблоковує Armbian без ключа безпеки. Його більше не буде показано."
 
-#: src/tui.rs:2509
+#: src/tui.rs:2534
 msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
 msgstr "Необов'язково: вставте USB-накопичувач з FAT або exFAT. На ньому можна зберігати файл ключа відновлення."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2511 src/tui.rs:2517
+#: src/tui.rs:2536 src/tui.rs:2542
 msgid "Write the recovery key file to {}"
 msgstr "Записати файл ключа відновлення на {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2533
+#: src/tui.rs:2558
 msgid "sign in to GitHub as {}"
 msgstr "вхід у GitHub як {}"
 
-#: src/tui.rs:2542
+#: src/tui.rs:2567
 msgid "Asking GitHub for a code"
 msgstr "Запитую код у GitHub"
 
-#: src/tui.rs:2549
+#: src/tui.rs:2574
 msgid "On a phone or a computer, open"
 msgstr "На телефоні або комп'ютері відкрий"
 
-#: src/tui.rs:2551
+#: src/tui.rs:2576
 msgid "and enter the code"
 msgstr "і введи код"
 
-#: src/tui.rs:2555
+#: src/tui.rs:2580
 msgid "Waiting for GitHub"
 msgstr "Чекаю на GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2621
+#: src/tui.rs:2646
 msgid "signed in to GitHub as {} · user {}"
 msgstr "вхід у GitHub як {} · користувач {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2629
+#: src/tui.rs:2654
 msgid "found on {} · user {}"
 msgstr "знайдено на {} · користувач {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2640
+#: src/tui.rs:2665
 msgid "enter looks up the account on {}"
 msgstr "enter шукає обліковий запис на {}"
 
-#: src/tui.rs:2645
+#: src/tui.rs:2670
 msgid "only lowercase letters, digits, - and _"
 msgstr "лише малі літери, цифри, - і _"
 
-#: src/tui.rs:2648
+#: src/tui.rs:2673
 msgid "e.g. linus · @torvalds"
 msgstr "напр. linus · @torvalds"
 
-#: src/tui.rs:2653
+#: src/tui.rs:2678
 msgid "shell"
 msgstr "оболонка"
 
-#: src/tui.rs:2659
+#: src/tui.rs:2684
 msgid "SSH keys"
 msgstr "ключі SSH"
 
-#: src/tui.rs:2660
+#: src/tui.rs:2685
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2661
+#: src/tui.rs:2686
 msgid "disable root SSH password"
 msgstr "заборонити пароль root через SSH"
 
-#: src/tui.rs:2662
+#: src/tui.rs:2687
 msgid "push from this device"
 msgstr "push із цього пристрою"
 
-#: src/tui.rs:2664
+#: src/tui.rs:2689
 msgid "packages"
 msgstr "пакети"
 
-#: src/tui.rs:2692
+#: src/tui.rs:2717
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Термінал замалий: потрібно 60x16 або більше."
 

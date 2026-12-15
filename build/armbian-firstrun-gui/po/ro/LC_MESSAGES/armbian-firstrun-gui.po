@@ -88,8 +88,8 @@ msgstr "Configurarea text pune aceleași întrebări pe acest ecran."
 
 #: ui/app.slint:1693
 msgctxt "AppWindow"
-msgid "The GitHub setup was skipped. Press Enter to close."
-msgstr "Configurarea GitHub a fost omisă. Apasă Enter pentru a închide."
+msgid "Read the notes below. Then press Enter to close."
+msgstr "Citește notele de mai jos. Apoi apasă Enter pentru a închide."
 
 #: ui/app.slint:1693
 msgctxt "AppWindow"
@@ -815,6 +815,11 @@ msgstr "Oprire"
 
 #: ui/app.slint:3693
 msgctxt "AppWindow"
+msgid "Install again"
+msgstr "Instalează din nou"
+
+#: ui/app.slint:3693
+msgctxt "AppWindow"
 msgid "Back"
 msgstr "Înapoi"
 
@@ -933,22 +938,26 @@ msgstr "GitHub nu a dat un cod (HTTP {})."
 msgid "GitHub did not give the account (HTTP {})."
 msgstr "GitHub nu a dat contul (HTTP {})."
 
-#: src/github.rs:247
+#: src/github.rs:248
 msgid "Cannot make an SSH key (ssh-keygen)."
 msgstr "Nu se poate crea o cheie SSH (ssh-keygen)."
 
+#: src/github.rs:276
+msgid "The security key made no push key. Push uses the key of this device, without a touch."
+msgstr "Cheia de securitate nu a creat o cheie de push. Push folosește cheia acestui dispozitiv, fără atingere."
+
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:278
+#: src/github.rs:285
 msgid "GitHub did not give its SSH host keys (HTTP {})."
 msgstr "GitHub nu și-a dat cheile SSH de gazdă (HTTP {})."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:304
+#: src/github.rs:311
 msgid "GitHub did not add the SSH key (HTTP {}): {}"
 msgstr "GitHub nu a adăugat cheia SSH (HTTP {}): {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:307
+#: src/github.rs:314
 msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}. Remove the key in the GitHub settings."
 msgstr "GitHub a adăugat cheia \"{}\" pentru autentificare, dar nu pentru semnare (HTTP {}): {}. Șterge cheia din setările GitHub."
 
@@ -957,100 +966,100 @@ msgstr "GitHub a adăugat cheia \"{}\" pentru autentificare, dar nu pentru semna
 msgid "Signed in as {}. Commits use {}."
 msgstr "Autentificat ca {}. Commiturile folosesc {}."
 
-#: src/main.rs:327 src/wizard.rs:656
+#: src/main.rs:329 src/wizard.rs:656
 msgid "Touch the security key: it makes the GitHub push key."
 msgstr "Atinge cheia de securitate: creează cheia de push pentru GitHub."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:335 src/tui.rs:1826 src/tui.rs:1958
+#: src/main.rs:339 src/tui.rs:1846 src/tui.rs:1979
 msgid "GitHub setup skipped: {}"
 msgstr "Configurarea GitHub omisă: {}"
 
-#: src/main.rs:360 src/tui.rs:2349
+#: src/main.rs:368 src/tui.rs:2370
 msgid "The new kernel starts after a restart."
 msgstr "Noul kernel pornește după o repornire."
 
-#: src/main.rs:419 src/tui.rs:1074
+#: src/main.rs:427 src/tui.rs:1080
 msgid "Changes are lost at power-off."
 msgstr "Modificările se pierd la oprire."
 
-#: src/main.rs:482
+#: src/main.rs:490
 msgid "as is"
 msgstr "așa cum este"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:546
+#: src/main.rs:554
 msgid "The desktop choice cannot be saved: {}"
 msgstr "Alegerea desktopului nu poate fi salvată: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:555 src/tui.rs:1147
+#: src/main.rs:563 src/tui.rs:1153
 msgid "The kernel choice cannot be saved: {}"
 msgstr "Alegerea kernelului nu poate fi salvată: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:606
+#: src/main.rs:614
 msgid "The install failed: {}"
 msgstr "Instalarea a eșuat: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:606 src/tui.rs:1105
+#: src/main.rs:614 src/tui.rs:1111
 msgid "The copy failed: {}"
 msgstr "Copierea a eșuat: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:634
+#: src/main.rs:642
 msgid "Cannot save the answers: {}"
 msgstr "Nu se pot salva răspunsurile: {}"
 
-#: src/main.rs:685 src/tui.rs:917
+#: src/main.rs:693 src/tui.rs:922
 msgid "Searching for networks"
 msgstr "Se caută rețele"
 
-#: src/main.rs:715 src/tui.rs:946
+#: src/main.rs:723 src/tui.rs:951
 msgid "No networks found."
 msgstr "Nu s-a găsit nicio rețea."
 
-#: src/main.rs:1432 src/tui.rs:1715
+#: src/main.rs:1440 src/tui.rs:1727
 msgid "Enter the password of the network."
 msgstr "Introduceți parola rețelei."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1437 src/tui.rs:1720 src/tui.rs:1945
+#: src/main.rs:1445 src/tui.rs:1732 src/tui.rs:1966
 msgid "Connecting to {}"
 msgstr "Conectare la {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1529 src/tui.rs:1783
+#: src/main.rs:1537 src/tui.rs:1795
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Nu se face într-o rulare de probă: adăugarea unei chei SSH a acestui dispozitiv la contul GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1532 src/tui.rs:1780
+#: src/main.rs:1540 src/tui.rs:1792
 msgid "Dry run. Written to {}:"
 msgstr "Rulare de probă. Scris în {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1533 src/main.rs:1537 src/tui.rs:1787 src/tui.rs:1798 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1541 src/main.rs:1545 src/tui.rs:1799 src/tui.rs:1810 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nu se poate scrie {}: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1594 src/tui.rs:1299
+#: src/main.rs:1602 src/tui.rs:1305
 msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
 msgstr "{} conține fișierul cheii de recuperare. Cu stickul conectat, Armbian pornește fără cheia de securitate."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1598 src/tui.rs:1301
+#: src/main.rs:1606 src/tui.rs:1307
 msgid "The recovery key file was not written: {}"
 msgstr "Fișierul cheii de recuperare nu a fost scris: {}"
 
-#: src/main.rs:1696 src/tui.rs:2128
+#: src/main.rs:1710 src/tui.rs:2149
 msgid "Checking the network"
 msgstr "Se verifică rețeaua"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2627
+#: src/tui.rs:2652
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} cheie de la {} · utilizator {}"
@@ -1058,462 +1067,466 @@ msgstr[1] "{n} chei de la {} · utilizator {}"
 msgstr[2] "{n} de chei de la {} · utilizator {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:531
+#: src/tui.rs:536
 msgid "The setup continues on {}."
 msgstr "Configurarea continuă pe {}."
 
-#: src/tui.rs:1127
+#: src/tui.rs:1133
 msgid "no encryption"
 msgstr "fără criptare"
 
-#: src/tui.rs:1127 src/tui.rs:2437
+#: src/tui.rs:1133 src/tui.rs:2462
 msgid "passphrase"
 msgstr "parolă"
 
-#: src/tui.rs:1130
+#: src/tui.rs:1136
 msgid "FIDO security key (YubiKey)"
 msgstr "cheie de securitate FIDO (YubiKey)"
 
-#: src/tui.rs:1222
+#: src/tui.rs:1228
 msgid "Type yes to erase the drive."
 msgstr "Tastați yes pentru a șterge unitatea."
 
-#: src/tui.rs:1257
+#: src/tui.rs:1263
 msgid "Type a passphrase."
 msgstr "Tastează o parolă."
 
-#: src/tui.rs:1277
+#: src/tui.rs:1283
 msgid "The passphrases are not the same."
 msgstr "Frazele de acces nu sunt la fel."
 
-#: src/tui.rs:1492 src/wizard.rs:1337
+#: src/tui.rs:1504 src/wizard.rs:1337
 msgid "Enter a password."
 msgstr "Introduceți o parolă."
 
-#: src/tui.rs:1513 src/tui.rs:1914
+#: src/tui.rs:1525 src/tui.rs:1935
 msgid "the passwords do not match"
 msgstr "parolele nu se potrivesc"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1746
+#: src/tui.rs:1758
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Nu se poate încărca aspectul de tastatură {}. Tastatura rămâne neschimbată."
 
-#: src/tui.rs:1952 src/wizard.rs:664
+#: src/tui.rs:1973 src/wizard.rs:664
 msgid "Setting the language"
 msgstr "Se setează limba"
 
-#: src/tui.rs:2017 src/tui.rs:2019 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2054 src/tui.rs:2057 src/tui.rs:2058
+#: src/tui.rs:2038 src/tui.rs:2040 src/tui.rs:2051 src/tui.rs:2052 src/tui.rs:2075 src/tui.rs:2078 src/tui.rs:2079
 msgid "next"
 msgstr "următorul"
 
-#: src/tui.rs:2017 src/tui.rs:2028 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2032 src/tui.rs:2033 src/tui.rs:2034 src/tui.rs:2035 src/tui.rs:2036 src/tui.rs:2044 src/tui.rs:2055 src/tui.rs:2057 src/tui.rs:2058 src/tui.rs:2059
+#: src/tui.rs:2038 src/tui.rs:2049 src/tui.rs:2051 src/tui.rs:2052 src/tui.rs:2053 src/tui.rs:2054 src/tui.rs:2055 src/tui.rs:2056 src/tui.rs:2057 src/tui.rs:2065 src/tui.rs:2076 src/tui.rs:2078 src/tui.rs:2079 src/tui.rs:2080
 msgid "back"
 msgstr "înapoi"
 
-#: src/tui.rs:2017
+#: src/tui.rs:2038
 msgid "quit"
 msgstr "ieșire"
 
-#: src/tui.rs:2019
+#: src/tui.rs:2040
 msgid "customize"
 msgstr "personalizează"
 
-#: src/tui.rs:2021
+#: src/tui.rs:2042
 msgid "sign in to GitHub"
 msgstr "autentificare la GitHub"
 
-#: src/tui.rs:2028
+#: src/tui.rs:2049
 msgid "try again"
 msgstr "încearcă din nou"
 
-#: src/tui.rs:2029
+#: src/tui.rs:2050
 msgid "cancel"
 msgstr "anulează"
 
-#: src/tui.rs:2032 src/tui.rs:2033 src/tui.rs:2048
+#: src/tui.rs:2053 src/tui.rs:2054 src/tui.rs:2069
 msgid "finish"
 msgstr "finalizează"
 
-#: src/tui.rs:2033 src/tui.rs:2034 src/tui.rs:2057 src/tui.rs:2059
+#: src/tui.rs:2054 src/tui.rs:2055 src/tui.rs:2078 src/tui.rs:2080
 msgid "change"
 msgstr "schimbă"
 
-#: src/tui.rs:2034 src/tui.rs:2035 src/tui.rs:2038 src/tui.rs:2050
+#: src/tui.rs:2055 src/tui.rs:2056 src/tui.rs:2059 src/tui.rs:2071
 msgid "choose"
 msgstr "alege"
 
-#: src/tui.rs:2035 src/tui.rs:2050
+#: src/tui.rs:2056 src/tui.rs:2071
 msgid "select"
 msgstr "selectează"
 
-#: src/tui.rs:2036
+#: src/tui.rs:2057
 msgid "save"
 msgstr "salvează"
 
-#: src/tui.rs:2039 src/tui.rs:2044
+#: src/tui.rs:2060 src/tui.rs:2065
 msgid "connect"
 msgstr "conectează"
 
-#: src/tui.rs:2040
+#: src/tui.rs:2061
 msgid "scan"
 msgstr "caută"
 
-#: src/tui.rs:2041 src/tui.rs:2235 src/tui.rs:2656
+#: src/tui.rs:2062 src/tui.rs:2256 src/tui.rs:2681
 msgid "keyboard"
 msgstr "tastatură"
 
-#: src/tui.rs:2042
+#: src/tui.rs:2063
 msgid "skip"
 msgstr "omite"
 
-#: src/tui.rs:2045
+#: src/tui.rs:2066
 msgid "text setup"
 msgstr "mod text"
 
-#: src/tui.rs:2046
+#: src/tui.rs:2067
 msgid "restart now"
 msgstr "repornește acum"
 
-#: src/tui.rs:2046
+#: src/tui.rs:2067
 msgid "later"
 msgstr "mai târziu"
 
-#: src/tui.rs:2047
+#: src/tui.rs:2068
 msgid "login"
 msgstr "autentificare"
 
-#: src/tui.rs:2054 src/tui.rs:2059
+#: src/tui.rs:2075 src/tui.rs:2080
 msgid "erase and install"
 msgstr "șterge și instalează"
 
-#: src/tui.rs:2054
+#: src/tui.rs:2075
 msgid "erase and copy"
 msgstr "ștergere și copiere"
 
-#: src/tui.rs:2064
+#: src/tui.rs:2085
 msgid "write the key file to the USB stick"
 msgstr "scrie fișierul cheii pe stickul USB"
 
-#: src/tui.rs:2066
+#: src/tui.rs:2087
 msgid "I wrote it down, power off"
 msgstr "am notat, oprește"
 
-#: src/tui.rs:2070
+#: src/tui.rs:2090
+msgid "install again"
+msgstr "instalează din nou"
+
+#: src/tui.rs:2091
 msgid "power off"
 msgstr "oprire"
 
-#: src/tui.rs:2140
+#: src/tui.rs:2161
 msgid "Welcome to Armbian."
 msgstr "Bine ai venit în Armbian."
 
-#: src/tui.rs:2144
+#: src/tui.rs:2165
 msgid "@name"
 msgstr "@nume"
 
-#: src/tui.rs:2145
+#: src/tui.rs:2166
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Creează un cont nou – sau scrie @nume și îți caut contul GitHub."
 
-#: src/tui.rs:2158
+#: src/tui.rs:2179
 msgid "username"
 msgstr "nume de utilizator"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2166 src/tui.rs:2299
+#: src/tui.rs:2187 src/tui.rs:2320
 msgid "password for {}"
 msgstr "parola pentru {}"
 
-#: src/tui.rs:2169
+#: src/tui.rs:2190
 msgid "also for root"
 msgstr "și pentru root"
 
-#: src/tui.rs:2173
+#: src/tui.rs:2194
 msgid "repeat the password"
 msgstr "repetă parola"
 
-#: src/tui.rs:2181
+#: src/tui.rs:2202
 msgid "kernel"
 msgstr "kernel"
 
-#: src/tui.rs:2183
+#: src/tui.rs:2204
 msgid "installed"
 msgstr "instalat"
 
-#: src/tui.rs:2189
+#: src/tui.rs:2210
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "Alt kernel se instalează la prima pornire a sistemului instalat."
 
-#: src/tui.rs:2189
+#: src/tui.rs:2210
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "Alt kernel se instalează în timpul configurării și pornește la următoarea repornire."
 
-#: src/tui.rs:2224 src/tui.rs:2657
+#: src/tui.rs:2245 src/tui.rs:2682
 msgid "name"
 msgstr "nume complet"
 
-#: src/tui.rs:2225 src/tui.rs:2658
+#: src/tui.rs:2246 src/tui.rs:2683
 msgid "local username"
 msgstr "nume de utilizator local"
 
-#: src/tui.rs:2235 src/tui.rs:2655
+#: src/tui.rs:2256 src/tui.rs:2680
 msgid "time zone"
 msgstr "fus orar"
 
-#: src/tui.rs:2235 src/tui.rs:2654
+#: src/tui.rs:2256 src/tui.rs:2679
 msgid "language"
 msgstr "limbă"
 
-#: src/tui.rs:2235 src/tui.rs:2663
+#: src/tui.rs:2256 src/tui.rs:2688
 msgid "desktop"
 msgstr "desktop"
 
-#: src/tui.rs:2248
+#: src/tui.rs:2269
 msgid "Nothing found."
 msgstr "Niciun rezultat."
 
-#: src/tui.rs:2271
+#: src/tui.rs:2292
 msgid "Wi-Fi network"
 msgstr "rețea Wi-Fi"
 
-#: src/tui.rs:2284 src/tui.rs:2285
+#: src/tui.rs:2305 src/tui.rs:2306
 msgid "open"
 msgstr "deschisă"
 
-#: src/tui.rs:2309
+#: src/tui.rs:2330
 msgid "Setup failed"
 msgstr "Configurarea a eșuat"
 
-#: src/tui.rs:2316
+#: src/tui.rs:2337
 msgid "setting up"
 msgstr "se configurează"
 
-#: src/tui.rs:2332
+#: src/tui.rs:2353
 msgid "ready"
 msgstr "gata"
 
-#: src/tui.rs:2345
+#: src/tui.rs:2366
 msgid "Dry run: nothing changed."
 msgstr "Simulare: nu s-a schimbat nimic."
 
-#: src/tui.rs:2364
+#: src/tui.rs:2389
 msgid "install to another drive?"
 msgstr "instalați pe altă unitate?"
 
-#: src/tui.rs:2366
+#: src/tui.rs:2391
 msgid "Choose where this system runs."
 msgstr "Alegeți de unde rulează acest sistem."
 
-#: src/tui.rs:2372
+#: src/tui.rs:2397
 msgid "try without installing"
 msgstr "încercați fără instalare"
 
-#: src/tui.rs:2373
+#: src/tui.rs:2398
 msgid "keep running from this media"
 msgstr "continuați de pe acest mediu"
 
-#: src/tui.rs:2374
+#: src/tui.rs:2399
 msgid "install to"
 msgstr "instalează pe"
 
-#: src/tui.rs:2375
+#: src/tui.rs:2400
 msgid "copy to"
 msgstr "copiați pe"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2401
+#: src/tui.rs:2426
 msgid "All partitions and all data on {} are lost."
 msgstr "Toate partițiile și toate datele de pe {} se vor pierde."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2407
+#: src/tui.rs:2432
 msgid "The install makes new partitions with a {} file system. The next step offers encryption."
 msgstr "Instalarea creează partiții noi cu sistemul de fișiere {}. Pasul următor oferă criptare."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2409
+#: src/tui.rs:2434
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Instalarea creează partiții noi cu un sistem de fișiere {}. Pentru criptare sau alt sistem de fișiere, folosiți armbian-install."
 
-#: src/tui.rs:2412
+#: src/tui.rs:2437
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Copia este acest sistem așa cum este. Pentru partiții, criptare sau sistem de fișiere proprii, continuați să folosiți acest mediu și rulați mai târziu armbian-install."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2416
+#: src/tui.rs:2441
 msgid "type yes to erase {}"
 msgstr "tastați yes pentru a șterge {}"
 
-#: src/tui.rs:2424
+#: src/tui.rs:2449
 msgid "encryption"
 msgstr "criptare"
 
-#: src/tui.rs:2430
+#: src/tui.rs:2455
 msgid "Anyone with the disk can read Armbian."
 msgstr "Oricine are discul poate citi Armbian."
 
-#: src/tui.rs:2431 src/tui.rs:2444
+#: src/tui.rs:2456 src/tui.rs:2469
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "O frază de acces deblochează Armbian la fiecare pornire."
 
-#: src/tui.rs:2432
+#: src/tui.rs:2457
 msgid "Touch the key at each start. A recovery key unlocks without it."
 msgstr "Atinge cheia la fiecare pornire. O cheie de recuperare deblochează fără ea."
 
-#: src/tui.rs:2437
+#: src/tui.rs:2462
 msgid "confirm passphrase"
 msgstr "confirmă parola"
 
-#: src/tui.rs:2448
+#: src/tui.rs:2473
 msgid "also log in with a touch?"
 msgstr "autentificare și printr-o atingere?"
 
-#: src/tui.rs:2450 src/tui.rs:2670
+#: src/tui.rs:2475 src/tui.rs:2695
 msgid "yes"
 msgstr "da"
 
-#: src/tui.rs:2450 src/tui.rs:2670
+#: src/tui.rs:2475 src/tui.rs:2695
 msgid "no"
 msgstr "nu"
 
-#: src/tui.rs:2452
+#: src/tui.rs:2477
 msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
 msgstr "Autentificare, ecran de blocare și sudo: cu parola goală apasă Enter, apoi atinge cheia."
 
-#: src/tui.rs:2457
+#: src/tui.rs:2482
 msgid "install complete"
 msgstr "instalare finalizată"
 
-#: src/tui.rs:2458
+#: src/tui.rs:2483
 msgid "copy complete"
 msgstr "copiere finalizată"
 
-#: src/tui.rs:2459
+#: src/tui.rs:2484
 msgid "preparing the install"
 msgstr "se pregătește instalarea"
 
-#: src/tui.rs:2460
+#: src/tui.rs:2485
 msgid "preparing the copy"
 msgstr "se pregătește copia"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2461
+#: src/tui.rs:2486
 msgid "installing to {}"
 msgstr "se instalează pe {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2462
+#: src/tui.rs:2487
 msgid "copying to {}"
 msgstr "se copiază pe {}"
 
-#: src/tui.rs:2482
+#: src/tui.rs:2507
 msgid "Touch the security key when it blinks. Do not power off."
 msgstr "Atinge cheia de securitate când clipește. Nu opri calculatorul."
 
-#: src/tui.rs:2484
+#: src/tui.rs:2509
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Se verifică unitățile și se salvează fișierele deschise. Nu opriți calculatorul."
 
-#: src/tui.rs:2486
+#: src/tui.rs:2511
 msgid "Do not power off."
 msgstr "Nu opriți calculatorul."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2488
+#: src/tui.rs:2513
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Instalarea a durat {} s. Opriți calculatorul, scoateți mediul de instalare, apoi porniți din nou calculatorul."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2488
+#: src/tui.rs:2513
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Copierea a durat {} s. Opriți calculatorul, scoateți mediul de instalare, apoi porniți din nou calculatorul."
 
-#: src/tui.rs:2495
+#: src/tui.rs:2520
 msgid "The recovery key is missing. Without the security key, Armbian does not start. Install again."
 msgstr "Cheia de recuperare lipsește. Fără cheia de securitate, Armbian nu pornește. Instalează din nou."
 
-#: src/tui.rs:2501
+#: src/tui.rs:2526
 msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
 msgstr "Cheie de recuperare. Noteaz-o și păstreaz-o în siguranță: deblochează Armbian fără cheia de securitate. Nu va mai fi afișată."
 
-#: src/tui.rs:2509
+#: src/tui.rs:2534
 msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
 msgstr "Opțional: conectează un stick USB cu FAT sau exFAT. Poate păstra un fișier al cheii de recuperare."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2511 src/tui.rs:2517
+#: src/tui.rs:2536 src/tui.rs:2542
 msgid "Write the recovery key file to {}"
 msgstr "Scrie fișierul cheii de recuperare pe {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2533
+#: src/tui.rs:2558
 msgid "sign in to GitHub as {}"
 msgstr "autentificare la GitHub ca {}"
 
-#: src/tui.rs:2542
+#: src/tui.rs:2567
 msgid "Asking GitHub for a code"
 msgstr "Se cere un cod de la GitHub"
 
-#: src/tui.rs:2549
+#: src/tui.rs:2574
 msgid "On a phone or a computer, open"
 msgstr "Pe un telefon sau un calculator, deschide"
 
-#: src/tui.rs:2551
+#: src/tui.rs:2576
 msgid "and enter the code"
 msgstr "și introdu codul"
 
-#: src/tui.rs:2555
+#: src/tui.rs:2580
 msgid "Waiting for GitHub"
 msgstr "Se așteaptă GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2621
+#: src/tui.rs:2646
 msgid "signed in to GitHub as {} · user {}"
 msgstr "autentificat la GitHub ca {} · utilizator {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2629
+#: src/tui.rs:2654
 msgid "found on {} · user {}"
 msgstr "găsit pe {} · utilizator {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2640
+#: src/tui.rs:2665
 msgid "enter looks up the account on {}"
 msgstr "enter caută contul pe {}"
 
-#: src/tui.rs:2645
+#: src/tui.rs:2670
 msgid "only lowercase letters, digits, - and _"
 msgstr "doar litere mici, cifre, - și _"
 
-#: src/tui.rs:2648
+#: src/tui.rs:2673
 msgid "e.g. linus · @torvalds"
 msgstr "ex. linus · @torvalds"
 
-#: src/tui.rs:2653
+#: src/tui.rs:2678
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2659
+#: src/tui.rs:2684
 msgid "SSH keys"
 msgstr "chei SSH"
 
-#: src/tui.rs:2660
+#: src/tui.rs:2685
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2661
+#: src/tui.rs:2686
 msgid "disable root SSH password"
 msgstr "dezactivează parola SSH pentru root"
 
-#: src/tui.rs:2662
+#: src/tui.rs:2687
 msgid "push from this device"
 msgstr "push de pe acest dispozitiv"
 
-#: src/tui.rs:2664
+#: src/tui.rs:2689
 msgid "packages"
 msgstr "pachete"
 
-#: src/tui.rs:2692
+#: src/tui.rs:2717
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminalul este prea mic: minimum 60x16."
 

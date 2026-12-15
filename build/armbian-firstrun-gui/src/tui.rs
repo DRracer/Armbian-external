@@ -199,6 +199,8 @@ enum ApplyMsg {
     Line(f32, String),
     /// The GitHub setup was skipped: the reason. Done shows it before the wizard ends.
     Skipped(String),
+    /// A note on the GitHub setup that went on. Done shows it.
+    Note(String),
     End(Result<bool, String>),
 }
 
@@ -341,6 +343,8 @@ struct App {
     apply_rx: Option<Receiver<ApplyMsg>>,
     /// Why the GitHub setup was skipped. The account setup goes on.
     skipped: Option<String>,
+    /// A note on the GitHub setup that went on: the push key is not on the security key.
+    gh_note: Option<String>,
     /// The kernel changed: Done offers a restart.
     restart_offer: bool,
     preset_path: String,
@@ -453,6 +457,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         log: vec![],
         apply_rx: None,
         skipped: None,
+        gh_note: None,
         restart_offer: false,
         preset_path: preset_path.into(),
         firstlogin: firstlogin.into(),
@@ -1032,6 +1037,7 @@ impl App {
                     self.log.push(l);
                 }
                 ApplyMsg::Skipped(s) => self.skipped = Some(s),
+                ApplyMsg::Note(s) => self.gh_note = Some(s),
                 ApplyMsg::End(r) => end = Some(r),
             }
         }
@@ -1042,7 +1048,7 @@ impl App {
         match end {
             // The account is ready, GitHub is not, or the kernel changed: Done shows why and
             // waits for Enter.
-            Some(Ok(true)) if self.skipped.is_some() || self.restart_offer => {
+            Some(Ok(true)) if self.skipped.is_some() || self.gh_note.is_some() || self.restart_offer => {
                 self.progress = 1.0;
                 self.apply = Apply::Done;
                 self.goto(Screen::Done);
@@ -1305,6 +1311,12 @@ impl App {
                 // and Enter at a stray touch. Its OTP has the modhex letters only: no p, no w.
                 KeyCode::Char('p') if self.recovery.is_some() && !self.stick_done => {
                     let _ = clone::poweroff();
+                }
+                // No recovery key: install again.
+                KeyCode::Enter if self.recovery_missing => {
+                    clone::retry();
+                    self.recovery_missing = false;
+                    self.inst = Inst::Choose;
                 }
                 KeyCode::Enter if (self.recovery.is_none() && !self.recovery_missing) || self.stick_done => {
                     let _ = clone::poweroff();
@@ -1818,10 +1830,18 @@ impl App {
                     let text = if on { TOUCH_GITHUB } else { "" };
                     let _ = t.send(ApplyMsg::Line(0.05, text.to_string()));
                 };
-                let done = github::prepare(&g, &user, push, touch).and_then(|()| {
+                let done = github::prepare(&g, &user, push, touch).and_then(|n| {
                     vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
-                    wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
+                    wizard::write_preset(&preset, &vars).map(|()| n).map_err(|e| e.to_string())
                 });
+                let done = match done {
+                    Ok(Some(n)) => {
+                        let _ = tx.send(ApplyMsg::Note(n));
+                        Ok(())
+                    }
+                    Ok(None) => Ok(()),
+                    Err(e) => Err(e),
+                };
                 if let Err(e) = done {
                     let text = fill(&tr("GitHub setup skipped: {}"), &[&e]);
                     let _ = tx.send(ApplyMsg::Line(0.05, text.clone()));
@@ -1865,6 +1885,7 @@ impl App {
         self.w.form.password2.clear();
         self.w.signin_stop();
         self.skipped = None;
+        self.gh_note = None;
         match i {
             0 => {
                 self.start = Instant::now() - Duration::from_secs(5);
@@ -2066,7 +2087,7 @@ impl App {
                     h.push(("p".into(), tr("I wrote it down, power off")));
                     h
                 }
-                Inst::Copied if self.recovery_missing => vec![],
+                Inst::Copied if self.recovery_missing => vec![("enter".into(), tr("install again"))],
                 Inst::Copied => vec![("enter".into(), tr("power off"))],
             },
             _ => vec![],
@@ -2347,6 +2368,10 @@ impl App {
                 if self.restart_offer {
                     b.push(None);
                     b.extend(self.para(&tr("The new kernel starts after a restart."), p.text, max).into_iter().map(Some));
+                }
+                if let Some(n) = &self.gh_note {
+                    b.push(None);
+                    b.extend(self.para(n, p.text, max).into_iter().map(Some));
                 }
                 if let Some(s) = &self.skipped {
                     b.push(None);

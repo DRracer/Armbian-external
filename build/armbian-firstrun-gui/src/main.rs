@@ -321,20 +321,25 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
         let mut lines: Vec<String> = Vec::new();
         // A skipped GitHub setup: the account setup goes on, the page shows why at the end.
         let mut skipped = None;
+        // A note on the GitHub setup that went on: the push key is not on the security key.
+        let mut note: Option<String> = None;
         if let Some((g, user, preset, mut vars, gh_push)) = github {
             let w = weak.clone();
             let touch = move |on: bool| {
                 let text = if on { tr("Touch the security key: it makes the GitHub push key.") } else { String::new() };
                 let _ = w.upgrade_in_event_loop(move |ui| ui.set_apply_touch(text.into()));
             };
-            let done = github::prepare(&g, &user, gh_push, touch).and_then(|()| {
+            let done = github::prepare(&g, &user, gh_push, touch).and_then(|n| {
                 vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
-                wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
+                wizard::write_preset(&preset, &vars).map(|()| n).map_err(|e| e.to_string())
             });
-            if let Err(e) = done {
-                let text = fill(&tr("GitHub setup skipped: {}"), &[&e]);
-                lines.push(text.clone());
-                skipped = Some(text);
+            match done {
+                Ok(n) => note = n,
+                Err(e) => {
+                    let text = fill(&tr("GitHub setup skipped: {}"), &[&e]);
+                    lines.push(text.clone());
+                    skipped = Some(text);
+                }
             }
         }
         let result = wizard::run_firstlogin(&firstlogin, false, |progress, line| {
@@ -349,12 +354,15 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
         // The new kernel starts after a restart: the page offers it.
         let restart = matches!(result, Ok(true)) && kernel.is_some_and(|b| wizard::kernel_installed(&b));
         match result {
-            Ok(true) if skipped.is_some() || restart => {
+            Ok(true) if skipped.is_some() || note.is_some() || restart => {
                 // The account is ready, GitHub is not, or the kernel changed: the user reads
                 // why, then closes or restarts.
                 let mut parts = vec![];
                 if let Some(s) = skipped {
                     parts.push(format!("{s}\n\n{}", github::later_steps()));
+                }
+                if let Some(n) = note {
+                    parts.push(n);
                 }
                 if restart {
                     parts.push(tr("The new kernel starts after a restart."));
@@ -1603,6 +1611,12 @@ fn main() {
         let weak = ui.as_weak();
         ui.on_install_back(move || {
             let ui = weak.unwrap();
+            // An install without its recovery key: install again.
+            if ui.get_install_state() == 3 {
+                clone::retry();
+                ui.set_install_recovery_missing(false);
+                ui.set_install_recovery("".into());
+            }
             ui.set_install_sure(false);
             ui.set_install_spi_sure(false);
             ui.set_install_pass("".into());
