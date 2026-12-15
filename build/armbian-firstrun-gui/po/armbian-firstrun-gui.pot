@@ -1084,10 +1084,6 @@ msgstr ""
 msgid "Type yes to erase the drive."
 msgstr ""
 
-#: src/tui.rs:1263
-msgid "Type a passphrase."
-msgstr ""
-
 #: src/tui.rs:1283
 msgid "The passphrases are not the same."
 msgstr ""

@@ -1260,7 +1260,11 @@ impl App {
                     self.error.clear();
                     self.inst = Inst::Crypt;
                 }
-                KeyCode::Enter if self.crypt_pass.is_empty() => self.error = tr("Type a passphrase."),
+                // Empty: a key file unlocks the root, as in the GUI.
+                KeyCode::Enter if self.crypt_pass.is_empty() => {
+                    self.error.clear();
+                    self.start_crypt();
+                }
                 KeyCode::Enter => {
                     self.error.clear();
                     self.inst = Inst::CryptPass2;
@@ -2466,7 +2470,8 @@ impl App {
                         if !self.error.is_empty() {
                             self.hint_line(&self.error, p.err, max, &mut b);
                         } else {
-                            self.hint_line(&tr("A passphrase unlocks Armbian at each start."), p.dim, max, &mut b);
+                            let hint = if self.inst == Inst::CryptPass && self.crypt_pass.is_empty() { tr("key file, no protection") } else { tr("A passphrase unlocks Armbian at each start.") };
+                            self.hint_line(&hint, p.dim, max, &mut b);
                         }
                     }
                     Inst::CryptLogin => {

@@ -1084,10 +1084,6 @@ msgstr "FIDO-Sicherheitsschlüssel (YubiKey)"
 msgid "Type yes to erase the drive."
 msgstr "Geben Sie yes ein, um das Laufwerk zu löschen."
 
-#: src/tui.rs:1263
-msgid "Type a passphrase."
-msgstr "Gib ein Passwort ein."
-
 #: src/tui.rs:1283
 msgid "The passphrases are not the same."
 msgstr "Die Passphrasen sind nicht gleich."

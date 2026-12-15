@@ -1090,10 +1090,6 @@ msgstr "varnostni ključ FIDO (YubiKey)"
 msgid "Type yes to erase the drive."
 msgstr "Vpišite yes, da izbrišete pogon."
 
-#: src/tui.rs:1263
-msgid "Type a passphrase."
-msgstr "Vpiši geslo."
-
 #: src/tui.rs:1283
 msgid "The passphrases are not the same."
 msgstr "Gesli nista enaki."

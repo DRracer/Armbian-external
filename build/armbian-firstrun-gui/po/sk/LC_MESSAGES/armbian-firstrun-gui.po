@@ -1087,10 +1087,6 @@ msgstr "bezpečnostný kľúč FIDO (YubiKey)"
 msgid "Type yes to erase the drive."
 msgstr "Zadajte yes na vymazanie disku."
 
-#: src/tui.rs:1263
-msgid "Type a passphrase."
-msgstr "Zadajte heslo."
-
 #: src/tui.rs:1283
 msgid "The passphrases are not the same."
 msgstr "Heslá nie sú rovnaké."
