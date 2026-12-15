@@ -569,9 +569,15 @@ fn install_go(ui: &AppWindow) {
                     wizard::kernel_download(&b);
                 }
                 let w = weak.clone();
+                let login = !c.login_user.is_empty();
                 let r = clone::run(&t, &c, move |p| {
-                    let _ = w.upgrade_in_event_loop(move |ui| ui.set_progress(p));
+                    let touch = clone::touch_text(login).unwrap_or_default();
+                    let _ = w.upgrade_in_event_loop(move |ui| {
+                        ui.set_progress(p);
+                        ui.set_install_touch(touch.into());
+                    });
                 });
+                let _ = weak.upgrade_in_event_loop(|ui| ui.set_install_touch("".into()));
                 // A stop signal came during the copy: the setup is complete, the wizard ends.
                 if clone::STOPPED.load(std::sync::atomic::Ordering::SeqCst) {
                     std::process::exit(0);

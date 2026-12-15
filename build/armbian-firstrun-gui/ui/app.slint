@@ -1566,6 +1566,8 @@ export component AppWindow inherits Window {
     // The security key is chosen. It stays chosen when the key is unplugged: then the
     // install waits for it (install-key-missing), and never falls back to a key file.
     out property <bool> install-key-on: root.install-encrypt && root.install-crypt && root.install-key-offer && root.install-key;
+    // The touch of the security key that the install waits for, and why. Empty: none.
+    in property <string> install-touch;
     out property <bool> install-key-missing: root.install-key-on && !root.install-key-present;
     // The recovery key of a security key install, shown once after the install.
     in property <string> install-recovery;
@@ -3357,6 +3359,7 @@ export component AppWindow inherits Window {
                                 : root.install-state == 1 && root.install-live ? @tr("The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install.", root.install-fs)
                                 : root.install-state == 1 && root.install-fs-copy != "" ? @tr("Copies this system as it is. Advanced: a new install.")
                                 : root.install-state == 1 ? @tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
+                                : root.install-state == 2 && root.install-touch != "" ? root.install-touch
                                 : root.install-state == 2 && root.progress < 0 && root.install-key-on ? @tr("Touch the security key when it blinks. Do not power off.")
                                 : root.install-state == 2 && root.progress < 0 && root.install-dual && root.install-shrink ? @tr("Making Windows smaller. This can take some minutes. Do not power off.")
                                 : root.install-state == 2 && root.progress < 0 ? @tr("Checking the drives and saving open files. Do not power off.")
@@ -3615,7 +3618,7 @@ export component AppWindow inherits Window {
                                 px: root.px;
                                 wide: true;
                                 enabled: root.install-stick-state != 1;
-                                text: root.install-stick-state == 1 ? @tr("Writing the recovery key file") : @tr("Write the recovery key file to {}", root.install-sticks[0]);
+                                text: root.install-stick-state == 1 ? @tr("Writing the recovery key file") : @tr("Write the recovery key to the USB stick");
                                 clicked => {
                                     root.install-stick-write(root.install-stick-devs[0]);
                                 }
@@ -3626,7 +3629,7 @@ export component AppWindow inherits Window {
                                 error: root.install-stick-state == 3;
                                 text: root.install-stick-msg != "" ? root.install-stick-msg
                                     : root.install-sticks.length == 0 ? @tr("Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file.")
-                                    : "";
+                                    : root.install-sticks[0];
                             }
                         }
 

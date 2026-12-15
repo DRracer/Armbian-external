@@ -17,13 +17,44 @@ use std::io::{BufRead, BufReader, Read};
 use std::os::unix::process::CommandExt;
 use std::path::Path;
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::OnceLock;
+
+use crate::i18n::{fill, tr};
 
 /// A copy runs. A stop signal must not end the wizard before the copy ends.
 pub static COPYING: AtomicBool = AtomicBool::new(false);
 /// A stop signal came during the copy: the wizard ends after it.
 pub static STOPPED: AtomicBool = AtomicBool::new(false);
+/// The touch of the security key that the copy waits for: one of the TOUCH_ values.
+pub static TOUCH: AtomicU8 = AtomicU8::new(TOUCH_NONE);
+pub const TOUCH_NONE: u8 = 0;
+pub const TOUCH_LOGIN: u8 = 1;
+pub const TOUCH_CREATE: u8 = 2;
+pub const TOUCH_CONFIRM: u8 = 3;
+
+/// The text for the touch that the copy waits for. `login`: the install registers
+/// the key for login first, one touch more. None: no touch.
+pub fn touch_text(login: bool) -> Option<String> {
+    let total = if login { 3 } else { 2 };
+    let (n, text) = match TOUCH.load(Ordering::SeqCst) {
+        TOUCH_LOGIN => (1, tr("Touch the security key ({} of {}). This touch registers the key for login.")),
+        TOUCH_CREATE => (total - 1, tr("Touch the security key ({} of {}). This touch makes the disk key.")),
+        TOUCH_CONFIRM => (total, tr("Touch the security key again ({} of {}). This touch confirms the disk key.")),
+        _ => return None,
+    };
+    Some(fill(&text, &[&n.to_string(), &total.to_string()]))
+}
+
+/// A "touch <step>" line of armbian-install --progress.
+fn parse_touch(line: &str) -> Option<u8> {
+    match line.trim().strip_prefix("touch ")? {
+        "create" => Some(TOUCH_CREATE),
+        "confirm" => Some(TOUCH_CONFIRM),
+        "done" => Some(TOUCH_NONE),
+        _ => None,
+    }
+}
 
 /// Written by the build (armbian-firstrun-gui extension). Removed when the resize may run.
 pub const DEFER_FLAG: &str = "/root/.defer_rootfs_resize";
@@ -585,7 +616,12 @@ fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), St
     // A failure gives it back: the wizard offers the drives only with it.
     // The login key first: the copy takes it to the installed system.
     if !c.login_user.is_empty() {
-        enroll_login(&c.login_user).map_err(|e| format!("The security key was not registered for {}: {e}", c.login_user))?;
+        TOUCH.store(TOUCH_LOGIN, Ordering::SeqCst);
+        progress(-1.0);
+        let r = enroll_login(&c.login_user);
+        TOUCH.store(TOUCH_NONE, Ordering::SeqCst);
+        progress(-1.0);
+        r.map_err(|e| format!("The security key was not registered for {}: {e}", c.login_user))?;
     }
     let removed = installs(t, c, live()) && std::fs::remove_file(DEFER_FLAG).is_ok();
     let r = start(t, c, progress);
@@ -629,13 +665,20 @@ fn start(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), S
         s
     });
     if let Some(out) = child.stdout.take() {
+        // The last percentage: a touch line shows again with it.
+        let mut last = -1.0;
         for line in BufReader::new(out).lines().map_while(Result::ok) {
             if let Ok(p) = line.trim().parse::<f32>() {
-                progress((p / 100.0).clamp(0.0, 1.0));
+                last = (p / 100.0).clamp(0.0, 1.0);
+                progress(last);
+            } else if let Some(t) = parse_touch(&line) {
+                TOUCH.store(t, Ordering::SeqCst);
+                progress(last);
             }
         }
     }
     let ok = child.wait().map(|s| s.success()).unwrap_or(false);
+    TOUCH.store(TOUCH_NONE, Ordering::SeqCst);
     let text = errors.join().unwrap_or_default();
     if ok {
         Ok(())
@@ -672,6 +715,15 @@ pub fn poweroff() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn touch_lines() {
+        assert_eq!(parse_touch("touch create"), Some(TOUCH_CREATE));
+        assert_eq!(parse_touch("touch confirm\n"), Some(TOUCH_CONFIRM));
+        assert_eq!(parse_touch("touch done"), Some(TOUCH_NONE));
+        assert_eq!(parse_touch("touch later"), None);
+        assert_eq!(parse_touch("45"), None);
+    }
 
     const DETECT: &str = "nvme0n1\tnvme\t500107862016\t512\tnvme\tfalse\tSamsung SSD 980\n\
 sda\tusb\t64000000000\t512\tusb\tfalse\tSanDisk\n\

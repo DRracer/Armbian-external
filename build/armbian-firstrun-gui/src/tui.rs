@@ -377,6 +377,8 @@ struct App {
     crypt_login: bool,
     /// The install runs with a security key: it asks for touches.
     crypt_key: bool,
+    /// The copy registers the security key for login: one touch more.
+    touch_login: bool,
     /// The recovery key and LUKS UUID of a security key install.
     recovery: Option<(String, String)>,
     /// USB sticks for the recovery key file, and when they were listed.
@@ -471,6 +473,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         crypt_pass2: String::new(),
         crypt_login: true,
         crypt_key: false,
+        touch_login: false,
         recovery: None,
         sticks: vec![],
         sticks_at: None,
@@ -1134,6 +1137,7 @@ impl App {
             }
         }
         self.crypt_key = c.security_key;
+        self.touch_login = !c.login_user.is_empty();
         // The passphrases do not stay in memory longer than needed.
         self.crypt_pass.clear();
         self.crypt_pass2.clear();
@@ -2447,7 +2451,10 @@ impl App {
                             ]));
                         }
                         b.push(None);
-                        let note = if self.inst == Inst::Copying && self.progress < 0.0 && self.crypt_key {
+                        let touch = if self.inst == Inst::Copying { clone::touch_text(self.touch_login) } else { None };
+                        let note = if let Some(t) = touch {
+                            t
+                        } else if self.inst == Inst::Copying && self.progress < 0.0 && self.crypt_key {
                             tr("Touch the security key when it blinks. Do not power off.")
                         } else if self.inst == Inst::Copying && self.progress < 0.0 {
                             tr("Checking the drives and saving open files. Do not power off.")

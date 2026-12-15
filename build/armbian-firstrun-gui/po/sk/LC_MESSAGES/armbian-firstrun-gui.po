@@ -61,403 +61,403 @@ msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Nastavenie Armbian"
 
-#: ui/app.slint:1686
+#: ui/app.slint:1688
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Nastavenie zlyhalo"
 
-#: ui/app.slint:1686
+#: ui/app.slint:1688
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Nastavenie dokončené"
 
-#: ui/app.slint:1686
+#: ui/app.slint:1688
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Skúšobný beh dokončený"
 
-#: ui/app.slint:1686
+#: ui/app.slint:1688
 msgctxt "AppWindow"
 msgid "Applying settings"
 msgstr "Použitie nastavení"
 
-#: ui/app.slint:1687
+#: ui/app.slint:1689
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "Textové nastavenie kladie rovnaké otázky na tejto obrazovke."
 
-#: ui/app.slint:1687
+#: ui/app.slint:1689
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "Nastavenie GitHubu bolo preskočené. Stlač Enter na zatvorenie."
 
-#: ui/app.slint:1687
+#: ui/app.slint:1689
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Stlačte Enter na zatvorenie."
 
-#: ui/app.slint:1709 ui/app.slint:2670
+#: ui/app.slint:1711 ui/app.slint:2672
 msgctxt "AppWindow"
 msgid "minimal"
 msgstr "minimálne"
 
-#: ui/app.slint:1709 ui/app.slint:2670
+#: ui/app.slint:1711 ui/app.slint:2672
 msgctxt "AppWindow"
 msgid "mid"
 msgstr "stredné"
 
-#: ui/app.slint:1709 ui/app.slint:2670
+#: ui/app.slint:1711 ui/app.slint:2672
 msgctxt "AppWindow"
 msgid "full"
 msgstr "úplné"
 
-#: ui/app.slint:1745
+#: ui/app.slint:1747
 msgctxt "AppWindow"
 msgid "off"
 msgstr "vypnuté"
 
-#: ui/app.slint:1746
+#: ui/app.slint:1748
 msgctxt "AppWindow"
 msgid "plug in the security key"
 msgstr "pripojte bezpečnostný kľúč"
 
-#: ui/app.slint:1747
+#: ui/app.slint:1749
 msgctxt "AppWindow"
 msgid "security key + login"
 msgstr "bezpečnostný kľúč + prihlásenie"
 
-#: ui/app.slint:1747 ui/app.slint:3520
+#: ui/app.slint:1749 ui/app.slint:3523
 msgctxt "AppWindow"
 msgid "security key"
 msgstr "bezpečnostný kľúč"
 
-#: ui/app.slint:1748
+#: ui/app.slint:1750
 msgctxt "AppWindow"
 msgid "passphrases differ"
 msgstr "heslá sa líšia"
 
-#: ui/app.slint:1749
+#: ui/app.slint:1751
 msgctxt "AppWindow"
 msgid "key file, no protection"
 msgstr "súbor s kľúčom, bez ochrany"
 
-#: ui/app.slint:1750
+#: ui/app.slint:1752
 msgctxt "AppWindow"
 msgid "passphrase"
 msgstr "heslo"
 
-#: ui/app.slint:1951
+#: ui/app.slint:1953
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Pripojiť k Wi-Fi"
 
-#: ui/app.slint:1952
+#: ui/app.slint:1954
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Vyberte sieť a zadajte heslo."
 
-#: ui/app.slint:1961 ui/app.slint:2485 ui/app.slint:3051
+#: ui/app.slint:1963 ui/app.slint:2487 ui/app.slint:3053
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Klávesnica"
 
-#: ui/app.slint:1982
+#: ui/app.slint:1984
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Zmeniť"
 
-#: ui/app.slint:1995
+#: ui/app.slint:1997
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Skenovať"
 
-#: ui/app.slint:2053
+#: ui/app.slint:2055
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Otvorená"
 
-#: ui/app.slint:2114 ui/app.slint:2292
+#: ui/app.slint:2116 ui/app.slint:2294
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Heslo"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2118
+#: ui/app.slint:2120
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Heslo pre {}"
 
-#: ui/app.slint:2152
+#: ui/app.slint:2154
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Pripojiť  →"
 
-#: ui/app.slint:2166
+#: ui/app.slint:2168
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Zatiaľ preskočiť"
 
-#: ui/app.slint:2226
+#: ui/app.slint:2228
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Rýchle nastavenie"
 
-#: ui/app.slint:2228
+#: ui/app.slint:2230
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Vytvorte účet a dokončite nastavenie."
 
-#: ui/app.slint:2236
+#: ui/app.slint:2238
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Meno používateľa"
 
-#: ui/app.slint:2237
+#: ui/app.slint:2239
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "meno používateľa alebo @github-user"
 
-#: ui/app.slint:2237
+#: ui/app.slint:2239
 msgctxt "AppWindow"
 msgid "username"
 msgstr "meno používateľa"
 
-#: ui/app.slint:2238
+#: ui/app.slint:2240
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "Napíš používateľské meno pre miestny účet alebo @používateľ na import profilu GitHub."
 
-#: ui/app.slint:2295
+#: ui/app.slint:2297
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Toto heslo je aj heslo účtu root."
 
-#: ui/app.slint:2312
+#: ui/app.slint:2314
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Potvrdiť heslo"
 
-#: ui/app.slint:2317
+#: ui/app.slint:2319
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "Heslá sa nezhodujú."
 
-#: ui/app.slint:2335 ui/app.slint:2949
+#: ui/app.slint:2337 ui/app.slint:2951
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Prispôsobiť"
 
-#: ui/app.slint:2345
+#: ui/app.slint:2347
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Skúšobný beh: nastavenia sa uložia len do súboru."
 
-#: ui/app.slint:2355
+#: ui/app.slint:2357
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Nastaviť  →"
 
-#: ui/app.slint:2370
+#: ui/app.slint:2372
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Vyberte klávesnicu"
 
-#: ui/app.slint:2370
+#: ui/app.slint:2372
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Oblasť a klávesnica"
 
-#: ui/app.slint:2371
+#: ui/app.slint:2373
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Touto klávesnicou zadáte heslo k Wi-Fi."
 
-#: ui/app.slint:2451 ui/app.slint:2999
+#: ui/app.slint:2453 ui/app.slint:3001
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Časové pásmo"
 
-#: ui/app.slint:2468 ui/app.slint:3013
+#: ui/app.slint:2470 ui/app.slint:3015
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Jazyk"
 
-#: ui/app.slint:2503
+#: ui/app.slint:2505
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Hľadať časové pásmo"
 
-#: ui/app.slint:2520
+#: ui/app.slint:2522
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Hľadať jazyk"
 
-#: ui/app.slint:2537
+#: ui/app.slint:2539
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Hľadať klávesnicu"
 
-#: ui/app.slint:2566 ui/app.slint:2683 ui/app.slint:2778
+#: ui/app.slint:2568 ui/app.slint:2685 ui/app.slint:2780
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: ui/app.slint:2578 ui/app.slint:2695 ui/app.slint:2790 ui/app.slint:2925 ui/app.slint:3143
+#: ui/app.slint:2580 ui/app.slint:2697 ui/app.slint:2792 ui/app.slint:2927 ui/app.slint:3145
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Hotovo"
 
-#: ui/app.slint:2630
+#: ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "Choose a desktop"
 msgstr "Vyberte pracovné prostredie"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2631
+#: ui/app.slint:2633
 msgctxt "AppWindow"
 msgid "Another desktop downloads during the install and replaces {} at the first start."
 msgstr "Iné pracovné prostredie sa stiahne počas inštalácie a pri prvom spustení nahradí {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2631
+#: ui/app.slint:2633
 msgctxt "AppWindow"
 msgid "Another desktop downloads at setup and replaces {}."
 msgstr "Iné pracovné prostredie sa stiahne počas nastavenia a nahradí {}."
 
-#: ui/app.slint:2643 ui/app.slint:2760
+#: ui/app.slint:2645 ui/app.slint:2762
 msgctxt "AppWindow"
 msgid "installed"
 msgstr "nainštalované"
 
-#: ui/app.slint:2658
+#: ui/app.slint:2660
 msgctxt "AppWindow"
 msgid "Packages"
 msgstr "Balíky"
 
-#: ui/app.slint:2747
+#: ui/app.slint:2749
 msgctxt "AppWindow"
 msgid "Choose a kernel"
 msgstr "Vyberte jadro"
 
-#: ui/app.slint:2748
+#: ui/app.slint:2750
 msgctxt "AppWindow"
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "Iné jadro sa nainštaluje pri prvom spustení nainštalovaného systému."
 
-#: ui/app.slint:2748
+#: ui/app.slint:2750
 msgctxt "AppWindow"
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "Iné jadro sa nainštaluje počas nastavenia a spustí sa pri ďalšom reštarte."
 
-#: ui/app.slint:2831 ui/app.slint:3579
+#: ui/app.slint:2833 ui/app.slint:3582
 msgctxt "AppWindow"
 msgid "Encryption"
 msgstr "Šifrovanie"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2832
+#: ui/app.slint:2834
 msgctxt "AppWindow"
 msgid "Armbian on {} cannot be read without the key."
 msgstr "Armbian na {} sa bez kľúča nedá prečítať."
 
-#: ui/app.slint:2840
+#: ui/app.slint:2842
 msgctxt "AppWindow"
 msgid "Encrypt Armbian"
 msgstr "Šifrovať Armbian"
 
-#: ui/app.slint:2841
+#: ui/app.slint:2843
 msgctxt "AppWindow"
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "Heslo odomkne Armbian pri každom spustení."
 
-#: ui/app.slint:2851
+#: ui/app.slint:2853
 msgctxt "AppWindow"
 msgid "Unlock with a FIDO security key (YubiKey)"
 msgstr "Odomykať bezpečnostným kľúčom FIDO (YubiKey)"
 
-#: ui/app.slint:2852
+#: ui/app.slint:2854
 msgctxt "AppWindow"
 msgid "Touch the key at each start. A recovery key unlocks without it."
 msgstr "Pri každom štarte sa dotknite kľúča. Bez neho odomkne obnovovací kľúč."
 
-#: ui/app.slint:2860
+#: ui/app.slint:2862
 msgctxt "AppWindow"
 msgid "Plug in the security key."
 msgstr "Pripojte bezpečnostný kľúč."
 
-#: ui/app.slint:2868
+#: ui/app.slint:2870
 msgctxt "AppWindow"
 msgid "Also log in with a touch"
 msgstr "Prihlasovať sa aj dotykom"
 
-#: ui/app.slint:2869
+#: ui/app.slint:2871
 msgctxt "AppWindow"
 msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
 msgstr "Prihlásenie, zamknutá obrazovka a sudo: pri prázdnom hesle stlačte Enter, potom sa dotknite kľúča."
 
-#: ui/app.slint:2882
+#: ui/app.slint:2884
 msgctxt "AppWindow"
 msgid "Passphrase"
 msgstr "Heslo na šifrovanie"
 
-#: ui/app.slint:2897
+#: ui/app.slint:2899
 msgctxt "AppWindow"
 msgid "Confirm passphrase"
 msgstr "Potvrdenie hesla"
 
-#: ui/app.slint:2901
+#: ui/app.slint:2903
 msgctxt "AppWindow"
 msgid "The passphrases are not the same."
 msgstr "Heslá nie sú rovnaké."
 
-#: ui/app.slint:2913
+#: ui/app.slint:2915
 msgctxt "AppWindow"
 msgid "No passphrase: unlocks itself, no protection if stolen."
 msgstr "Bez hesla: odomkne sa sám, bez ochrany pri krádeži."
 
-#: ui/app.slint:2957
+#: ui/app.slint:2959
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Celé meno"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2958 ui/app.slint:2976
+#: ui/app.slint:2960 ui/app.slint:2978
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "z {}"
 
-#: ui/app.slint:2975
+#: ui/app.slint:2977
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Miestne meno"
 
-#: ui/app.slint:3030
+#: ui/app.slint:3032
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Shell"
 
-#: ui/app.slint:3070 ui/app.slint:3552
+#: ui/app.slint:3072 ui/app.slint:3555
 msgctxt "AppWindow"
 msgid "Desktop"
 msgstr "Pracovné prostredie"
 
-#: ui/app.slint:3083 ui/app.slint:3566
+#: ui/app.slint:3085 ui/app.slint:3569
 msgctxt "AppWindow"
 msgid "Kernel"
 msgstr "Jadro"
 
-#: ui/app.slint:3097
+#: ui/app.slint:3099
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Zakázať prihlásenie roota heslom cez SSH"
 
-#: ui/app.slint:3099
+#: ui/app.slint:3101
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root sa cez SSH prihlasuje len kľúčom: importované kľúče SSH platia aj pre roota."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3111
+#: ui/app.slint:3113
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
@@ -465,351 +465,350 @@ msgstr[0] "Importovať {n} kľúč SSH"
 msgstr[1] "Importovať {n} kľúče SSH"
 msgstr[2] "Importovať {n} kľúčov SSH"
 
-#: ui/app.slint:3121
+#: ui/app.slint:3123
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "Použiť armbian-dotfiles"
 
-#: ui/app.slint:3219
+#: ui/app.slint:3221
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Zavrieť"
 
-#: ui/app.slint:3233
+#: ui/app.slint:3235
 msgctxt "AppWindow"
 msgid "Later"
 msgstr "Neskôr"
 
-#: ui/app.slint:3245
+#: ui/app.slint:3247
 msgctxt "AppWindow"
 msgid "Restart now"
 msgstr "Reštartovať teraz"
 
-#: ui/app.slint:3259
+#: ui/app.slint:3261
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Pokračovať v textovom režime"
 
-#: ui/app.slint:3348
+#: ui/app.slint:3350
 msgctxt "AppWindow"
 msgid "Install to another drive?"
 msgstr "Nainštalovať na iný disk?"
 
-#: ui/app.slint:3349
+#: ui/app.slint:3351
 msgctxt "AppWindow"
 msgid "Install next to Windows?"
 msgstr "Inštalovať vedľa Windows?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3350
+#: ui/app.slint:3352
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "Vymazať {}?"
 
-#: ui/app.slint:3351
+#: ui/app.slint:3353
 msgctxt "AppWindow"
 msgid "Preparing the install"
 msgstr "Príprava inštalácie"
 
-#: ui/app.slint:3351
+#: ui/app.slint:3353
 msgctxt "AppWindow"
 msgid "Preparing the copy"
 msgstr "Príprava kópie"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3352
+#: ui/app.slint:3354
 msgctxt "AppWindow"
 msgid "Installing to {}"
 msgstr "Inštalácia na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3352
+#: ui/app.slint:3354
 msgctxt "AppWindow"
 msgid "Copying to {}"
 msgstr "Kopírovanie na {}"
 
-#: ui/app.slint:3353
+#: ui/app.slint:3355
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "Inštalácia dokončená"
 
-#: ui/app.slint:3353
+#: ui/app.slint:3355
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "Kopírovanie dokončené"
 
-#: ui/app.slint:3354
+#: ui/app.slint:3356
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "Vyberte, odkiaľ bude systém bežať."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3355
+#: ui/app.slint:3357
 msgctxt "AppWindow"
 msgid "Own partition on {}. Windows and its files stay."
 msgstr "Vlastný oddiel na {}. Windows a súbory zostanú."
 
-#: ui/app.slint:3356
+#: ui/app.slint:3358
 msgctxt "AppWindow"
 msgid "New partitions. Advanced: file system, encryption."
 msgstr "Nové oddiely. Rozšírené: súborový systém, šifrovanie."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3357
+#: ui/app.slint:3359
 msgctxt "AppWindow"
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Inštalácia vytvorí nové oddiely so súborovým systémom {}. Na šifrovanie alebo iný súborový systém použite armbian-install."
 
-#: ui/app.slint:3358
+#: ui/app.slint:3360
 msgctxt "AppWindow"
 msgid "Copies this system as it is. Advanced: a new install."
 msgstr "Skopíruje tento systém, ako je. Rozšírené: nová inštalácia."
 
-#: ui/app.slint:3359
+#: ui/app.slint:3361
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Kópia je tento systém taký, aký je. Pre vlastné oddiely, šifrovanie alebo súborový systém ho naďalej používajte z tohto média a neskôr použite armbian-install."
 
-#: ui/app.slint:3360
+#: ui/app.slint:3363
 msgctxt "AppWindow"
 msgid "Touch the security key when it blinks. Do not power off."
 msgstr "Keď bezpečnostný kľúč zabliká, dotknite sa ho. Nevypínajte počítač."
 
-#: ui/app.slint:3361
+#: ui/app.slint:3364
 msgctxt "AppWindow"
 msgid "Making Windows smaller. This can take some minutes. Do not power off."
 msgstr "Zmenšovanie Windows. Môže to trvať niekoľko minút. Nevypínajte počítač."
 
-#: ui/app.slint:3362
+#: ui/app.slint:3365
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Kontrola diskov a ukladanie otvorených súborov. Nevypínajte počítač."
 
-#: ui/app.slint:3363
+#: ui/app.slint:3366
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Nevypínajte počítač."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3364
+#: ui/app.slint:3367
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again. In the boot menu, choose Armbian or Windows."
 msgstr "Inštalácia trvala {} s. Vypnite počítač, vyberte inštalačné médium a znova ho zapnite. V ponuke spustenia zvoľte Armbian alebo Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3365
+#: ui/app.slint:3368
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Inštalácia trvala {} s. Vypnite počítač, vyberte inštalačné médium a potom počítač znova spustite."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3366
+#: ui/app.slint:3369
 msgctxt "AppWindow"
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Kopírovanie trvalo {} s. Vypnite počítač, vyberte inštalačné médium a potom počítač znova spustite."
 
-#: ui/app.slint:3378
+#: ui/app.slint:3381
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Vyskúšať bez inštalácie"
 
-#: ui/app.slint:3378
+#: ui/app.slint:3381
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Naďalej používať z tohto média"
 
-#: ui/app.slint:3379
+#: ui/app.slint:3382
 msgctxt "AppWindow"
 msgid "Install next to Windows on"
 msgstr "Inštalovať vedľa Windows na"
 
-#: ui/app.slint:3380
+#: ui/app.slint:3383
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "Nainštalovať tento systém na"
 
-#: ui/app.slint:3380
+#: ui/app.slint:3383
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Skopírovať tento systém na"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3400
+#: ui/app.slint:3403
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Všetky oddiely a všetky údaje na {} sa stratia."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3405 ui/app.slint:3452
+#: ui/app.slint:3408 ui/app.slint:3455
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Vymazať všetky údaje na {}"
 
-#: ui/app.slint:3414
+#: ui/app.slint:3417
 msgctxt "AppWindow"
 msgid "Write u-boot to the SPI flash"
 msgstr "Zapísať u-boot do SPI flash"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3415
+#: ui/app.slint:3418
 msgctxt "AppWindow"
 msgid "The board starts from {} only this way. It replaces the bootloader in SPI."
 msgstr "Doska sa z {} spustí len takto. Nahradí zavádzač v SPI."
 
-#: ui/app.slint:3433
+#: ui/app.slint:3436
 msgctxt "AppWindow"
 msgid "New partition"
 msgstr "Nový oddiel"
 
-#: ui/app.slint:3433
+#: ui/app.slint:3436
 msgctxt "AppWindow"
 msgid "Replace the Linux on"
 msgstr "Nahradiť Linux na"
 
-#: ui/app.slint:3434
+#: ui/app.slint:3437
 msgctxt "AppWindow"
 msgid "Free space first, then space from Windows"
 msgstr "Najprv voľné miesto, potom miesto z Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3447
+#: ui/app.slint:3450
 msgctxt "AppWindow"
 msgid "{} is too small for Armbian."
 msgstr "{} je pre Armbian príliš malý."
 
-#: ui/app.slint:3453
+#: ui/app.slint:3456
 msgctxt "AppWindow"
 msgid "Windows does not change."
 msgstr "Windows sa nezmení."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3466
+#: ui/app.slint:3469
 msgctxt "AppWindow"
 msgid "Size for Armbian: {} GiB"
 msgstr "Veľkosť pre Armbian: {} GiB"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3481
+#: ui/app.slint:3484
 msgctxt "AppWindow"
 msgid "Windows gets {} GiB smaller."
 msgstr "Windows sa zmenší o {} GiB."
 
-#: ui/app.slint:3482
+#: ui/app.slint:3485
 msgctxt "AppWindow"
 msgid "Only free space is used. Windows does not change."
 msgstr "Použije sa len voľné miesto. Windows sa nezmení."
 
-#: ui/app.slint:3489
+#: ui/app.slint:3492
 msgctxt "AppWindow"
 msgid "There is not enough free space for Armbian, and Windows cannot get smaller."
 msgstr "Pre Armbian nie je dosť voľného miesta a Windows nemožno zmenšiť."
 
-#: ui/app.slint:3501
+#: ui/app.slint:3504
 msgctxt "AppWindow"
 msgid "Back up first: a power cut can damage Windows."
 msgstr "Najprv zálohujte: výpadok prúdu môže poškodiť Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3506
+#: ui/app.slint:3509
 msgctxt "AppWindow"
 msgid "Make Windows smaller on {}"
 msgstr "Zmenšiť Windows na {}"
 
-#: ui/app.slint:3519
+#: ui/app.slint:3522
 msgctxt "AppWindow"
 msgid "Advanced"
 msgstr "Rozšírené"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3520
+#: ui/app.slint:3523
 msgctxt "AppWindow"
 msgid "{} · encrypted"
 msgstr "{} · šifrované"
 
-#: ui/app.slint:3529
+#: ui/app.slint:3532
 msgctxt "AppWindow"
 msgid "File system"
 msgstr "Súborový systém"
 
-#: ui/app.slint:3592
+#: ui/app.slint:3595
 msgctxt "AppWindow"
 msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
 msgstr "Obnovovací kľúč. Zapíšte si ho a uschovajte: odomkne Armbian bez bezpečnostného kľúča. Znova sa nezobrazí."
 
-#: ui/app.slint:3607
+#: ui/app.slint:3610
 msgctxt "AppWindow"
 msgid "I wrote down the recovery key"
 msgstr "Obnovovací kľúč mám zapísaný"
 
-#: ui/app.slint:3618
+#: ui/app.slint:3621
 msgctxt "AppWindow"
 msgid "Writing the recovery key file"
 msgstr "Zapisujem súbor obnovovacieho kľúča"
 
-#. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3618
+#: ui/app.slint:3621
 msgctxt "AppWindow"
-msgid "Write the recovery key file to {}"
-msgstr "Zapísať súbor obnovovacieho kľúča na {}"
+msgid "Write the recovery key to the USB stick"
+msgstr "Zapísať obnovovací kľúč na USB kľúč"
 
-#: ui/app.slint:3628
+#: ui/app.slint:3631
 msgctxt "AppWindow"
 msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
 msgstr "Voliteľné: pripojte USB kľúč s FAT alebo exFAT. Môže uchovať súbor obnovovacieho kľúča."
 
-#: ui/app.slint:3654
+#: ui/app.slint:3657
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Spustiť bez inštalácie"
 
-#: ui/app.slint:3654
+#: ui/app.slint:3657
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Ponechať toto médium a spustiť"
 
-#: ui/app.slint:3655
+#: ui/app.slint:3658
 msgctxt "AppWindow"
 msgid "Install next to Windows"
 msgstr "Inštalovať vedľa Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3656
+#: ui/app.slint:3659
 msgctxt "AppWindow"
 msgid "Install to {}"
 msgstr "Nainštalovať na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:3656
+#: ui/app.slint:3659
 msgctxt "AppWindow"
 msgid "Copy to {}"
 msgstr "Kopírovať na {}"
 
-#: ui/app.slint:3657
+#: ui/app.slint:3660
 msgctxt "AppWindow"
 msgid "Install"
 msgstr "Inštalovať"
 
-#: ui/app.slint:3658
+#: ui/app.slint:3661
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Vymazať a nainštalovať"
 
-#: ui/app.slint:3658
+#: ui/app.slint:3661
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Vymazať a skopírovať"
 
-#: ui/app.slint:3659
+#: ui/app.slint:3662
 msgctxt "AppWindow"
 msgid "Powering off"
 msgstr "Vypínanie"
 
-#: ui/app.slint:3660
+#: ui/app.slint:3663
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Vypnúť"
 
-#: ui/app.slint:3674
+#: ui/app.slint:3677
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Späť"
@@ -844,11 +843,26 @@ msgctxt "VirtualKeyboard"
 msgid "Hide"
 msgstr "Skryť"
 
-#: src/clone.rs:218
+#. Keep the {} and {n} places: the program fills them.
+#: src/clone.rs:41
+msgid "Touch the security key ({} of {}). This touch registers the key for login."
+msgstr "Dotknite sa bezpečnostného kľúča ({} z {}). Tento dotyk zaregistruje kľúč na prihlásenie."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/clone.rs:42
+msgid "Touch the security key ({} of {}). This touch makes the disk key."
+msgstr "Dotknite sa bezpečnostného kľúča ({} z {}). Tento dotyk vytvorí kľúč disku."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/clone.rs:43
+msgid "Touch the security key again ({} of {}). This touch confirms the disk key."
+msgstr "Znova sa dotknite bezpečnostného kľúča ({} z {}). Tento dotyk potvrdí kľúč disku."
+
+#: src/clone.rs:249
 msgid "encrypted"
 msgstr "šifrované"
 
-#: src/clone.rs:249
+#: src/clone.rs:280
 msgid "Windows uses BitLocker. Armbian cannot make it smaller. In Windows, run manage-bde -off C:, wait until it is decrypted, then start again."
 msgstr "Windows používa BitLocker. Armbian ho nemôže zmenšiť. Vo Windows spustite manage-bde -off C:, počkajte na dešifrovanie a potom začnite znova."
 
@@ -939,15 +953,15 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "Prihlásený ako {}. Commity používajú {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:330 src/tui.rs:1799 src/tui.rs:1931
+#: src/main.rs:330 src/tui.rs:1803 src/tui.rs:1935
 msgid "GitHub setup skipped: {}"
 msgstr "Nastavenie GitHubu preskočené: {}"
 
-#: src/main.rs:355 src/tui.rs:2321
+#: src/main.rs:355 src/tui.rs:2325
 msgid "The new kernel starts after a restart."
 msgstr "Nové jadro sa spustí po reštarte."
 
-#: src/main.rs:414 src/tui.rs:1059
+#: src/main.rs:414 src/tui.rs:1062
 msgid "Changes are lost at power-off."
 msgstr "Zmeny sa pri vypnutí stratia."
 
@@ -961,73 +975,73 @@ msgid "The desktop choice cannot be saved: {}"
 msgstr "Výber pracovného prostredia nemožno uložiť: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:549 src/tui.rs:1131
+#: src/main.rs:549 src/tui.rs:1134
 msgid "The kernel choice cannot be saved: {}"
 msgstr "Výber jadra nemožno uložiť: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:591
+#: src/main.rs:597
 msgid "The install failed: {}"
 msgstr "Inštalácia zlyhala: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:591 src/tui.rs:1089
+#: src/main.rs:597 src/tui.rs:1092
 msgid "The copy failed: {}"
 msgstr "Kopírovanie zlyhalo: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:619
+#: src/main.rs:625
 msgid "Cannot save the answers: {}"
 msgstr "Odpovede sa nedajú uložiť: {}"
 
-#: src/main.rs:670 src/tui.rs:908
+#: src/main.rs:676 src/tui.rs:911
 msgid "Searching for networks"
 msgstr "Hľadanie sietí"
 
-#: src/main.rs:700 src/tui.rs:937
+#: src/main.rs:706 src/tui.rs:940
 msgid "No networks found."
 msgstr "Nenašli sa žiadne siete."
 
-#: src/main.rs:1417 src/tui.rs:1693
+#: src/main.rs:1423 src/tui.rs:1697
 msgid "Enter the password of the network."
 msgstr "Zadajte heslo siete."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1422 src/tui.rs:1698 src/tui.rs:1918
+#: src/main.rs:1428 src/tui.rs:1702 src/tui.rs:1922
 msgid "Connecting to {}"
 msgstr "Pripájanie k {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1514 src/tui.rs:1761
+#: src/main.rs:1520 src/tui.rs:1765
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Nevykonané v skúšobnom behu: pridanie kľúča SSH tohto zariadenia do účtu GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1517 src/tui.rs:1758
+#: src/main.rs:1523 src/tui.rs:1762
 msgid "Dry run. Written to {}:"
 msgstr "Skúšobný beh. Zapísané do {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1518 src/main.rs:1522 src/tui.rs:1765 src/tui.rs:1776 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1524 src/main.rs:1528 src/tui.rs:1769 src/tui.rs:1780 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nedá sa zapísať {}: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1579 src/tui.rs:1277
+#: src/main.rs:1585 src/tui.rs:1281
 msgid "{} has the recovery key file. With the stick plugged in, Armbian starts without the security key."
 msgstr "{} obsahuje súbor obnovovacieho kľúča. S pripojeným kľúčom Armbian naštartuje bez bezpečnostného kľúča."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1583 src/tui.rs:1279
+#: src/main.rs:1589 src/tui.rs:1283
 msgid "The recovery key file was not written: {}"
 msgstr "Súbor obnovovacieho kľúča nebol zapísaný: {}"
 
-#: src/main.rs:1681 src/tui.rs:2100
+#: src/main.rs:1687 src/tui.rs:2104
 msgid "Checking the network"
 msgstr "Kontrola siete"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2587
+#: src/tui.rs:2594
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} kľúč z {} · používateľ {}"
@@ -1035,458 +1049,458 @@ msgstr[1] "{n} kľúče z {} · používateľ {}"
 msgstr[2] "{n} kľúčov z {} · používateľ {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:522
+#: src/tui.rs:525
 msgid "The setup continues on {}."
 msgstr "Nastavenie pokračuje na {}."
 
-#: src/tui.rs:1111
+#: src/tui.rs:1114
 msgid "no encryption"
 msgstr "bez šifrovania"
 
-#: src/tui.rs:1111 src/tui.rs:2409
+#: src/tui.rs:1114 src/tui.rs:2413
 msgid "passphrase"
 msgstr "heslo"
 
-#: src/tui.rs:1114
+#: src/tui.rs:1117
 msgid "FIDO security key (YubiKey)"
 msgstr "bezpečnostný kľúč FIDO (YubiKey)"
 
-#: src/tui.rs:1204
+#: src/tui.rs:1208
 msgid "Type yes to erase the drive."
 msgstr "Zadajte yes na vymazanie disku."
 
-#: src/tui.rs:1235
+#: src/tui.rs:1239
 msgid "Type a passphrase."
 msgstr "Zadajte heslo."
 
-#: src/tui.rs:1255
+#: src/tui.rs:1259
 msgid "The passphrases are not the same."
 msgstr "Heslá nie sú rovnaké."
 
-#: src/tui.rs:1470 src/wizard.rs:1336
+#: src/tui.rs:1474 src/wizard.rs:1336
 msgid "Enter a password."
 msgstr "Zadajte heslo."
 
-#: src/tui.rs:1491 src/tui.rs:1887
+#: src/tui.rs:1495 src/tui.rs:1891
 msgid "the passwords do not match"
 msgstr "heslá sa nezhodujú"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1724
+#: src/tui.rs:1728
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Rozloženie klávesnice {} sa nedá načítať. Klávesnica zostane bez zmeny."
 
-#: src/tui.rs:1925 src/wizard.rs:663
+#: src/tui.rs:1929 src/wizard.rs:663
 msgid "Setting the language"
 msgstr "Nastavenie jazyka"
 
-#: src/tui.rs:1990 src/tui.rs:1992 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2027 src/tui.rs:2030 src/tui.rs:2031
+#: src/tui.rs:1994 src/tui.rs:1996 src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2031 src/tui.rs:2034 src/tui.rs:2035
 msgid "next"
 msgstr "ďalej"
 
-#: src/tui.rs:1990 src/tui.rs:2001 src/tui.rs:2003 src/tui.rs:2004 src/tui.rs:2005 src/tui.rs:2006 src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2009 src/tui.rs:2017 src/tui.rs:2028 src/tui.rs:2030 src/tui.rs:2031 src/tui.rs:2032
+#: src/tui.rs:1994 src/tui.rs:2005 src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2009 src/tui.rs:2010 src/tui.rs:2011 src/tui.rs:2012 src/tui.rs:2013 src/tui.rs:2021 src/tui.rs:2032 src/tui.rs:2034 src/tui.rs:2035 src/tui.rs:2036
 msgid "back"
 msgstr "späť"
 
-#: src/tui.rs:1990
+#: src/tui.rs:1994
 msgid "quit"
 msgstr "koniec"
 
-#: src/tui.rs:1992
+#: src/tui.rs:1996
 msgid "customize"
 msgstr "prispôsobiť"
 
-#: src/tui.rs:1994
+#: src/tui.rs:1998
 msgid "sign in to GitHub"
 msgstr "prihlásiť sa do GitHubu"
 
-#: src/tui.rs:2001
+#: src/tui.rs:2005
 msgid "try again"
 msgstr "skúsiť znova"
 
-#: src/tui.rs:2002
+#: src/tui.rs:2006
 msgid "cancel"
 msgstr "zrušiť"
 
-#: src/tui.rs:2005 src/tui.rs:2006 src/tui.rs:2021
+#: src/tui.rs:2009 src/tui.rs:2010 src/tui.rs:2025
 msgid "finish"
 msgstr "dokončiť"
 
-#: src/tui.rs:2006 src/tui.rs:2007 src/tui.rs:2030 src/tui.rs:2032
+#: src/tui.rs:2010 src/tui.rs:2011 src/tui.rs:2034 src/tui.rs:2036
 msgid "change"
 msgstr "zmeniť"
 
-#: src/tui.rs:2007 src/tui.rs:2008 src/tui.rs:2011 src/tui.rs:2023
+#: src/tui.rs:2011 src/tui.rs:2012 src/tui.rs:2015 src/tui.rs:2027
 msgid "choose"
 msgstr "vybrať"
 
-#: src/tui.rs:2008 src/tui.rs:2023
+#: src/tui.rs:2012 src/tui.rs:2027
 msgid "select"
 msgstr "zvoliť"
 
-#: src/tui.rs:2009
+#: src/tui.rs:2013
 msgid "save"
 msgstr "uložiť"
 
-#: src/tui.rs:2012 src/tui.rs:2017
+#: src/tui.rs:2016 src/tui.rs:2021
 msgid "connect"
 msgstr "pripojiť"
 
-#: src/tui.rs:2013
+#: src/tui.rs:2017
 msgid "scan"
 msgstr "hľadať"
 
-#: src/tui.rs:2014 src/tui.rs:2207 src/tui.rs:2616
+#: src/tui.rs:2018 src/tui.rs:2211 src/tui.rs:2623
 msgid "keyboard"
 msgstr "klávesnica"
 
-#: src/tui.rs:2015
+#: src/tui.rs:2019
 msgid "skip"
 msgstr "preskočiť"
 
-#: src/tui.rs:2018
+#: src/tui.rs:2022
 msgid "text setup"
 msgstr "textové nastavenie"
 
-#: src/tui.rs:2019
+#: src/tui.rs:2023
 msgid "restart now"
 msgstr "reštartovať teraz"
 
-#: src/tui.rs:2019
+#: src/tui.rs:2023
 msgid "later"
 msgstr "neskôr"
 
-#: src/tui.rs:2020
+#: src/tui.rs:2024
 msgid "login"
 msgstr "prihlásenie"
 
-#: src/tui.rs:2027 src/tui.rs:2032
+#: src/tui.rs:2031 src/tui.rs:2036
 msgid "erase and install"
 msgstr "vymazať a nainštalovať"
 
-#: src/tui.rs:2027
+#: src/tui.rs:2031
 msgid "erase and copy"
 msgstr "vymazať a skopírovať"
 
-#: src/tui.rs:2037
+#: src/tui.rs:2041
 msgid "write the key file to the USB stick"
 msgstr "zapísať súbor kľúča na USB kľúč"
 
-#: src/tui.rs:2039
+#: src/tui.rs:2043
 msgid "I wrote it down, power off"
 msgstr "mám zapísané, vypnúť"
 
-#: src/tui.rs:2042
+#: src/tui.rs:2046
 msgid "power off"
 msgstr "vypnúť"
 
-#: src/tui.rs:2112
+#: src/tui.rs:2116
 msgid "Welcome to Armbian."
 msgstr "Vitajte v Armbiane."
 
-#: src/tui.rs:2116
+#: src/tui.rs:2120
 msgid "@name"
 msgstr "@meno"
 
-#: src/tui.rs:2117
+#: src/tui.rs:2121
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Vytvor nový účet – alebo napíš @meno a vyhľadám tvoj GitHub."
 
-#: src/tui.rs:2130
+#: src/tui.rs:2134
 msgid "username"
 msgstr "meno používateľa"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2138 src/tui.rs:2271
+#: src/tui.rs:2142 src/tui.rs:2275
 msgid "password for {}"
 msgstr "heslo pre {}"
 
-#: src/tui.rs:2141
+#: src/tui.rs:2145
 msgid "also for root"
 msgstr "platí aj pre root"
 
-#: src/tui.rs:2145
+#: src/tui.rs:2149
 msgid "repeat the password"
 msgstr "zopakuj heslo"
 
-#: src/tui.rs:2153
+#: src/tui.rs:2157
 msgid "kernel"
 msgstr "jadro"
 
-#: src/tui.rs:2155
+#: src/tui.rs:2159
 msgid "installed"
 msgstr "nainštalované"
 
-#: src/tui.rs:2161
+#: src/tui.rs:2165
 msgid "Another kernel installs at the first start of the installed system."
 msgstr "Iné jadro sa nainštaluje pri prvom spustení nainštalovaného systému."
 
-#: src/tui.rs:2161
+#: src/tui.rs:2165
 msgid "Another kernel installs at setup and starts at the next restart."
 msgstr "Iné jadro sa nainštaluje počas nastavenia a spustí sa pri ďalšom reštarte."
 
-#: src/tui.rs:2196 src/tui.rs:2617
+#: src/tui.rs:2200 src/tui.rs:2624
 msgid "name"
 msgstr "celé meno"
 
-#: src/tui.rs:2197 src/tui.rs:2618
+#: src/tui.rs:2201 src/tui.rs:2625
 msgid "local username"
 msgstr "miestne používateľské meno"
 
-#: src/tui.rs:2207 src/tui.rs:2615
+#: src/tui.rs:2211 src/tui.rs:2622
 msgid "time zone"
 msgstr "časové pásmo"
 
-#: src/tui.rs:2207 src/tui.rs:2614
+#: src/tui.rs:2211 src/tui.rs:2621
 msgid "language"
 msgstr "jazyk"
 
-#: src/tui.rs:2207 src/tui.rs:2623
+#: src/tui.rs:2211 src/tui.rs:2630
 msgid "desktop"
 msgstr "pracovné prostredie"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2224
 msgid "Nothing found."
 msgstr "Nič sa nenašlo."
 
-#: src/tui.rs:2243
+#: src/tui.rs:2247
 msgid "Wi-Fi network"
 msgstr "sieť Wi-Fi"
 
-#: src/tui.rs:2256 src/tui.rs:2257
+#: src/tui.rs:2260 src/tui.rs:2261
 msgid "open"
 msgstr "otvorená"
 
-#: src/tui.rs:2281
+#: src/tui.rs:2285
 msgid "Setup failed"
 msgstr "Nastavenie zlyhalo"
 
-#: src/tui.rs:2288
+#: src/tui.rs:2292
 msgid "setting up"
 msgstr "nastavujem"
 
-#: src/tui.rs:2304
+#: src/tui.rs:2308
 msgid "ready"
 msgstr "pripravené"
 
-#: src/tui.rs:2317
+#: src/tui.rs:2321
 msgid "Dry run: nothing changed."
 msgstr "Skúšobný beh: nič sa nezmenilo."
 
-#: src/tui.rs:2336
+#: src/tui.rs:2340
 msgid "install to another drive?"
 msgstr "nainštalovať na iný disk?"
 
-#: src/tui.rs:2338
+#: src/tui.rs:2342
 msgid "Choose where this system runs."
 msgstr "Vyberte, odkiaľ bude systém bežať."
 
-#: src/tui.rs:2344
+#: src/tui.rs:2348
 msgid "try without installing"
 msgstr "vyskúšať bez inštalácie"
 
-#: src/tui.rs:2345
+#: src/tui.rs:2349
 msgid "keep running from this media"
 msgstr "naďalej používať z tohto média"
 
-#: src/tui.rs:2346
+#: src/tui.rs:2350
 msgid "install to"
 msgstr "nainštalovať na"
 
-#: src/tui.rs:2347
+#: src/tui.rs:2351
 msgid "copy to"
 msgstr "skopírovať na"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2373
+#: src/tui.rs:2377
 msgid "All partitions and all data on {} are lost."
 msgstr "Všetky oddiely a všetky údaje na {} sa stratia."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2379
+#: src/tui.rs:2383
 msgid "The install makes new partitions with a {} file system. The next step offers encryption."
 msgstr "Inštalácia vytvorí nové oddiely so súborovým systémom {}. Ďalší krok ponúkne šifrovanie."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2381
+#: src/tui.rs:2385
 msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr "Inštalácia vytvorí nové oddiely so súborovým systémom {}. Na šifrovanie alebo iný súborový systém použite armbian-install."
 
-#: src/tui.rs:2384
+#: src/tui.rs:2388
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Kópia je tento systém taký, aký je. Pre vlastné oddiely, šifrovanie alebo súborový systém ho naďalej používajte z tohto média a neskôr použite armbian-install."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2388
+#: src/tui.rs:2392
 msgid "type yes to erase {}"
 msgstr "zadajte yes na vymazanie {}"
 
-#: src/tui.rs:2396
+#: src/tui.rs:2400
 msgid "encryption"
 msgstr "šifrovanie"
 
-#: src/tui.rs:2402
+#: src/tui.rs:2406
 msgid "Anyone with the disk can read Armbian."
 msgstr "Kto má disk, môže Armbian čítať."
 
-#: src/tui.rs:2403 src/tui.rs:2416
+#: src/tui.rs:2407 src/tui.rs:2420
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "Heslo odomkne Armbian pri každom spustení."
 
-#: src/tui.rs:2404
+#: src/tui.rs:2408
 msgid "Touch the key at each start. A recovery key unlocks without it."
 msgstr "Pri každom štarte sa dotknite kľúča. Bez neho odomkne obnovovací kľúč."
 
-#: src/tui.rs:2409
+#: src/tui.rs:2413
 msgid "confirm passphrase"
 msgstr "potvrdiť heslo"
 
-#: src/tui.rs:2420
+#: src/tui.rs:2424
 msgid "also log in with a touch?"
 msgstr "prihlasovať sa aj dotykom?"
 
-#: src/tui.rs:2422 src/tui.rs:2630
+#: src/tui.rs:2426 src/tui.rs:2637
 msgid "yes"
 msgstr "áno"
 
-#: src/tui.rs:2422 src/tui.rs:2630
+#: src/tui.rs:2426 src/tui.rs:2637
 msgid "no"
 msgstr "nie"
 
-#: src/tui.rs:2424
+#: src/tui.rs:2428
 msgid "Login, lock screen and sudo: press Enter on an empty password, then touch the key."
 msgstr "Prihlásenie, zamknutá obrazovka a sudo: pri prázdnom hesle stlačte Enter, potom sa dotknite kľúča."
 
-#: src/tui.rs:2429
+#: src/tui.rs:2433
 msgid "install complete"
 msgstr "inštalácia dokončená"
 
-#: src/tui.rs:2430
+#: src/tui.rs:2434
 msgid "copy complete"
 msgstr "kopírovanie dokončené"
 
-#: src/tui.rs:2431
+#: src/tui.rs:2435
 msgid "preparing the install"
 msgstr "príprava inštalácie"
 
-#: src/tui.rs:2432
+#: src/tui.rs:2436
 msgid "preparing the copy"
 msgstr "príprava kópie"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2433
+#: src/tui.rs:2437
 msgid "installing to {}"
 msgstr "inštalácia na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2434
+#: src/tui.rs:2438
 msgid "copying to {}"
 msgstr "kopírovanie na {}"
 
-#: src/tui.rs:2451
+#: src/tui.rs:2458
 msgid "Touch the security key when it blinks. Do not power off."
 msgstr "Keď bezpečnostný kľúč zabliká, dotknite sa ho. Nevypínajte počítač."
 
-#: src/tui.rs:2453
+#: src/tui.rs:2460
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Kontrola diskov a ukladanie otvorených súborov. Nevypínajte počítač."
 
-#: src/tui.rs:2455
+#: src/tui.rs:2462
 msgid "Do not power off."
 msgstr "Nevypínajte počítač."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2457
+#: src/tui.rs:2464
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Inštalácia trvala {} s. Vypnite počítač, vyberte inštalačné médium a potom počítač znova spustite."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2457
+#: src/tui.rs:2464
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Kopírovanie trvalo {} s. Vypnite počítač, vyberte inštalačné médium a potom počítač znova spustite."
 
-#: src/tui.rs:2466
+#: src/tui.rs:2473
 msgid "Recovery key. Write it down and keep it safe: it unlocks Armbian without the security key. It is not shown again."
 msgstr "Obnovovací kľúč. Zapíšte si ho a uschovajte: odomkne Armbian bez bezpečnostného kľúča. Znova sa nezobrazí."
 
-#: src/tui.rs:2474
+#: src/tui.rs:2481
 msgid "Optional: plug in a USB stick with FAT or exFAT. It can keep a recovery key file."
 msgstr "Voliteľné: pripojte USB kľúč s FAT alebo exFAT. Môže uchovať súbor obnovovacieho kľúča."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2476
+#: src/tui.rs:2483
 msgid "Write the recovery key file to {}"
 msgstr "Zapísať súbor obnovovacieho kľúča na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2493
+#: src/tui.rs:2500
 msgid "sign in to GitHub as {}"
 msgstr "prihlásenie do GitHubu ako {}"
 
-#: src/tui.rs:2502
+#: src/tui.rs:2509
 msgid "Asking GitHub for a code"
 msgstr "Žiadam GitHub o kód"
 
-#: src/tui.rs:2509
+#: src/tui.rs:2516
 msgid "On a phone or a computer, open"
 msgstr "Na telefóne alebo počítači otvor"
 
-#: src/tui.rs:2511
+#: src/tui.rs:2518
 msgid "and enter the code"
 msgstr "a zadaj kód"
 
-#: src/tui.rs:2515
+#: src/tui.rs:2522
 msgid "Waiting for GitHub"
 msgstr "Čakám na GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2581
+#: src/tui.rs:2588
 msgid "signed in to GitHub as {} · user {}"
 msgstr "prihlásený do GitHubu ako {} · používateľ {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2589
+#: src/tui.rs:2596
 msgid "found on {} · user {}"
 msgstr "nájdený na {} · používateľ {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2600
+#: src/tui.rs:2607
 msgid "enter looks up the account on {}"
 msgstr "enter vyhľadá účet na {}"
 
-#: src/tui.rs:2605
+#: src/tui.rs:2612
 msgid "only lowercase letters, digits, - and _"
 msgstr "len malé písmená, číslice, - a _"
 
-#: src/tui.rs:2608
+#: src/tui.rs:2615
 msgid "e.g. linus · @torvalds"
 msgstr "napr. linus · @torvalds"
 
-#: src/tui.rs:2613
+#: src/tui.rs:2620
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2619
+#: src/tui.rs:2626
 msgid "SSH keys"
 msgstr "kľúče SSH"
 
-#: src/tui.rs:2620
+#: src/tui.rs:2627
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2621
+#: src/tui.rs:2628
 msgid "disable root SSH password"
 msgstr "zakázať heslo roota pre SSH"
 
-#: src/tui.rs:2622
+#: src/tui.rs:2629
 msgid "push from this device"
 msgstr "pushovať z tohto zariadenia"
 
-#: src/tui.rs:2624
+#: src/tui.rs:2631
 msgid "packages"
 msgstr "balíky"
 
-#: src/tui.rs:2652
+#: src/tui.rs:2659
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminál je príliš malý: treba 60x16 alebo viac."
 
