@@ -1495,6 +1495,8 @@ export component AppWindow inherits Window {
 
     in property <string> error;
     in property <string> log;
+    // The GitHub setup waits for a touch of the security key: why. Empty: no touch.
+    in property <string> apply-touch;
     // Setup progress, 0 to 1.
     in property <float> progress;
     in property <bool> busy;
@@ -1843,7 +1845,7 @@ export component AppWindow inherits Window {
                         px: root.px;
                         small: true;
                         title: root.page == 0 ? root.status : root.apply-title;
-                        subtitle: root.page == 4 ? root.apply-status : "";
+                        subtitle: root.page == 4 && root.apply-touch != "" ? root.apply-touch : root.page == 4 ? root.apply-status : "";
                     }
 
                     HorizontalLayout {

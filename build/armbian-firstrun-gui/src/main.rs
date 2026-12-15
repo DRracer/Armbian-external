@@ -322,7 +322,12 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
         // A skipped GitHub setup: the account setup goes on, the page shows why at the end.
         let mut skipped = None;
         if let Some((g, user, preset, mut vars, gh_push)) = github {
-            let done = github::prepare(&g, &user, gh_push).and_then(|()| {
+            let w = weak.clone();
+            let touch = move |on: bool| {
+                let text = if on { tr("Touch the security key: it makes the GitHub push key.") } else { String::new() };
+                let _ = w.upgrade_in_event_loop(move |ui| ui.set_apply_touch(text.into()));
+            };
+            let done = github::prepare(&g, &user, gh_push, touch).and_then(|()| {
                 vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
                 wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
             });

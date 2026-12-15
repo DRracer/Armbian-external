@@ -652,7 +652,8 @@ pub struct Wizard {
 /// The step of the setup that a line of armbian-firstlogin starts. The text for the
 /// progress, to translate with tr().
 pub fn setup_step(line: &str) -> Option<&'static str> {
-    const STEPS: [(&str, &str); 11] = [
+    const STEPS: [(&str, &str); 12] = [
+        ("Touch the security key: it makes the GitHub push key.", n_("Touch the security key: it makes the GitHub push key.")),
         ("Switching the desktop", n_("Switching the desktop")),
         ("Switching the kernel", n_("Switching the kernel")),
         ("Waiting for system to finish booting", n_("Waiting for the system to start")),

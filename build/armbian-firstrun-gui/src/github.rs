@@ -202,6 +202,11 @@ pub fn key_title(hostname: &str, date: &str) -> String {
     format!("{hostname} (Armbian) {date}")
 }
 
+/// Name of the login key on the security key.
+pub fn sk_title(title: &str) -> String {
+    format!("{title} security key")
+}
+
 /// The manual steps when the GitHub setup was skipped. Both wizards show them.
 pub fn later_steps() -> String {
     tr("To set up GitHub later, run as the user:\n\
@@ -222,8 +227,11 @@ fn cmd_out(cmd: &str, args: &[&str]) -> String {
 /// Make the files for armbian-firstlogin in BUNDLE: a new SSH key of this device, added to
 /// the account for signing, and known_hosts. With `push`, the key is also added for login,
 /// and the gh login and the file "push" go to BUNDLE. Else the device only signs commits.
+/// With `push` and a FIDO2 security key plugged in, a second key on the security key
+/// (id_ed25519_sk) is the login key: a push needs a touch. Commits stay signed without one.
+/// `touch`: true while ssh-keygen waits for the touch, then false.
 /// `user`: the Linux username, for the key comment.
-pub fn prepare(s: &SignedIn, user: &str, push: bool) -> Result<(), String> {
+pub fn prepare(s: &SignedIn, user: &str, push: bool, mut touch: impl FnMut(bool)) -> Result<(), String> {
     let dir = BUNDLE;
     let _ = fs::remove_dir_all(dir);
     fs::DirBuilder::new().mode(0o700).create(dir).map_err(|e| format!("{dir}: {e}"))?;
@@ -241,6 +249,27 @@ pub fn prepare(s: &SignedIn, user: &str, push: bool) -> Result<(), String> {
     let public = fs::read_to_string(format!("{key}.pub")).map_err(|e| e.to_string())?.trim().to_string();
     let title = key_title(&hostname, &cmd_out("date", &["+%F"]));
     let body = serde_json::json!({ "title": title, "key": public }).to_string();
+    // The login key on the security key. No touch or another failure: the file key logs in.
+    let mut login_body = body.clone();
+    if push && crate::clone::key_present() {
+        let sk = format!("{dir}/id_ed25519_sk");
+        touch(true);
+        let ok = Command::new("ssh-keygen")
+            .args(["-q", "-t", "ed25519-sk", "-N", "", "-C", &format!("{user}@{hostname}"), "-f", &sk])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()
+            .is_ok_and(|s| s.success());
+        touch(false);
+        match fs::read_to_string(format!("{sk}.pub")) {
+            Ok(p) if ok => login_body = serde_json::json!({ "title": sk_title(&title), "key": p.trim() }).to_string(),
+            _ => {
+                let _ = fs::remove_file(&sk);
+                let _ = fs::remove_file(format!("{sk}.pub"));
+            }
+        }
+    }
     let (code, meta) = run_curl(&["-sS".into(), "--proto".into(), "=https".into(), "--max-time".into(), "10".into(), "-w".into(), "\n%{http_code}".into(), "https://api.github.com/meta".into()], None);
     // The host keys of github.com from the API: SSH then trusts no first answer. Get them
     // first: a failure then leaves no unused key in the account.
@@ -264,9 +293,9 @@ pub fn prepare(s: &SignedIn, user: &str, push: bool) -> Result<(), String> {
         let _ = fs::remove_dir_all(dir);
         return Err(e);
     }
-    let paths: &[&str] = if push { &["/user/keys", "/user/ssh_signing_keys"] } else { &["/user/ssh_signing_keys"] };
-    for (i, path) in paths.iter().enumerate() {
-        let (code, answer) = api(&s.token, path, Some(&body));
+    let paths: &[(&str, &str)] = if push { &[("/user/keys", &login_body), ("/user/ssh_signing_keys", &body)] } else { &[("/user/ssh_signing_keys", &body)] };
+    for (i, (path, body)) in paths.iter().enumerate() {
+        let (code, answer) = api(&s.token, path, Some(body));
         // Only 201 adds the key. 422 is also a validation error: the key is new here.
         if code != 201 {
             let _ = fs::remove_dir_all(dir);

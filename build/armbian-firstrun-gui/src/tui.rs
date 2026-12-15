@@ -46,6 +46,9 @@ struct Palette {
 
 /// The Linux console has 16 colors: the wizard sets them to the colors of the design
 /// while it runs (escape sequence ESC ] P), and the console palette comes back at the end.
+/// The setup line while ssh-keygen waits for a touch of the security key (wizard::setup_step).
+const TOUCH_GITHUB: &str = "Touch the security key: it makes the GitHub push key.";
+
 const CONSOLE_PALETTE: [(char, &str); 8] =
     [('1', "ff8f6b"), ('2', "8fd18f"), ('3', "f28a2e"), ('5', "f26522"), ('6', "6c6c6c"), ('7', "e4e4e4"), ('8', "a8a8a8"), ('F', "ffffff")];
 
@@ -1012,6 +1015,12 @@ impl App {
         let mut end = None;
         while let Ok(m) = rx.try_recv() {
             match m {
+                // The touch is over: its line goes.
+                ApplyMsg::Line(_, l) if l.is_empty() => {
+                    if self.step_text == TOUCH_GITHUB {
+                        self.step_text = "";
+                    }
+                }
                 ApplyMsg::Line(p, l) => {
                     self.progress = p;
                     if let Some(step) = wizard::setup_step(&l) {
@@ -1795,7 +1804,12 @@ impl App {
             // GitHub first: the SSH key of the device goes to the account, the files go to
             // PRESET_GIT_HOME for armbian-firstlogin. A failure does not stop the setup.
             if let Some(g) = signed {
-                let done = github::prepare(&g, &user, push).and_then(|()| {
+                let t = tx.clone();
+                let touch = move |on: bool| {
+                    let text = if on { TOUCH_GITHUB } else { "" };
+                    let _ = t.send(ApplyMsg::Line(0.05, text.to_string()));
+                };
+                let done = github::prepare(&g, &user, push, touch).and_then(|()| {
                     vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
                     wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
                 });
