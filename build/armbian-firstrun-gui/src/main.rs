@@ -1616,6 +1616,7 @@ fn main() {
                 clone::retry();
                 ui.set_install_recovery_missing(false);
                 ui.set_install_recovery("".into());
+                show_install(&ui);
             }
             ui.set_install_sure(false);
             ui.set_install_spi_sure(false);

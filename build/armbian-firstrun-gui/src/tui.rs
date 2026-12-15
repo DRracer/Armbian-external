@@ -1316,7 +1316,7 @@ impl App {
                 KeyCode::Enter if self.recovery_missing => {
                     clone::retry();
                     self.recovery_missing = false;
-                    self.inst = Inst::Choose;
+                    self.install_start();
                 }
                 KeyCode::Enter if (self.recovery.is_none() && !self.recovery_missing) || self.stick_done => {
                     let _ = clone::poweroff();

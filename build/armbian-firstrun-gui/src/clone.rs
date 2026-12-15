@@ -18,7 +18,7 @@ use std::os::unix::process::CommandExt;
 use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 
 use crate::i18n::{fill, tr};
 
@@ -479,18 +479,20 @@ fn install_size(du: &str) -> Option<u64> {
     (used > 0).then(|| used + used / 4 + 2_000_000_000)
 }
 
-static TARGETS: OnceLock<Vec<Target>> = OnceLock::new();
+/// The drive list. retry() scans again: an install changes the drives.
+static TARGETS: Mutex<Option<&'static [Target]>> = Mutex::new(None);
 
 /// Find the drives in the background, at the start: the answer is ready at the end.
 pub fn probe() {
     std::thread::spawn(|| {
-        TARGETS.get_or_init(scan);
+        targets();
     });
 }
 
 /// The drives that the wizard offers. Empty: no copy, the wizard ends as before.
 pub fn targets() -> &'static [Target] {
-    TARGETS.get_or_init(scan)
+    let mut t = TARGETS.lock().unwrap_or_else(|e| e.into_inner());
+    *t.get_or_insert_with(|| Vec::leak(scan()))
 }
 
 /// The copies only, for the text wizard: it has no page for an install next to Windows,
@@ -689,9 +691,11 @@ fn start(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), S
 }
 
 /// Install again after an install without its recovery key: the drive scan needs the flag
-/// that the install removed.
+/// that the install removed. The list shows the drives as they are now.
 pub fn retry() {
     let _ = std::fs::File::create(DEFER_FLAG);
+    let list = Vec::leak(scan());
+    *TARGETS.lock().unwrap_or_else(|e| e.into_inner()) = Some(list);
 }
 
 /// Keep running from this media: the deferred resize runs now. A live ISO has no resize.
