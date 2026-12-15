@@ -602,8 +602,17 @@ fn install_args(t: &Target, c: &Choice, live: bool, efi: bool) -> Vec<String> {
     a.into_iter().map(String::from).collect()
 }
 
+/// A user whose login key a failed attempt left: no install until the key is gone.
+static LEFT_KEY: Mutex<Option<String>> = Mutex::new(None);
+
 fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), String> {
     let dev = t.dev.as_str();
+    // The copy takes the login keys to the installed system: a key left by a failed
+    // attempt must go first.
+    let left = LEFT_KEY.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    if let Some(user) = left {
+        remove_login(&user).map_err(|e| format!("The security key still logs {user} in: {e}. Remove it with armbian-security-key remove-login {user}, then start again."))?;
+    }
     // Scan again just before the change of the drive.
     if !still_listed(dev, targets(), &scan()) {
         return Err(format!("{dev} is not the listed drive any more. Check the drives, then start the copy again."));
@@ -646,14 +655,16 @@ fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), St
     r
 }
 
-/// Remove all login keys of `user`.
+/// Remove all login keys of `user`. A failure blocks the next install.
 fn remove_login(user: &str) -> Result<(), String> {
-    let o = Command::new("armbian-security-key").args(["remove-login", user]).stdin(Stdio::null()).output().map_err(|e| e.to_string())?;
-    if o.status.success() {
-        Ok(())
-    } else {
-        Err(String::from_utf8_lossy(&o.stderr).trim().to_string())
-    }
+    let r = Command::new("armbian-security-key")
+        .args(["remove-login", user])
+        .stdin(Stdio::null())
+        .output()
+        .map_err(|e| e.to_string())
+        .and_then(|o| if o.status.success() { Ok(()) } else { Err(String::from_utf8_lossy(&o.stderr).trim().to_string()) });
+    *LEFT_KEY.lock().unwrap_or_else(|e| e.into_inner()) = r.is_err().then(|| user.to_string());
+    r
 }
 
 /// Run armbian-install for `t` and report its percentages.
