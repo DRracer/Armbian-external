@@ -2080,6 +2080,8 @@ impl App {
                     vec![("enter".into(), enter), ("esc".into(), tr("back"))]
                 }
                 Inst::Crypt => vec![(self.g.leftright.into(), tr("change")), ("enter".into(), tr("next")), ("esc".into(), tr("back"))],
+                // Empty passphrase: Enter starts the install.
+                Inst::CryptPass if self.crypt_pass.is_empty() => vec![("enter".into(), tr("erase and install")), ("esc".into(), tr("back"))],
                 Inst::CryptPass | Inst::CryptPass2 => vec![("enter".into(), tr("next")), ("esc".into(), tr("back"))],
                 Inst::CryptLogin => vec![(self.g.leftright.into(), tr("change")), ("enter".into(), tr("erase and install")), ("esc".into(), tr("back"))],
                 Inst::Copying => vec![],
