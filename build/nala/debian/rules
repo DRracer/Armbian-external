@@ -8,7 +8,7 @@
 #   "rustc": put the newest such directory first in PATH.
 RUST_BIN := $(lastword $(sort $(wildcard /usr/lib/rust-1.*/bin)))
 export PATH := $(if $(RUST_BIN),$(RUST_BIN):)$(PATH)
-export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=-lto
 export CARGO_HOME = $(CURDIR)/debian/cargo_home
 export CARGO_TARGET_DIR = $(CURDIR)/target
 
