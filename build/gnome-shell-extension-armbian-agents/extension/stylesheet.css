@@ -1,0 +1,144 @@
+/* Armbian Agents. The popup uses the colors of the shell theme: text
+   colors are inherited, lines and tracks are translucent. */
+
+/* The robot and the Tiling Shell button use the icon spacing of the
+   system menu, so the two icons form one group. */
+#panel .panel-button.armbian-agents-button,
+#panel .panel-button.armbian-agents-neighbour {
+  -natural-hpadding: 0;
+  -minimum-hpadding: 0;
+}
+
+#panel .panel-button.armbian-agents-button .system-status-icon,
+#panel .panel-button.armbian-agents-neighbour .system-status-icon {
+  padding: 0;
+}
+
+.armbian-agents-panel {
+  width: 400px;
+  padding: 12px 16px;
+  spacing: 10px;
+}
+
+.armbian-agents-header {
+  spacing: 12px;
+}
+
+.armbian-agents-title {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.armbian-agents-subtitle,
+.armbian-agents-plan,
+.armbian-agents-hint,
+.armbian-agents-note,
+.armbian-agents-limit-left,
+.armbian-agents-limit-used {
+  font-size: 0.9em;
+  color: rgba(127, 127, 127, 1);
+}
+
+.armbian-agents-separator {
+  height: 1px;
+  background-color: rgba(127, 127, 127, 0.3);
+}
+
+.armbian-agents-list {
+  spacing: 14px;
+}
+
+.armbian-agents-agent {
+  spacing: 4px;
+}
+
+.armbian-agents-agent-head,
+.armbian-agents-names {
+  spacing: 8px;
+}
+
+.armbian-agents-name {
+  font-weight: bold;
+}
+
+.armbian-agents-limit {
+  spacing: 8px;
+  padding-left: 30px;
+}
+
+.armbian-agents-limit-title {
+  width: 100px;
+}
+
+.armbian-agents-limit-used {
+  width: 40px;
+  text-align: right;
+}
+
+.armbian-agents-limit-left {
+  width: 80px;
+}
+
+.armbian-agents-meter {
+  height: 6px;
+  border-radius: 3px;
+  background-color: rgba(127, 127, 127, 0.3);
+}
+
+.armbian-agents-meter-fill {
+  height: 6px;
+  border-radius: 3px;
+  background-color: #f3732a;
+}
+
+.armbian-agents-meter-fill.alarm {
+  background-color: #e01b24;
+}
+
+.armbian-agents-note {
+  padding-left: 30px;
+}
+
+.armbian-agents-icon-button {
+  padding: 6px;
+  border-radius: 99px;
+}
+
+.armbian-agents-icon-button:hover,
+.armbian-agents-icon-button:focus,
+.armbian-agents-button:hover,
+.armbian-agents-button:focus {
+  background-color: rgba(127, 127, 127, 0.25);
+}
+
+.armbian-agents-icon-button.starred {
+  color: #f6c344;
+}
+
+.armbian-agents-button {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background-color: rgba(127, 127, 127, 0.15);
+  font-weight: bold;
+}
+
+.armbian-agents-link {
+  color: #f3732a;
+  padding: 2px 0 2px 30px;
+}
+
+.armbian-agents-link:hover,
+.armbian-agents-link:focus {
+  text-decoration: underline;
+}
+
+.armbian-agents-status.error {
+  color: #e01b24;
+}
+
+.armbian-agents-code {
+  font-family: monospace;
+  font-size: 1.6em;
+  font-weight: bold;
+  padding: 6px;
+}

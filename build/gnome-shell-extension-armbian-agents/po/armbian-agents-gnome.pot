@@ -1,0 +1,122 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the gnome-shell-extension-armbian-agents package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-shell-extension-armbian-agents\n"
+"Report-Msgid-Bugs-To: https://github.com/armbian/external/issues\n"
+"POT-Creation-Date: 2026-12-16 23:46+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension/lib/button.js:22 extension/lib/panel.js:143
+msgid "AI agents"
+msgstr ""
+
+#: extension/lib/panel.js:23
+msgid "Session"
+msgstr ""
+
+#: extension/lib/panel.js:23
+msgid "Week"
+msgstr ""
+
+#: extension/lib/panel.js:23
+msgid "Month"
+msgstr ""
+
+#: extension/lib/panel.js:34
+msgid "{d} d {h} h"
+msgstr ""
+
+#: extension/lib/panel.js:36
+msgid "{h} h {m} min"
+msgstr ""
+
+#: extension/lib/panel.js:37
+msgid "{m} min"
+msgstr ""
+
+#: extension/lib/panel.js:100
+msgid "Code"
+msgstr ""
+
+#: extension/lib/panel.js:140
+msgid "Sign in to an agent. The first one becomes the default."
+msgstr ""
+
+#: extension/lib/panel.js:142
+msgid "Tokens today: {n}"
+msgstr ""
+
+#: extension/lib/panel.js:147
+msgid "Back"
+msgstr ""
+
+#: extension/lib/panel.js:149
+msgid "Check again"
+msgstr ""
+
+#: extension/lib/panel.js:151
+msgid "Start the default agent"
+msgstr ""
+
+#: extension/lib/panel.js:176
+msgid "Default agent"
+msgstr ""
+
+#: extension/lib/panel.js:176
+msgid "Make this the default agent"
+msgstr ""
+
+#: extension/lib/panel.js:180
+msgid "Start {name}"
+msgstr ""
+
+#: extension/lib/panel.js:183
+msgid "Sign in"
+msgstr ""
+
+#: extension/lib/panel.js:191
+msgid "{window}, {model}"
+msgstr ""
+
+#: extension/lib/panel.js:201
+msgid "Sign in again"
+msgstr ""
+
+#: extension/lib/panel.js:203
+msgid "Old values. {note}"
+msgstr ""
+
+#: extension/lib/panel.js:213
+msgid "Confirm this code on the sign-in page:"
+msgstr ""
+
+#: extension/lib/panel.js:226
+msgid "Open the sign-in page again"
+msgstr ""
+
+#: extension/lib/panel.js:228
+msgid "Back to the agents"
+msgstr ""
+
+#: extension/lib/panel.js:235
+msgid "Starting…"
+msgstr ""
+
+#: extension/lib/panel.js:263
+msgid "The sign-in did not finish."
+msgstr ""
+
+#: extension/lib/panel.js:279
+msgid "Checking the code…"
+msgstr ""

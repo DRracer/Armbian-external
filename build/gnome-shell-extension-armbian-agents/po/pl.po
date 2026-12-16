@@ -1,0 +1,116 @@
+# Polish translation of gnome-shell-extension-armbian-agents.
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-shell-extension-armbian-agents\n"
+"PO-Revision-Date: 2026-12-17 00:10+0100\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: extension/lib/button.js:22 extension/lib/panel.js:143
+msgid "AI agents"
+msgstr "Agenci AI"
+
+#: extension/lib/panel.js:23
+msgid "Session"
+msgstr "Sesja"
+
+#: extension/lib/panel.js:23
+msgid "Week"
+msgstr "Tydzień"
+
+#: extension/lib/panel.js:23
+msgid "Month"
+msgstr "Miesiąc"
+
+#: extension/lib/panel.js:34
+msgid "{d} d {h} h"
+msgstr "{d} d {h} godz."
+
+#: extension/lib/panel.js:36
+msgid "{h} h {m} min"
+msgstr "{h} godz. {m} min"
+
+#: extension/lib/panel.js:37
+msgid "{m} min"
+msgstr "{m} min"
+
+#: extension/lib/panel.js:100
+msgid "Code"
+msgstr "Kod"
+
+#: extension/lib/panel.js:140
+msgid "Sign in to an agent. The first one becomes the default."
+msgstr "Zaloguj się do agenta. Pierwszy zostanie domyślnym."
+
+#: extension/lib/panel.js:142
+msgid "Tokens today: {n}"
+msgstr "Tokeny dziś: {n}"
+
+#: extension/lib/panel.js:147
+msgid "Back"
+msgstr "Wstecz"
+
+#: extension/lib/panel.js:149
+msgid "Check again"
+msgstr "Sprawdź ponownie"
+
+#: extension/lib/panel.js:151
+msgid "Start the default agent"
+msgstr "Uruchom domyślnego agenta"
+
+#: extension/lib/panel.js:176
+msgid "Default agent"
+msgstr "Domyślny agent"
+
+#: extension/lib/panel.js:176
+msgid "Make this the default agent"
+msgstr "Ustaw jako domyślnego agenta"
+
+#: extension/lib/panel.js:180
+msgid "Start {name}"
+msgstr "Uruchom {name}"
+
+#: extension/lib/panel.js:183
+msgid "Sign in"
+msgstr "Zaloguj się"
+
+#: extension/lib/panel.js:191
+msgid "{window}, {model}"
+msgstr "{window}, {model}"
+
+#: extension/lib/panel.js:201
+msgid "Sign in again"
+msgstr "Zaloguj się ponownie"
+
+#: extension/lib/panel.js:203
+msgid "Old values. {note}"
+msgstr "Stare wartości. {note}"
+
+#: extension/lib/panel.js:213
+msgid "Confirm this code on the sign-in page:"
+msgstr "Potwierdź ten kod na stronie logowania:"
+
+#: extension/lib/panel.js:226
+msgid "Open the sign-in page again"
+msgstr "Otwórz ponownie stronę logowania"
+
+#: extension/lib/panel.js:228
+msgid "Back to the agents"
+msgstr "Wróć do agentów"
+
+#: extension/lib/panel.js:235
+msgid "Starting…"
+msgstr "Uruchamianie…"
+
+#: extension/lib/panel.js:263
+msgid "The sign-in did not finish."
+msgstr "Logowanie nie zostało ukończone."
+
+#: extension/lib/panel.js:279
+msgid "Checking the code…"
+msgstr "Sprawdzanie kodu…"

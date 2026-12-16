@@ -1,0 +1,9 @@
+{
+  "uuid": "armbian-agents@armbian.com",
+  "name": "Armbian Agents",
+  "description": "Sign-in and usage limits of AI coding agents in the top bar: Claude Code, Codex and OpenCode.",
+  "shell-version": ["46", "47", "48", "49", "50"],
+  "url": "https://github.com/armbian/external",
+  "gettext-domain": "armbian-agents-gnome",
+  "version-name": "1.0.0"
+}

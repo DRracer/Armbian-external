@@ -1,0 +1,18 @@
+Source: gnome-shell-extension-armbian-agents
+Section: gnome
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13), gettext
+Standards-Version: 4.7.0
+
+Package: gnome-shell-extension-armbian-agents
+Architecture: all
+Depends: ${misc:Depends},
+ gnome-shell (>= 46),
+ armbian-agents
+Description: GNOME Shell panel for AI coding agents
+ A top bar button with the sign-in, plan and usage limits of AI coding
+ agents: Claude Code, Codex and OpenCode. Signs in to an agent and starts
+ it from the panel.
+ .
+ The data comes from armbian-agents.

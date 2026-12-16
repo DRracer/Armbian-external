@@ -1,0 +1,116 @@
+# Slovenian translation of gnome-shell-extension-armbian-agents.
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-shell-extension-armbian-agents\n"
+"PO-Revision-Date: 2026-12-16 23:55+0100\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Slovenian\n"
+"Language: sl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+#: extension/lib/button.js:22 extension/lib/panel.js:143
+msgid "AI agents"
+msgstr "Agenti AI"
+
+#: extension/lib/panel.js:23
+msgid "Session"
+msgstr "Seja"
+
+#: extension/lib/panel.js:23
+msgid "Week"
+msgstr "Teden"
+
+#: extension/lib/panel.js:23
+msgid "Month"
+msgstr "Mesec"
+
+#: extension/lib/panel.js:34
+msgid "{d} d {h} h"
+msgstr "{d} d {h} h"
+
+#: extension/lib/panel.js:36
+msgid "{h} h {m} min"
+msgstr "{h} h {m} min"
+
+#: extension/lib/panel.js:37
+msgid "{m} min"
+msgstr "{m} min"
+
+#: extension/lib/panel.js:100
+msgid "Code"
+msgstr "Koda"
+
+#: extension/lib/panel.js:140
+msgid "Sign in to an agent. The first one becomes the default."
+msgstr "Prijavite se v agenta. Prvi postane privzeti."
+
+#: extension/lib/panel.js:142
+msgid "Tokens today: {n}"
+msgstr "Žetoni danes: {n}"
+
+#: extension/lib/panel.js:147
+msgid "Back"
+msgstr "Nazaj"
+
+#: extension/lib/panel.js:149
+msgid "Check again"
+msgstr "Preveri znova"
+
+#: extension/lib/panel.js:151
+msgid "Start the default agent"
+msgstr "Zaženi privzetega agenta"
+
+#: extension/lib/panel.js:176
+msgid "Default agent"
+msgstr "Privzeti agent"
+
+#: extension/lib/panel.js:176
+msgid "Make this the default agent"
+msgstr "Nastavi kot privzetega agenta"
+
+#: extension/lib/panel.js:180
+msgid "Start {name}"
+msgstr "Zaženi {name}"
+
+#: extension/lib/panel.js:183
+msgid "Sign in"
+msgstr "Prijava"
+
+#: extension/lib/panel.js:191
+msgid "{window}, {model}"
+msgstr "{window}, {model}"
+
+#: extension/lib/panel.js:201
+msgid "Sign in again"
+msgstr "Znova se prijavite"
+
+#: extension/lib/panel.js:203
+msgid "Old values. {note}"
+msgstr "Stare vrednosti. {note}"
+
+#: extension/lib/panel.js:213
+msgid "Confirm this code on the sign-in page:"
+msgstr "To kodo potrdite na strani za prijavo:"
+
+#: extension/lib/panel.js:226
+msgid "Open the sign-in page again"
+msgstr "Znova odpri stran za prijavo"
+
+#: extension/lib/panel.js:228
+msgid "Back to the agents"
+msgstr "Nazaj na agente"
+
+#: extension/lib/panel.js:235
+msgid "Starting…"
+msgstr "Zagon …"
+
+#: extension/lib/panel.js:263
+msgid "The sign-in did not finish."
+msgstr "Prijava se ni končala."
+
+#: extension/lib/panel.js:279
+msgid "Checking the code…"
+msgstr "Preverjanje kode …"

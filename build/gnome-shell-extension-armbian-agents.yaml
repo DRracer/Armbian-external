@@ -1,0 +1,18 @@
+name: gnome-shell-extension-armbian-agents
+method: build
+# GNOME Shell panel for AI coding agents, for GNOME 46 to 50. Shows the
+# records of armbian-agents. Local source and packaging in
+# build/gnome-shell-extension-armbian-agents/.
+version: 1.0.0
+# GNOME 46 or newer: bookworm has GNOME 43.
+releases:
+- trixie
+- forky
+- noble
+- resolute
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- gnome-shell-extension-armbian-agents

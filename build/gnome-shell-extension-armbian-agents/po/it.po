@@ -1,0 +1,116 @@
+# Italian translation of gnome-shell-extension-armbian-agents.
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-shell-extension-armbian-agents\n"
+"PO-Revision-Date: 2026-12-17 00:10+0100\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: extension/lib/button.js:22 extension/lib/panel.js:143
+msgid "AI agents"
+msgstr "Agenti IA"
+
+#: extension/lib/panel.js:23
+msgid "Session"
+msgstr "Sessione"
+
+#: extension/lib/panel.js:23
+msgid "Week"
+msgstr "Settimana"
+
+#: extension/lib/panel.js:23
+msgid "Month"
+msgstr "Mese"
+
+#: extension/lib/panel.js:34
+msgid "{d} d {h} h"
+msgstr "{d} g {h} h"
+
+#: extension/lib/panel.js:36
+msgid "{h} h {m} min"
+msgstr "{h} h {m} min"
+
+#: extension/lib/panel.js:37
+msgid "{m} min"
+msgstr "{m} min"
+
+#: extension/lib/panel.js:100
+msgid "Code"
+msgstr "Codice"
+
+#: extension/lib/panel.js:140
+msgid "Sign in to an agent. The first one becomes the default."
+msgstr "Accedi a un agente. Il primo diventa quello predefinito."
+
+#: extension/lib/panel.js:142
+msgid "Tokens today: {n}"
+msgstr "Token oggi: {n}"
+
+#: extension/lib/panel.js:147
+msgid "Back"
+msgstr "Indietro"
+
+#: extension/lib/panel.js:149
+msgid "Check again"
+msgstr "Controlla di nuovo"
+
+#: extension/lib/panel.js:151
+msgid "Start the default agent"
+msgstr "Avvia l'agente predefinito"
+
+#: extension/lib/panel.js:176
+msgid "Default agent"
+msgstr "Agente predefinito"
+
+#: extension/lib/panel.js:176
+msgid "Make this the default agent"
+msgstr "Imposta come agente predefinito"
+
+#: extension/lib/panel.js:180
+msgid "Start {name}"
+msgstr "Avvia {name}"
+
+#: extension/lib/panel.js:183
+msgid "Sign in"
+msgstr "Accedi"
+
+#: extension/lib/panel.js:191
+msgid "{window}, {model}"
+msgstr "{window}, {model}"
+
+#: extension/lib/panel.js:201
+msgid "Sign in again"
+msgstr "Accedi di nuovo"
+
+#: extension/lib/panel.js:203
+msgid "Old values. {note}"
+msgstr "Valori vecchi. {note}"
+
+#: extension/lib/panel.js:213
+msgid "Confirm this code on the sign-in page:"
+msgstr "Conferma questo codice nella pagina di accesso:"
+
+#: extension/lib/panel.js:226
+msgid "Open the sign-in page again"
+msgstr "Riapri la pagina di accesso"
+
+#: extension/lib/panel.js:228
+msgid "Back to the agents"
+msgstr "Torna agli agenti"
+
+#: extension/lib/panel.js:235
+msgid "Starting…"
+msgstr "Avvio…"
+
+#: extension/lib/panel.js:263
+msgid "The sign-in did not finish."
+msgstr "L'accesso non è stato completato."
+
+#: extension/lib/panel.js:279
+msgid "Checking the code…"
+msgstr "Verifica del codice…"

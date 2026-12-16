@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+PKG = debian/gnome-shell-extension-armbian-agents
+EXT = $(PKG)/usr/share/gnome-shell/extensions/armbian-agents@armbian.com
+LINGUAS = $(shell cat po/LINGUAS)
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	for l in $(LINGUAS); do msgfmt -c -o po/$$l.mo po/$$l.po || exit 1; done
+
+override_dh_auto_install:
+	install -d $(EXT)
+	cp -a extension/. $(EXT)/
+	for l in $(LINGUAS); do \
+		install -D -m644 po/$$l.mo $(PKG)/usr/share/locale/$$l/LC_MESSAGES/armbian-agents-gnome.mo; \
+	done
+
+override_dh_auto_clean:
+	rm -f po/*.mo
