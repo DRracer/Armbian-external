@@ -1,0 +1,155 @@
+# Polish translation of armbian-agents.
+msgid ""
+msgstr ""
+"Project-Id-Version: armbian-agents\n"
+"Report-Msgid-Bugs-To: https://github.com/armbian/external/issues\n"
+"POT-Creation-Date: 2026-12-17 01:09+0100\n"
+"PO-Revision-Date: 2026-12-17 00:10+0100\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#: armbian-agents:309
+msgid "The sign-in expired. Start Claude Code to renew it."
+msgstr "Logowanie wygasło. Uruchom Claude Code, aby je odnowić."
+
+#: armbian-agents:314
+#, python-format
+msgid "Claude did not answer (HTTP %d)."
+msgstr "Claude nie odpowiedział (HTTP %d)."
+
+#: armbian-agents:316
+msgid "Claude cannot be reached."
+msgstr "Claude jest nieosiągalny."
+
+#: armbian-agents:375
+msgid "API key"
+msgstr "Klucz API"
+
+#: armbian-agents:390
+msgid "The sign-in expired. Start Codex to renew it."
+msgstr "Logowanie wygasło. Uruchom Codex, aby je odnowić."
+
+#: armbian-agents:394
+#, python-format
+msgid "Codex did not answer (HTTP %d)."
+msgstr "Codex nie odpowiedział (HTTP %d)."
+
+#: armbian-agents:397
+msgid "Codex cannot be reached."
+msgstr "Codex jest nieosiągalny."
+
+#: armbian-agents:542
+msgid "Session"
+msgstr "Sesja"
+
+#: armbian-agents:542
+msgid "Week"
+msgstr "Tydzień"
+
+#: armbian-agents:542
+msgid "Month"
+msgstr "Miesiąc"
+
+#: armbian-agents:548
+msgid "not signed in"
+msgstr "niezalogowany"
+
+#: armbian-agents:548
+msgid "not installed"
+msgstr "niezainstalowany"
+
+#: armbian-agents:558
+msgid "resets in"
+msgstr "reset za"
+
+#: armbian-agents:611
+#, python-format
+msgid "Unknown agent: %(agent)s. Use one of: %(agents)s"
+msgstr "Nieznany agent: %(agent)s. Użyj jednego z: %(agents)s"
+
+#: armbian-agents:640 armbian-agents:666
+#, python-format
+msgid "%s could not be installed."
+msgstr "Nie można zainstalować: %s."
+
+#: armbian-agents:664
+#, python-format
+msgid "Installing %s…"
+msgstr "Instalowanie: %s…"
+
+#: armbian-agents:677
+msgid "No terminal found."
+msgstr "Nie znaleziono terminala."
+
+#: armbian-agents:680
+msgid "Choose a provider in the terminal window."
+msgstr "Wybierz dostawcę w oknie terminala."
+
+#: armbian-agents:683
+#, python-format
+msgid "Sign in to %s in your browser."
+msgstr "Zaloguj się do %s w przeglądarce."
+
+#: armbian-agents:720
+msgid "Paste the code that the sign-in page shows."
+msgstr "Wklej kod wyświetlony na stronie logowania."
+
+#: armbian-agents:723
+#, python-format
+msgid "The sign-in to %s did not finish."
+msgstr "Logowanie do %s nie zostało ukończone."
+
+#: armbian-agents:728
+#, python-format
+msgid "Signed in to %s."
+msgstr "Zalogowano do %s."
+
+#: armbian-agents:736
+msgid "Sign-in and usage limits of AI coding agents."
+msgstr "Logowanie i limity użycia agentów programistycznych AI."
+
+#: armbian-agents:738
+msgid "Show the sign-in and the usage limits."
+msgstr "Pokaż logowanie i limity użycia."
+
+#: armbian-agents:739
+msgid "Ask the agents again."
+msgstr "Zapytaj agentów ponownie."
+
+#: armbian-agents:740
+msgid "Print the status file."
+msgstr "Wypisz plik stanu."
+
+#: armbian-agents:742
+msgid "Sign in to an agent. Prints JSON event lines."
+msgstr "Zaloguj się do agenta. Wypisuje wiersze zdarzeń JSON."
+
+#: armbian-agents:745
+msgid "Start an agent in a terminal, in ~/Work."
+msgstr "Uruchom agenta w terminalu, w ~/Work."
+
+#: armbian-agents:747
+msgid "Use this terminal."
+msgstr "Użyj tego terminala."
+
+#: armbian-agents:749
+msgid "Show or set the default agent."
+msgstr "Pokaż lub ustaw domyślnego agenta."
+
+#: armbian-agents:752
+msgid "Use a new OpenCode provider when no model is set."
+msgstr "Użyj nowego dostawcy OpenCode, gdy nie ustawiono modelu."
+
+#: armbian-agents:753
+msgid "The providers before the sign-in, comma separated."
+msgstr "Dostawcy przed zalogowaniem, oddzieleni przecinkami."
+
+#: armbian-agents:755
+msgid "Install the CLI of an agent."
+msgstr "Zainstaluj CLI agenta."

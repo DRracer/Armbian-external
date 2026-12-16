@@ -1,0 +1,156 @@
+# Spanish translation of armbian-agents.
+msgid ""
+msgstr ""
+"Project-Id-Version: armbian-agents\n"
+"Report-Msgid-Bugs-To: https://github.com/armbian/external/issues\n"
+"POT-Creation-Date: 2026-12-17 01:09+0100\n"
+"PO-Revision-Date: 2026-12-17 00:10+0100\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: armbian-agents:309
+msgid "The sign-in expired. Start Claude Code to renew it."
+msgstr "La sesión ha caducado. Inicie Claude Code para renovarla."
+
+#: armbian-agents:314
+#, python-format
+msgid "Claude did not answer (HTTP %d)."
+msgstr "Claude no ha respondido (HTTP %d)."
+
+#: armbian-agents:316
+msgid "Claude cannot be reached."
+msgstr "No se puede acceder a Claude."
+
+#: armbian-agents:375
+msgid "API key"
+msgstr "Clave de API"
+
+#: armbian-agents:390
+msgid "The sign-in expired. Start Codex to renew it."
+msgstr "La sesión ha caducado. Inicie Codex para renovarla."
+
+#: armbian-agents:394
+#, python-format
+msgid "Codex did not answer (HTTP %d)."
+msgstr "Codex no ha respondido (HTTP %d)."
+
+#: armbian-agents:397
+msgid "Codex cannot be reached."
+msgstr "No se puede acceder a Codex."
+
+#: armbian-agents:542
+msgid "Session"
+msgstr "Sesión"
+
+#: armbian-agents:542
+msgid "Week"
+msgstr "Semana"
+
+#: armbian-agents:542
+msgid "Month"
+msgstr "Mes"
+
+#: armbian-agents:548
+msgid "not signed in"
+msgstr "sin sesión iniciada"
+
+#: armbian-agents:548
+msgid "not installed"
+msgstr "no instalado"
+
+#: armbian-agents:558
+msgid "resets in"
+msgstr "se restablece en"
+
+#: armbian-agents:611
+#, python-format
+msgid "Unknown agent: %(agent)s. Use one of: %(agents)s"
+msgstr "Agente desconocido: %(agent)s. Use uno de: %(agents)s"
+
+#: armbian-agents:640 armbian-agents:666
+#, python-format
+msgid "%s could not be installed."
+msgstr "No se ha podido instalar %s."
+
+#: armbian-agents:664
+#, python-format
+msgid "Installing %s…"
+msgstr "Instalando %s…"
+
+#: armbian-agents:677
+msgid "No terminal found."
+msgstr "No se ha encontrado ninguna terminal."
+
+#: armbian-agents:680
+msgid "Choose a provider in the terminal window."
+msgstr "Elija un proveedor en la ventana de la terminal."
+
+#: armbian-agents:683
+#, python-format
+msgid "Sign in to %s in your browser."
+msgstr "Inicie sesión en %s en su navegador."
+
+#: armbian-agents:720
+msgid "Paste the code that the sign-in page shows."
+msgstr "Pegue el código que muestra la página de inicio de sesión."
+
+#: armbian-agents:723
+#, python-format
+msgid "The sign-in to %s did not finish."
+msgstr "El inicio de sesión en %s no ha terminado."
+
+#: armbian-agents:728
+#, python-format
+msgid "Signed in to %s."
+msgstr "Sesión iniciada en %s."
+
+#: armbian-agents:736
+msgid "Sign-in and usage limits of AI coding agents."
+msgstr ""
+"Inicio de sesión y límites de uso de los agentes de programación con IA."
+
+#: armbian-agents:738
+msgid "Show the sign-in and the usage limits."
+msgstr "Mostrar el inicio de sesión y los límites de uso."
+
+#: armbian-agents:739
+msgid "Ask the agents again."
+msgstr "Consultar de nuevo a los agentes."
+
+#: armbian-agents:740
+msgid "Print the status file."
+msgstr "Mostrar el archivo de estado."
+
+#: armbian-agents:742
+msgid "Sign in to an agent. Prints JSON event lines."
+msgstr "Iniciar sesión en un agente. Muestra líneas de eventos JSON."
+
+#: armbian-agents:745
+msgid "Start an agent in a terminal, in ~/Work."
+msgstr "Iniciar un agente en una terminal, en ~/Work."
+
+#: armbian-agents:747
+msgid "Use this terminal."
+msgstr "Usar esta terminal."
+
+#: armbian-agents:749
+msgid "Show or set the default agent."
+msgstr "Mostrar o establecer el agente predeterminado."
+
+#: armbian-agents:752
+msgid "Use a new OpenCode provider when no model is set."
+msgstr ""
+"Usar un nuevo proveedor de OpenCode cuando no hay ningún modelo establecido."
+
+#: armbian-agents:753
+msgid "The providers before the sign-in, comma separated."
+msgstr "Los proveedores antes del inicio de sesión, separados por comas."
+
+#: armbian-agents:755
+msgid "Install the CLI of an agent."
+msgstr "Instalar la CLI de un agente."

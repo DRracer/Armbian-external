@@ -1,0 +1,21 @@
+Source: armbian-agents
+Section: utils
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13), gettext, python3
+Standards-Version: 4.7.0
+
+Package: armbian-agents
+Architecture: all
+Depends: ${misc:Depends},
+ python3,
+ pkexec
+Suggests: claude-code, codex, opencode
+Description: Sign-in and usage limits of AI coding agents
+ Signs in to Claude Code, Codex and OpenCode, and shows their usage
+ limits, plans and token counts. Writes them to
+ ~/.local/state/armbian/agents/status.json for desktop panels:
+ gnome-shell-extension-armbian-agents on GNOME.
+ .
+ The agent CLIs come from the Armbian repository. The first sign-in
+ installs the CLI that it needs.

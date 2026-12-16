@@ -1,0 +1,784 @@
+#!/usr/bin/python3
+"""Sign-in and usage limits of AI coding agents: Claude Code, Codex, OpenCode.
+
+armbian-agents status [--refresh] [--json]
+armbian-agents login <agent>      (JSON event lines; reads a pasted code on stdin)
+armbian-agents run [<agent>] [--here]
+armbian-agents default [<agent>]
+armbian-agents install <agent>
+
+status --refresh writes $XDG_STATE_HOME/armbian/agents/status.json. Desktop
+panels read that file. Its format is in README.md.
+"""
+
+import argparse
+import base64
+import datetime as dt
+import fcntl
+import gettext
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+_ = gettext.translation("armbian-agents", fallback=True).gettext
+
+HOME = Path.home()
+STATE_DIR = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state") / "armbian/agents"
+CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config") / "armbian/agents"
+DATA_HOME = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
+STATUS_FILE = STATE_DIR / "status.json"
+DEFAULT_FILE = CONFIG_DIR / "default"
+WORK_DIR = HOME / "Work"
+FORMAT_VERSION = 1
+HTTP_TIMEOUT = 15
+# A usage answer younger than this is used again: the endpoints limit how
+# often they answer.
+REUSE_SECONDS = 120
+
+
+class Agent:
+    def __init__(self, ident, name, package, command, login, login_in_terminal=False):
+        self.id = ident
+        self.name = name
+        self.package = package
+        self.command = command
+        self.login = login
+        self.login_in_terminal = login_in_terminal
+
+    @property
+    def installed(self):
+        return shutil.which(self.command) is not None
+
+
+AGENTS = {
+    "claude": Agent("claude", "Claude", "claude-code", "claude", ["claude", "auth", "login"]),
+    "codex": Agent("codex", "Codex", "codex", "codex", ["codex", "login"]),
+    # OpenCode asks for the provider in its own terminal dialog.
+    "opencode": Agent("opencode", "OpenCode", "opencode", "opencode", ["opencode", "auth", "login"], True),
+}
+
+
+# ------------------------------------------------------------------ helpers
+
+def read_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def write_json(path, data, mode=None):
+    """Replace a file in one step. Without <mode>, a new file is private
+    (0600) and an existing file keeps its mode: a private file never becomes
+    readable."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if mode is None:
+        try:
+            mode = path.stat().st_mode & 0o777
+        except OSError:
+            mode = 0o600
+    tmp = path.with_name(f".{path.name}.{os.getpid()}")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+
+
+def http_json(url, headers):
+    request = urllib.request.Request(url, headers={"Accept": "application/json", **headers})
+    with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT) as response:
+        return json.load(response)
+
+
+def iso(value):
+    """An ISO 8601 time in UTC from epoch seconds or an ISO string."""
+    if value in (None, ""):
+        return ""
+    if isinstance(value, (int, float)):
+        return dt.datetime.fromtimestamp(value, dt.timezone.utc).isoformat()
+    return str(value)
+
+
+def now_iso():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def jwt_claims(token):
+    try:
+        payload = token.split(".")[1]
+        payload += "=" * (-len(payload) % 4)
+        return json.loads(base64.urlsafe_b64decode(payload))
+    except (IndexError, ValueError, AttributeError):
+        return {}
+
+
+def recent_files(pattern_root, glob, days):
+    """Files under a folder that changed in the last <days> days."""
+    if not pattern_root.is_dir():
+        return []
+    limit = dt.datetime.now().timestamp() - days * 86400
+    out = []
+    for path in pattern_root.glob(glob):
+        try:
+            if path.stat().st_mtime >= limit:
+                out.append(path)
+        except OSError:
+            pass
+    return out
+
+
+def local_day(stamp):
+    try:
+        return dt.datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone().date()
+    except (ValueError, AttributeError):
+        return None
+
+
+def window_kind(seconds):
+    if seconds <= 86400:
+        return "session"
+    if seconds <= 8 * 86400:
+        return "week"
+    return "month"
+
+
+def blank(agent):
+    return {
+        "id": agent.id,
+        "name": agent.name,
+        "installed": agent.installed,
+        "signedIn": False,
+        "expired": False,
+        "plan": "",
+        "account": "",
+        "accountId": "",
+        "limits": [],
+        "tokens": {"today": 0, "week": 0},
+        "note": "",
+        "stale": False,
+        "updated": now_iso(),
+    }
+
+
+def account_key(record):
+    return record.get("accountId") or record.get("account") or ""
+
+
+def same_account(record, old):
+    """Both records name the same account. No identity means no match."""
+    key = account_key(record)
+    return bool(old) and bool(key) and key == account_key(old)
+
+
+def recent(record, old):
+    """Old limits of the same account that are young enough to use again."""
+    if not same_account(record, old):
+        return False
+    try:
+        age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(old["updated"])
+    except (TypeError, KeyError, ValueError):
+        return False
+    return bool(old.get("limits")) and not old.get("stale") and age.total_seconds() < REUSE_SECONDS
+
+
+def keep_old_limits(record, old, note):
+    """A failed check keeps the last limits of the same account, marked as old."""
+    if same_account(record, old) and old.get("limits"):
+        record["limits"] = old["limits"]
+        record["stale"] = True
+    record["note"] = note
+
+
+# ------------------------------------------------------------------ Claude
+
+CLAUDE_USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
+
+
+def claude_home():
+    return Path(os.environ.get("CLAUDE_CONFIG_DIR") or HOME / ".claude")
+
+
+def claude_plan(oauth):
+    tier = str(oauth.get("rateLimitTier") or "")
+    plan = str(oauth.get("subscriptionType") or "")
+    multiplier = re.search(r"(\d+)x", tier)
+    if plan == "max" and multiplier:
+        return f"Max {multiplier.group(1)}x"
+    return plan.capitalize()
+
+
+def claude_account():
+    settings = os.environ.get("CLAUDE_CONFIG_DIR")
+    path = Path(settings) / ".claude.json" if settings else HOME / ".claude.json"
+    account = (read_json(path) or {}).get("oauthAccount") or {}
+    return str(account.get("emailAddress") or "")
+
+
+def claude_limits(data):
+    limits = []
+    for item in data.get("limits") or []:
+        percent = item.get("percent_precise", item.get("percent"))
+        if percent is None:
+            continue
+        model = ((item.get("scope") or {}).get("model") or {}).get("display_name") or ""
+        group = str(item.get("group") or "")
+        limits.append({
+            "kind": {"weekly": "week", "monthly": "month"}.get(group, group or "session"),
+            "label": model,
+            "used": round(float(percent) / 100, 4),
+            "resetsAt": iso(item.get("resets_at")),
+        })
+    if limits:
+        return limits
+    # Older answers have one object for each window.
+    for key, kind in (("five_hour", "session"), ("seven_day", "week")):
+        window = data.get(key) or {}
+        if window.get("utilization") is not None:
+            limits.append({"kind": kind, "label": "", "used": round(float(window["utilization"]) / 100, 4),
+                           "resetsAt": iso(window.get("resets_at"))})
+    return limits
+
+
+def claude_tokens():
+    """Tokens of the last 7 days from the Claude Code session logs."""
+    today = dt.date.today()
+    week = today - dt.timedelta(days=6)
+    replies = {}
+    for path in recent_files(claude_home() / "projects", "*/*.jsonl", 7):
+        try:
+            lines = open(path, encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        with lines:
+            for line in lines:
+                if '"usage"' not in line:
+                    continue
+                try:
+                    entry = json.loads(line)
+                except ValueError:
+                    continue
+                message = entry.get("message") or {}
+                usage = message.get("usage") if isinstance(message, dict) else None
+                if not usage:
+                    continue
+                day = local_day(entry.get("timestamp"))
+                if not day or day < week:
+                    continue
+                # New input and output. Cache reads repeat the context of each turn.
+                count = int(usage.get("input_tokens") or 0) + int(usage.get("output_tokens") or 0)
+                # A reply is logged once for each content block. The last
+                # record has the full output count: keep the largest.
+                key = (message.get("id"), entry.get("requestId"))
+                if count > replies.get(key, (day, -1))[1]:
+                    replies[key] = (day, count)
+    totals = {"today": 0, "week": 0}
+    for day, count in replies.values():
+        totals["week"] += count
+        if day == today:
+            totals["today"] += count
+    return totals
+
+
+def claude_status(old):
+    record = blank(AGENTS["claude"])
+    oauth = (read_json(claude_home() / ".credentials.json") or {}).get("claudeAiOauth") or {}
+    token = oauth.get("accessToken")
+    record["signedIn"] = bool(token)
+    record["accountId"] = str(oauth.get("accountUuid") or "")
+    record["plan"] = claude_plan(oauth)
+    record["account"] = claude_account()
+    record["tokens"] = claude_tokens()
+    if not token:
+        return record
+    if recent(record, old):
+        record["limits"] = old["limits"]
+        record["updated"] = old["updated"]
+        return record
+    try:
+        data = http_json(CLAUDE_USAGE_URL, {
+            "Authorization": f"Bearer {token}",
+            "anthropic-beta": "oauth-2025-04-20",
+        })
+        record["limits"] = claude_limits(data)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            record["expired"] = True
+            keep_old_limits(record, old, _("The sign-in expired. Start Claude Code to renew it."))
+        elif e.code == 429:
+            # Too many questions: the last values are still close.
+            keep_old_limits(record, old, "")
+        else:
+            keep_old_limits(record, old, _("Claude did not answer (HTTP %d).") % e.code)
+    except (OSError, ValueError):
+        keep_old_limits(record, old, _("Claude cannot be reached."))
+    return record
+
+
+# ------------------------------------------------------------------ Codex
+
+CODEX_USAGE_URL = "https://chatgpt.com/backend-api/wham/usage"
+
+
+def codex_home():
+    return Path(os.environ.get("CODEX_HOME") or HOME / ".codex")
+
+
+def codex_tokens():
+    """Tokens of the last 7 days from the Codex session logs."""
+    today = dt.date.today()
+    week = today - dt.timedelta(days=6)
+    totals = {"today": 0, "week": 0}
+    for path in recent_files(codex_home() / "sessions", "*/*/*/*.jsonl", 7):
+        try:
+            lines = open(path, encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        # The session total grows with each reply. A snapshot that only
+        # reports new rate limits repeats it: count the growth only.
+        previous = 0
+        with lines:
+            for line in lines:
+                if '"token_count"' not in line:
+                    continue
+                try:
+                    entry = json.loads(line)
+                except ValueError:
+                    continue
+                payload = entry.get("payload") or {}
+                usage = ((payload.get("info") or {}).get("total_token_usage") or {})
+                total = max(0, int(usage.get("input_tokens") or 0) - int(usage.get("cached_input_tokens") or 0)) \
+                    + int(usage.get("output_tokens") or 0)
+                count = max(0, total - previous)
+                previous = max(previous, total)
+                day = local_day(entry.get("timestamp"))
+                if not count or not day or day < week:
+                    continue
+                totals["week"] += count
+                if day == today:
+                    totals["today"] += count
+    return totals
+
+
+def codex_status(old):
+    record = blank(AGENTS["codex"])
+    auth = read_json(codex_home() / "auth.json") or {}
+    tokens = auth.get("tokens") or {}
+    token = tokens.get("access_token")
+    record["signedIn"] = bool(token or auth.get("OPENAI_API_KEY"))
+    record["account"] = str(jwt_claims(tokens.get("id_token")).get("email") or "")
+    record["accountId"] = str(tokens.get("account_id") or "")
+    record["tokens"] = codex_tokens()
+    if not token:
+        if auth.get("OPENAI_API_KEY"):
+            record["plan"] = _("API key")
+        return record
+    if recent(record, old):
+        record["limits"] = old["limits"]
+        record["plan"] = old.get("plan", "")
+        record["updated"] = old["updated"]
+        return record
+    headers = {"Authorization": f"Bearer {token}", "User-Agent": "armbian-agents"}
+    if tokens.get("account_id"):
+        headers["ChatGPT-Account-Id"] = tokens["account_id"]
+    try:
+        data = http_json(CODEX_USAGE_URL, headers)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            record["expired"] = True
+            keep_old_limits(record, old, _("The sign-in expired. Start Codex to renew it."))
+        elif e.code == 429:
+            keep_old_limits(record, old, "")
+        else:
+            keep_old_limits(record, old, _("Codex did not answer (HTTP %d).") % e.code)
+        return record
+    except (OSError, ValueError):
+        keep_old_limits(record, old, _("Codex cannot be reached."))
+        return record
+    record["plan"] = str(data.get("plan_type") or "").capitalize()
+    rate = data.get("rate_limit") or {}
+    for key in ("primary_window", "secondary_window"):
+        window = rate.get(key)
+        if not window or window.get("used_percent") is None:
+            continue
+        record["limits"].append({
+            "kind": window_kind(int(window.get("limit_window_seconds") or 0)),
+            "label": "",
+            "used": round(float(window["used_percent"]) / 100, 4),
+            "resetsAt": iso(window.get("reset_at")),
+        })
+    return record
+
+
+# ------------------------------------------------------------------ OpenCode
+
+OPENCODE_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config") / "opencode/opencode.json"
+
+
+def opencode_output(*args):
+    try:
+        result = subprocess.run(["opencode", *args], capture_output=True, text=True,
+                                timeout=HTTP_TIMEOUT, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return result.stdout if result.returncode == 0 else None
+
+
+def opencode_providers():
+    """The providers that OpenCode has a sign-in for: {id: name}."""
+    if shutil.which("opencode"):
+        try:
+            entries = json.loads(opencode_output("auth", "list", "--format", "json") or "null")
+        except ValueError:
+            entries = None
+        if isinstance(entries, list):
+            return {str(e.get("id")): str(e.get("name") or e.get("id")) for e in entries if e.get("connections")}
+    # OpenCode 1.x keeps the sign-ins in a file.
+    auth = read_json(DATA_HOME / "opencode/auth.json")
+    return {key: key for key in sorted(auth)} if isinstance(auth, dict) else {}
+
+
+def opencode_model():
+    """The model that opencode.json sets, else empty."""
+    config = read_json(OPENCODE_CONFIG)
+    return str(config.get("model") or "") if isinstance(config, dict) else ""
+
+
+def opencode_status(old):
+    record = blank(AGENTS["opencode"])
+    providers = opencode_providers()
+    record["signedIn"] = bool(providers)
+    model = opencode_model()
+    provider, _sep, name = model.partition("/")
+    if model and provider in providers:
+        record["plan"] = f"{providers[provider]} · {name}"
+    else:
+        record["plan"] = ", ".join(providers.values())
+    return record
+
+
+def cmd_opencode_model(args):
+    """After a sign-in: use the new provider, when opencode.json sets no model."""
+    if opencode_model():
+        return 0
+    if OPENCODE_CONFIG.exists() and not isinstance(read_json(OPENCODE_CONFIG), dict):
+        return 1  # Not plain JSON: leave the user's file alone.
+    providers = opencode_providers()
+    before = set(filter(None, (args.before or "").split(",")))
+    new = [p for p in providers if p not in before]
+    if len(new) != 1 and not (not before and len(providers) == 1):
+        return 0
+    provider = new[0] if len(new) == 1 else next(iter(providers))
+    models = [m.strip() for m in (opencode_output("models") or "").splitlines()
+              if m.strip().startswith(f"{provider}/")]
+    if not models:
+        return 1
+    model = f"{provider}/auto" if f"{provider}/auto" in models else models[0]
+    # Read again just before the write: the user can change the file meanwhile.
+    config = read_json(OPENCODE_CONFIG) if OPENCODE_CONFIG.exists() else {}
+    if not isinstance(config, dict) or config.get("model"):
+        return 0
+    config["model"] = model
+    write_json(OPENCODE_CONFIG, config)
+    # The OpenCode background service reads its configuration only at start.
+    opencode_output("reload")
+    print(model)
+    return 0
+
+
+COLLECTORS = {"claude": claude_status, "codex": codex_status, "opencode": opencode_status}
+
+
+# ------------------------------------------------------------------ status
+
+def default_agent():
+    try:
+        value = DEFAULT_FILE.read_text().strip()
+    except OSError:
+        return ""
+    return value if value in AGENTS else ""
+
+
+def refresh(only=None):
+    """Collect the records and write the status file. One run at a time."""
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    with open(STATE_DIR / ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        old = read_json(STATUS_FILE) or {}
+        old_agents = {a.get("id"): a for a in old.get("agents") or []}
+        agents = []
+        for ident, collect in COLLECTORS.items():
+            if only and ident not in only and ident in old_agents:
+                agents.append(old_agents[ident])
+                continue
+            try:
+                agents.append(collect(old_agents.get(ident)))
+            except Exception as e:  # One broken reader must not hide the others.
+                record = blank(AGENTS[ident])
+                keep_old_limits(record, old_agents.get(ident), str(e))
+                agents.append(record)
+        status = {"version": FORMAT_VERSION, "updated": now_iso(), "default": default_agent(), "agents": agents}
+        # Account e-mail and usage: for this user only.
+        write_json(STATUS_FILE, status, 0o600)
+        return status
+
+
+def format_left(reset):
+    try:
+        seconds = (dt.datetime.fromisoformat(reset) - dt.datetime.now(dt.timezone.utc)).total_seconds()
+    except (TypeError, ValueError):
+        return ""
+    if seconds <= 0:
+        return ""
+    minutes = int(seconds // 60)
+    if minutes >= 1440:
+        return f"{minutes // 1440}d {minutes % 1440 // 60}h"
+    if minutes >= 60:
+        return f"{minutes // 60}h {minutes % 60}m"
+    return f"{minutes}m"
+
+
+KIND_NAMES = {"session": lambda: _("Session"), "week": lambda: _("Week"), "month": lambda: _("Month")}
+
+
+def print_status(status):
+    for agent in status["agents"]:
+        if not agent["signedIn"]:
+            state = _("not signed in") if agent["installed"] else _("not installed")
+            print(f"{agent['name']}: {state}")
+            continue
+        star = " *" if status.get("default") == agent["id"] else ""
+        print(f"{agent['name']}{star}: {agent['plan']} {agent['account']}".rstrip())
+        for limit in agent["limits"]:
+            name = KIND_NAMES.get(limit["kind"], lambda: limit["kind"])()
+            if limit["label"]:
+                name = f"{name} ({limit['label']})"
+            left = format_left(limit["resetsAt"])
+            print(f"  {name}: {round(limit['used'] * 100)}%" + (f", {_('resets in')} {left}" if left else ""))
+        if agent["note"]:
+            print(f"  {agent['note']}")
+
+
+def cmd_status(args):
+    status = refresh() if args.refresh or not STATUS_FILE.exists() else read_json(STATUS_FILE)
+    if status is None:
+        status = refresh()
+    if args.json:
+        json.dump(status, sys.stdout, indent=2, ensure_ascii=False)
+        print()
+    else:
+        print_status(status)
+    return 0
+
+
+# ------------------------------------------------------------------ desktop
+
+def open_terminal(argv):
+    """Start argv in a new window of the desktop terminal."""
+    for name, prefix in (
+        ("xdg-terminal-exec", []),
+        ("ptyxis", ["--new-window", "--"]),
+        ("kgx", ["--"]),
+        ("gnome-terminal", ["--"]),
+        ("x-terminal-emulator", ["-e"]),
+    ):
+        path = shutil.which(name)
+        if path:
+            subprocess.Popen([path, *prefix, *argv], start_new_session=True,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return True
+    return False
+
+
+def install(agent):
+    """Install the CLI of an agent from the Armbian repository. polkit asks for the password."""
+    if agent.installed:
+        return True
+    command = ["pkexec", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", agent.package]
+    result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    return result.returncode == 0 and agent.installed
+
+
+def set_default(agent_id):
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    DEFAULT_FILE.write_text(agent_id + "\n")
+
+
+def get_agent(name):
+    agent = AGENTS.get(name)
+    if not agent:
+        sys.exit(_("Unknown agent: %(agent)s. Use one of: %(agents)s") % {"agent": name, "agents": ", ".join(AGENTS)})
+    return agent
+
+
+def cmd_install(args):
+    return 0 if install(get_agent(args.agent)) else 1
+
+
+def cmd_default(args):
+    if not args.agent:
+        value = default_agent()
+        if value:
+            print(value)
+        return 0
+    set_default(get_agent(args.agent).id)
+    refresh(only=[])
+    return 0
+
+
+def cmd_run(args):
+    name = args.agent or default_agent()
+    if not name:
+        status = read_json(STATUS_FILE) or refresh()
+        name = next((a["id"] for a in status["agents"] if a["signedIn"]), "claude")
+    agent = get_agent(name)
+    WORK_DIR.mkdir(exist_ok=True)
+    # Claude Code does not keep its folder trust for the home folder.
+    if args.here:
+        if not install(agent):
+            print(_("%s could not be installed.") % agent.name, file=sys.stderr)
+            return 1
+        os.chdir(WORK_DIR)
+        os.execvp(agent.command, [agent.command])
+    script = f'cd "$HOME/Work" && exec {agent.command}'
+    if not agent.installed:
+        script = f'armbian-agents install {agent.id} && {script}'
+    return 0 if open_terminal(["bash", "-c", script]) else 1
+
+
+# ------------------------------------------------------------------ login
+
+ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07")
+URL = re.compile(r"https://\S+")
+DEVICE_CODE = re.compile(r"\b([A-Z0-9]{4}-[A-Z0-9]{4,5})\b")
+
+
+def emit(event, **fields):
+    print(json.dumps({"event": event, **fields}, ensure_ascii=False), flush=True)
+
+
+def cmd_login(args):
+    agent = get_agent(args.agent)
+    if not agent.installed:
+        emit("status", text=_("Installing %s…") % agent.name)
+        if not install(agent):
+            emit("error", text=_("%s could not be installed.") % agent.name)
+            return 1
+
+    if agent.login_in_terminal:
+        # The sign-in only stores the key. Afterwards, use the new provider.
+        # The first agent signed in becomes the default, as in the browser path.
+        before = ",".join(opencode_providers())
+        script = (f'{" ".join(agent.login)} && armbian-agents opencode-model --before "{before}" '
+                  f'&& {{ [ -n "$(armbian-agents default)" ] || armbian-agents default {agent.id}; }}; '
+                  'armbian-agents status --refresh >/dev/null')
+        if not open_terminal(["bash", "-c", script]):
+            emit("error", text=_("No terminal found."))
+            return 1
+        # The sign-in goes on in the terminal: this is a handoff, not the result.
+        emit("terminal", text=_("Choose a provider in the terminal window."))
+        return 0
+
+    emit("status", text=_("Sign in to %s in your browser.") % agent.name)
+    child = None
+    cancelled = False
+
+    def stop_child():
+        child.terminate()
+        try:
+            child.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            child.kill()
+        sys.exit(130)
+
+    def cancel(_signum, _frame):
+        # Cancel ends the CLI login too, with its local callback listener.
+        nonlocal cancelled
+        if child is None:
+            cancelled = True  # The CLI is not known yet: stop it once it is.
+            return
+        stop_child()
+
+    # The handler is in place before the CLI starts, so no cancel is lost.
+    signal.signal(signal.SIGTERM, cancel)
+    signal.signal(signal.SIGINT, cancel)
+    child = subprocess.Popen(agent.login, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True, bufsize=1)
+    if cancelled:
+        stop_child()
+
+    def forward_input():
+        for line in sys.stdin:
+            try:
+                child.stdin.write(line)
+                child.stdin.flush()
+            except (BrokenPipeError, ValueError):
+                return
+
+    threading.Thread(target=forward_input, daemon=True).start()
+    sent_url = sent_code = asked = False
+    for raw in child.stdout:
+        line = ANSI.sub("", raw).strip()
+        url = URL.search(line)
+        if url and not sent_url:
+            emit("url", url=url.group(0))
+            sent_url = True
+        code = DEVICE_CODE.search(line)
+        if code and not sent_code:
+            emit("code", code=code.group(1))
+            sent_code = True
+        if not asked and re.search(r"paste|enter (the )?code", line, re.IGNORECASE):
+            emit("input", text=_("Paste the code that the sign-in page shows."))
+            asked = True
+    if child.wait() != 0:
+        emit("error", text=_("The sign-in to %s did not finish.") % agent.name)
+        return 1
+    if not default_agent():
+        set_default(agent.id)
+    refresh()
+    emit("done", text=_("Signed in to %s.") % agent.name)
+    return 0
+
+
+# ------------------------------------------------------------------ main
+
+def main():
+    parser = argparse.ArgumentParser(prog="armbian-agents",
+                                     description=_("Sign-in and usage limits of AI coding agents."))
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("status", help=_("Show the sign-in and the usage limits."))
+    p.add_argument("--refresh", action="store_true", help=_("Ask the agents again."))
+    p.add_argument("--json", action="store_true", help=_("Print the status file."))
+    p.set_defaults(func=cmd_status)
+    p = sub.add_parser("login", help=_("Sign in to an agent. Prints JSON event lines."))
+    p.add_argument("agent", choices=AGENTS)
+    p.set_defaults(func=cmd_login)
+    p = sub.add_parser("run", help=_("Start an agent in a terminal, in ~/Work."))
+    p.add_argument("agent", nargs="?", choices=AGENTS)
+    p.add_argument("--here", action="store_true", help=_("Use this terminal."))
+    p.set_defaults(func=cmd_run)
+    p = sub.add_parser("default", help=_("Show or set the default agent."))
+    p.add_argument("agent", nargs="?", choices=AGENTS)
+    p.set_defaults(func=cmd_default)
+    p = sub.add_parser("opencode-model", help=_("Use a new OpenCode provider when no model is set."))
+    p.add_argument("--before", help=_("The providers before the sign-in, comma separated."))
+    p.set_defaults(func=cmd_opencode_model)
+    p = sub.add_parser("install", help=_("Install the CLI of an agent."))
+    p.add_argument("agent", choices=AGENTS)
+    p.set_defaults(func=cmd_install)
+    args = parser.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

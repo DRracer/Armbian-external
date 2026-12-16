@@ -1,0 +1,12 @@
+name: armbian-agents
+method: build
+# Sign-in and usage records of AI coding agents, for any desktop. Local
+# source and packaging in build/armbian-agents/.
+version: 1.0.0
+releases: all
+architectures:
+- amd64
+- arm64
+target: utils
+install:
+- armbian-agents

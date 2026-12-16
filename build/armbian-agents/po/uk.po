@@ -1,0 +1,155 @@
+# Ukrainian translation of armbian-agents.
+msgid ""
+msgstr ""
+"Project-Id-Version: armbian-agents\n"
+"Report-Msgid-Bugs-To: https://github.com/armbian/external/issues\n"
+"POT-Creation-Date: 2026-12-17 01:09+0100\n"
+"PO-Revision-Date: 2026-12-17 00:10+0100\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: armbian-agents:309
+msgid "The sign-in expired. Start Claude Code to renew it."
+msgstr "Термін входу минув. Запустіть Claude Code, щоб оновити його."
+
+#: armbian-agents:314
+#, python-format
+msgid "Claude did not answer (HTTP %d)."
+msgstr "Claude не відповів (HTTP %d)."
+
+#: armbian-agents:316
+msgid "Claude cannot be reached."
+msgstr "Claude недоступний."
+
+#: armbian-agents:375
+msgid "API key"
+msgstr "Ключ API"
+
+#: armbian-agents:390
+msgid "The sign-in expired. Start Codex to renew it."
+msgstr "Термін входу минув. Запустіть Codex, щоб оновити його."
+
+#: armbian-agents:394
+#, python-format
+msgid "Codex did not answer (HTTP %d)."
+msgstr "Codex не відповів (HTTP %d)."
+
+#: armbian-agents:397
+msgid "Codex cannot be reached."
+msgstr "Codex недоступний."
+
+#: armbian-agents:542
+msgid "Session"
+msgstr "Сеанс"
+
+#: armbian-agents:542
+msgid "Week"
+msgstr "Тиждень"
+
+#: armbian-agents:542
+msgid "Month"
+msgstr "Місяць"
+
+#: armbian-agents:548
+msgid "not signed in"
+msgstr "вхід не виконано"
+
+#: armbian-agents:548
+msgid "not installed"
+msgstr "не встановлено"
+
+#: armbian-agents:558
+msgid "resets in"
+msgstr "скидання через"
+
+#: armbian-agents:611
+#, python-format
+msgid "Unknown agent: %(agent)s. Use one of: %(agents)s"
+msgstr "Невідомий агент: %(agent)s. Використайте один із: %(agents)s"
+
+#: armbian-agents:640 armbian-agents:666
+#, python-format
+msgid "%s could not be installed."
+msgstr "Не вдалося встановити %s."
+
+#: armbian-agents:664
+#, python-format
+msgid "Installing %s…"
+msgstr "Встановлення %s…"
+
+#: armbian-agents:677
+msgid "No terminal found."
+msgstr "Термінал не знайдено."
+
+#: armbian-agents:680
+msgid "Choose a provider in the terminal window."
+msgstr "Виберіть постачальника у вікні термінала."
+
+#: armbian-agents:683
+#, python-format
+msgid "Sign in to %s in your browser."
+msgstr "Увійдіть у %s у браузері."
+
+#: armbian-agents:720
+msgid "Paste the code that the sign-in page shows."
+msgstr "Вставте код, який показує сторінка входу."
+
+#: armbian-agents:723
+#, python-format
+msgid "The sign-in to %s did not finish."
+msgstr "Вхід у %s не завершено."
+
+#: armbian-agents:728
+#, python-format
+msgid "Signed in to %s."
+msgstr "Вхід у %s виконано."
+
+#: armbian-agents:736
+msgid "Sign-in and usage limits of AI coding agents."
+msgstr "Вхід і ліміти використання ШІ-агентів для програмування."
+
+#: armbian-agents:738
+msgid "Show the sign-in and the usage limits."
+msgstr "Показати вхід і ліміти використання."
+
+#: armbian-agents:739
+msgid "Ask the agents again."
+msgstr "Опитати агентів знову."
+
+#: armbian-agents:740
+msgid "Print the status file."
+msgstr "Вивести файл стану."
+
+#: armbian-agents:742
+msgid "Sign in to an agent. Prints JSON event lines."
+msgstr "Увійти в агента. Виводить рядки подій JSON."
+
+#: armbian-agents:745
+msgid "Start an agent in a terminal, in ~/Work."
+msgstr "Запустити агента в терміналі, у ~/Work."
+
+#: armbian-agents:747
+msgid "Use this terminal."
+msgstr "Використати цей термінал."
+
+#: armbian-agents:749
+msgid "Show or set the default agent."
+msgstr "Показати або встановити типового агента."
+
+#: armbian-agents:752
+msgid "Use a new OpenCode provider when no model is set."
+msgstr "Використати нового постачальника OpenCode, якщо модель не задано."
+
+#: armbian-agents:753
+msgid "The providers before the sign-in, comma separated."
+msgstr "Постачальники до входу, через кому."
+
+#: armbian-agents:755
+msgid "Install the CLI of an agent."
+msgstr "Встановити CLI агента."
