@@ -4,7 +4,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
 
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -140,15 +140,6 @@ dependencies = [
+@@ -131,15 +131,6 @@ dependencies = [
   "tokio",
  ]
  
@@ -20,7 +20,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "atomic-waker"
  version = "1.1.2"
-@@ -196,42 +187,12 @@ version = "0.23.1"
+@@ -164,42 +155,12 @@ version = "0.23.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
  
@@ -63,7 +63,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "block-buffer"
  version = "0.12.1"
-@@ -263,12 +224,6 @@ version = "1.2.1"
+@@ -231,12 +192,6 @@ version = "1.2.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "64fa3c856b712db6612c019f14756e64e4bcea13337a6b33b696333a9eaa2d06"
  
@@ -76,18 +76,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "bytes"
  version = "1.12.1"
-@@ -315,8 +270,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
- dependencies = [
-  "cfg-if",
-- "cpufeatures 0.3.0",
-- "rand_core 0.10.1",
-+ "cpufeatures",
-+ "rand_core",
- ]
- 
- [[package]]
-@@ -530,15 +485,6 @@ version = "0.8.7"
+@@ -455,15 +410,6 @@ version = "0.8.7"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
  
@@ -103,7 +92,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "cpufeatures"
  version = "0.3.0"
-@@ -563,7 +509,7 @@ version = "0.29.0"
+@@ -488,7 +434,7 @@ version = "0.29.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "d8b9f2e4c67f833b660cdb0a3523065869fb35570177239812ed4c905aeff87b"
  dependencies = [
@@ -112,7 +101,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
   "crossterm_winapi",
   "derive_more",
   "document-features",
-@@ -584,16 +530,6 @@ dependencies = [
+@@ -509,16 +455,6 @@ dependencies = [
   "winapi",
  ]
  
@@ -129,7 +118,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "crypto-common"
  version = "0.2.2"
-@@ -603,16 +539,6 @@ dependencies = [
+@@ -528,16 +464,6 @@ dependencies = [
   "hybrid-array",
  ]
  
@@ -146,7 +135,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "cxx"
  version = "1.0.198"
-@@ -709,12 +635,6 @@ dependencies = [
+@@ -634,12 +560,6 @@ dependencies = [
   "syn 2.0.119",
  ]
  
@@ -159,7 +148,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "deranged"
  version = "0.5.8"
-@@ -743,25 +663,15 @@ dependencies = [
+@@ -668,25 +588,15 @@ dependencies = [
   "syn 2.0.119",
  ]
  
@@ -187,7 +176,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  ]
  
  [[package]]
-@@ -827,42 +737,12 @@ dependencies = [
+@@ -746,25 +656,6 @@ dependencies = [
   "windows-sys 0.61.2",
  ]
  
@@ -213,8 +202,9 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "fast-srgb8"
  version = "1.0.0"
+@@ -777,17 +668,6 @@ version = "2.5.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "dd2e7510819d6fbf51a5545c8f922716ecfb14df168a3242f7d33e0239efe6a1"
+ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
  
 -[[package]]
 -name = "filedescriptor"
@@ -230,7 +220,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "filetime"
  version = "0.2.29"
-@@ -879,18 +759,6 @@ version = "0.1.9"
+@@ -804,18 +684,6 @@ version = "0.1.9"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
  
@@ -249,7 +239,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "flate2"
  version = "1.1.9"
-@@ -943,7 +811,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -868,7 +736,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "54f0d287c53ffd184d04d8677f590f4ac5379785529e5e08b1c8083acdd5c198"
  dependencies = [
   "memchr",
@@ -258,7 +248,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  ]
  
  [[package]]
-@@ -1012,16 +880,6 @@ dependencies = [
+@@ -946,16 +814,6 @@ dependencies = [
   "slab",
  ]
  
@@ -275,37 +265,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "getrandom"
  version = "0.2.17"
-@@ -1035,18 +893,6 @@ dependencies = [
-  "wasm-bindgen",
- ]
- 
--[[package]]
--name = "getrandom"
--version = "0.3.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
--dependencies = [
-- "cfg-if",
-- "libc",
-- "r-efi 5.3.0",
-- "wasip2",
--]
--
- [[package]]
- name = "getrandom"
- version = "0.4.3"
-@@ -1056,8 +902,8 @@ dependencies = [
-  "cfg-if",
-  "js-sys",
-  "libc",
-- "r-efi 6.0.0",
-- "rand_core 0.10.1",
-+ "r-efi",
-+ "rand_core",
-  "wasm-bindgen",
- ]
- 
-@@ -1121,12 +967,6 @@ version = "0.5.0"
+@@ -1050,12 +908,6 @@ version = "0.5.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
  
@@ -318,16 +278,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "http"
  version = "1.4.2"
-@@ -1468,7 +1308,7 @@ dependencies = [
-  "jni-sys",
-  "log",
-  "simd_cesu8",
-- "thiserror 2.0.19",
-+ "thiserror",
-  "walkdir",
-  "windows-link",
- ]
-@@ -1534,21 +1374,9 @@ checksum = "bde5057d6143cc94e861d90f591b9303d6716c6b9602309150bd068853c10899"
+@@ -1406,21 +1258,9 @@ checksum = "bde5057d6143cc94e861d90f591b9303d6716c6b9602309150bd068853c10899"
  dependencies = [
   "hashbrown 0.16.1",
   "portable-atomic",
@@ -350,7 +301,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "libc"
  version = "0.2.189"
-@@ -1587,7 +1415,7 @@ version = "0.3.7"
+@@ -1459,7 +1299,7 @@ version = "0.3.7"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "3f50e8f47623268b5407192d26876c4d7f89d686ca130fdc53bced4814cd29f8"
  dependencies = [
@@ -359,9 +310,9 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  ]
  
  [[package]]
-@@ -1647,37 +1475,12 @@ version = "0.1.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "112b39cec0b298b6c1999fee3e31427f74f676e4cb9879ed1a121b43661a4154"
+@@ -1513,37 +1353,12 @@ dependencies = [
+  "hashbrown 0.17.1",
+ ]
  
 -[[package]]
 -name = "mac_address"
@@ -397,7 +348,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "mime"
  version = "0.3.17"
-@@ -1728,39 +1531,26 @@ dependencies = [
+@@ -1593,14 +1408,14 @@ dependencies = [
   "fluent",
   "globset",
   "indexmap",
@@ -412,8 +363,10 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
 - "sha2 0.11.0",
 + "sha2",
   "tar",
+  "time",
   "tokio",
-  "toml",
+@@ -1624,26 +1439,13 @@ dependencies = [
+  "tempfile",
  ]
  
 -[[package]]
@@ -440,7 +393,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
   "cfg-if",
   "cfg_aliases",
   "libc",
-@@ -1782,17 +1572,6 @@ version = "0.2.2"
+@@ -1665,17 +1467,6 @@ version = "0.2.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
  
@@ -458,7 +411,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "num-traits"
  version = "0.2.19"
-@@ -1811,12 +1590,6 @@ dependencies = [
+@@ -1694,12 +1485,6 @@ dependencies = [
   "libc",
  ]
  
@@ -471,9 +424,18 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "once_cell"
  version = "1.21.4"
-@@ -1835,15 +1608,6 @@ version = "0.2.1"
+@@ -1718,7 +1503,7 @@ version = "0.10.82"
  source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
+ checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
+ dependencies = [
+- "bitflags 2.13.1",
++ "bitflags",
+  "cfg-if",
+  "foreign-types",
+  "libc",
+@@ -1755,15 +1540,6 @@ dependencies = [
+  "vcpkg",
+ ]
  
 -[[package]]
 -name = "ordered-float"
@@ -487,7 +449,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "palette"
  version = "0.7.6"
-@@ -1897,100 +1661,6 @@ version = "2.3.2"
+@@ -1817,100 +1593,6 @@ version = "2.3.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
  
@@ -560,7 +522,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
 -checksum = "3c80231409c20246a13fddb31776fb942c38553c51e871f8cbd687a4cfb5843d"
 -dependencies = [
 - "phf_shared",
-- "rand 0.8.8",
+- "rand",
 -]
 -
 -[[package]]
@@ -587,46 +549,8 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
 -
  [[package]]
  name = "pin-project-lite"
- version = "0.2.17"
-@@ -2047,7 +1717,7 @@ dependencies = [
-  "rustc-hash",
-  "rustls",
-  "socket2",
-- "thiserror 2.0.19",
-+ "thiserror",
-  "tokio",
-  "tracing",
-  "web-time",
-@@ -2063,14 +1733,14 @@ dependencies = [
-  "bytes",
-  "getrandom 0.4.3",
-  "lru-slab",
-- "rand 0.10.2",
-+ "rand",
-  "rand_pcg",
-  "ring",
-  "rustc-hash",
-  "rustls",
-  "rustls-pki-types",
-  "slab",
-- "thiserror 2.0.19",
-+ "thiserror",
-  "tinyvec",
-  "tracing",
-  "web-time",
-@@ -2099,27 +1769,12 @@ dependencies = [
-  "proc-macro2",
- ]
- 
--[[package]]
--name = "r-efi"
--version = "5.3.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
--
- [[package]]
- name = "r-efi"
- version = "6.0.0"
+ version = "0.2.19"
+@@ -1974,21 +1656,6 @@ version = "6.0.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
  
@@ -636,20 +560,9 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
 -source = "registry+https://github.com/rust-lang/crates.io-index"
 -checksum = "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c"
 -dependencies = [
-- "rand_core 0.6.4",
+- "rand_core",
 -]
 -
- [[package]]
- name = "rand"
- version = "0.10.2"
-@@ -2128,15 +1783,9 @@ checksum = "c7f5fa3a058cd35567ef9bfa5e75732bee0f9e4c55fa90477bef2dfcdbc4be80"
- dependencies = [
-  "chacha20",
-  "getrandom 0.4.3",
-- "rand_core 0.10.1",
-+ "rand_core",
- ]
- 
 -[[package]]
 -name = "rand_core"
 -version = "0.6.4"
@@ -657,18 +570,9 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
 -checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
 -
  [[package]]
- name = "rand_core"
- version = "0.10.1"
-@@ -2149,7 +1798,7 @@ version = "0.10.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "caa0f4137e1c0a72f4c651489402276c8e8e1cf081f3b0ba156d2cbeef09e86a"
- dependencies = [
-- "rand_core 0.10.1",
-+ "rand_core",
- ]
- 
- [[package]]
-@@ -2161,9 +1810,6 @@ dependencies = [
+ name = "ratatui"
+ version = "0.30.2"
+@@ -1998,9 +1665,6 @@ dependencies = [
   "instability",
   "ratatui-core",
   "ratatui-crossterm",
@@ -678,7 +582,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
   "ratatui-widgets",
   "serde",
  ]
-@@ -2174,7 +1820,7 @@ version = "0.1.2"
+@@ -2011,7 +1675,7 @@ version = "0.1.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "cbb175c433c8e28a809d1f5773a2ae96e68c0ce40db865cbab1020bf33ae479c"
  dependencies = [
@@ -687,7 +591,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
   "compact_str",
   "hashbrown 0.17.1",
   "itertools",
-@@ -2183,7 +1829,7 @@ dependencies = [
+@@ -2020,7 +1684,7 @@ dependencies = [
   "palette",
   "serde",
   "strum",
@@ -696,7 +600,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
   "unicode-segmentation",
   "unicode-truncate",
   "unicode-width",
-@@ -2201,45 +1847,13 @@ dependencies = [
+@@ -2038,45 +1702,13 @@ dependencies = [
   "ratatui-core",
  ]
  
@@ -743,7 +647,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
   "hashbrown 0.17.1",
   "indoc",
   "instability",
-@@ -2259,7 +1873,7 @@ version = "0.5.18"
+@@ -2096,7 +1728,7 @@ version = "0.5.18"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "ed2bf2547551a7053d6fdfafda3f938979645c44812fbfcda098faae3f1a362d"
  dependencies = [
@@ -752,16 +656,16 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  ]
  
  [[package]]
-@@ -2383,7 +1997,7 @@ version = "1.1.4"
+@@ -2219,7 +1851,7 @@ version = "1.1.6"
  source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
+ checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
  dependencies = [
 - "bitflags 2.13.1",
 + "bitflags",
   "errno",
   "libc",
   "linux-raw-sys",
-@@ -2513,7 +2127,7 @@ version = "3.7.0"
+@@ -2298,7 +1930,7 @@ version = "3.7.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "b7f4bc775c73d9a02cde8bf7b2ec4c9d12743edf609006c7facc23998404cd1d"
  dependencies = [
@@ -770,7 +674,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
   "core-foundation 0.10.1",
   "core-foundation-sys",
   "libc",
-@@ -2594,17 +2208,6 @@ dependencies = [
+@@ -2379,17 +2011,6 @@ dependencies = [
   "serde_core",
  ]
  
@@ -788,7 +692,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "sha2"
  version = "0.11.0"
-@@ -2612,8 +2215,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2397,8 +2018,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "446ba717509524cb3f22f17ecc096f10f4822d76ab5c0b9822c5f9c284e825f4"
  dependencies = [
   "cfg-if",
@@ -799,9 +703,9 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  ]
  
  [[package]]
-@@ -2675,12 +2278,6 @@ version = "0.1.5"
+@@ -2444,12 +2065,6 @@ version = "0.3.10"
  source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
+ checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
  
 -[[package]]
 -name = "siphasher"
@@ -812,7 +716,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "slab"
  version = "0.4.12"
-@@ -2748,17 +2345,6 @@ version = "2.6.1"
+@@ -2517,17 +2132,6 @@ version = "2.6.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
  
@@ -830,7 +734,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "syn"
  version = "2.0.119"
-@@ -2807,7 +2393,7 @@ version = "0.7.0"
+@@ -2576,7 +2180,7 @@ version = "0.7.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "a13f3d0daba03132c0aa9767f98351b3488edc2c100cda2d2ec2b04f3d8d3c8b"
  dependencies = [
@@ -839,7 +743,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
   "core-foundation 0.9.4",
   "system-configuration-sys",
  ]
-@@ -2841,119 +2427,13 @@ dependencies = [
+@@ -2623,119 +2227,13 @@ dependencies = [
   "winapi-util",
  ]
  
@@ -960,7 +864,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  ]
  
  [[package]]
-@@ -3124,7 +2604,7 @@ version = "0.6.11"
+@@ -2912,7 +2410,7 @@ version = "0.6.11"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840"
  dependencies = [
@@ -969,7 +873,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
   "bytes",
   "futures-util",
   "http",
-@@ -3188,12 +2668,6 @@ version = "1.20.1"
+@@ -2976,12 +2474,6 @@ version = "1.20.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
  
@@ -982,7 +886,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "unic-langid"
  version = "0.9.6"
-@@ -3271,24 +2745,6 @@ version = "0.2.2"
+@@ -3059,30 +2551,12 @@ version = "0.2.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
  
@@ -998,6 +902,12 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
 - "wasm-bindgen",
 -]
 -
+ [[package]]
+ name = "vcpkg"
+ version = "0.2.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+ 
 -[[package]]
 -name = "version_check"
 -version = "0.9.5"
@@ -1007,7 +917,7 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "vte"
  version = "0.14.1"
-@@ -3299,15 +2755,6 @@ dependencies = [
+@@ -3093,15 +2567,6 @@ dependencies = [
   "memchr",
  ]
  
@@ -1021,26 +931,10 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
 -]
 -
  [[package]]
- name = "walkdir"
- version = "2.5.0"
-@@ -3333,15 +2780,6 @@ version = "0.11.1+wasi-snapshot-preview1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
- 
--[[package]]
--name = "wasip2"
--version = "1.0.4+wasi-0.2.12"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487"
--dependencies = [
-- "wit-bindgen",
--]
--
- [[package]]
- name = "wasm-bindgen"
- version = "0.2.126"
-@@ -3426,78 +2864,6 @@ dependencies = [
-  "rustls-pki-types",
+ name = "want"
+ version = "0.3.1"
+@@ -3191,78 +2656,6 @@ dependencies = [
+  "wasm-bindgen",
  ]
  
 -[[package]]
@@ -1118,23 +1012,10 @@ Cargo.lock: cargo drops the unused termwiz, termion and termina crates.
  [[package]]
  name = "winapi"
  version = "0.3.9"
-@@ -3687,12 +3053,6 @@ version = "1.0.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
- 
--[[package]]
--name = "wit-bindgen"
--version = "0.57.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
--
- [[package]]
- name = "writeable"
- version = "0.6.3"
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -19,7 +19,7 @@ include = [
- rust-apt = { version = "0.11.3", features = ["serde"] }
+ rust-apt = { version = ">=0.11.3, <0.13", features = ["serde"] }
  tokio = { version = "1.53.1", features = ["fs", "io-util", "macros", "rt-multi-thread", "sync", "time"] }
  serde = { version = "1.0.229", features = ["derive"] }
 -ratatui = { version = "0.30.2", default-features = false, features = ["crossterm_0_29", "scrolling-regions"] }
