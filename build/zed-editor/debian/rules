@@ -8,8 +8,8 @@ include /usr/share/dpkg/architecture.mk
 PKG = debian/zed
 ARCH_amd64 = x86_64
 ARCH_arm64 = aarch64
-SHA256_1.32.0_amd64 = ce164b3f1f92cc947379c6c1dad359d0d7ac05fe1439a5ef387f4ddbc2a8221c
-SHA256_1.32.0_arm64 = 5d173bfe96b879093257d32e0aaa0d4c80911cb9ac553626a10f151d1eae1372
+SHA256_1.33.0_amd64 = 6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba
+SHA256_1.33.0_arm64 = c5070589df922cdad12f247d2da66229a79baf648961171fcf6bd4e5b463158f
 ASSET = zed-linux-$(ARCH_$(DEB_HOST_ARCH)).tar.gz
 SHA256 = $(SHA256_$(DEB_VERSION_UPSTREAM)_$(DEB_HOST_ARCH))
 URL = https://github.com/zed-industries/zed/releases/download/v$(DEB_VERSION_UPSTREAM)/$(ASSET)

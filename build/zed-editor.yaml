@@ -7,7 +7,7 @@ method: build
 # binaries libzed-ocaml*). Local packaging in build/zed-editor/debian/.
 upstream:
   url: https://github.com/zed-industries/zed
-  ref: v1.32.0
+  ref: v1.33.0
   # Release assets appear after the tag: take only published releases.
   bump: releases
 releases: all
