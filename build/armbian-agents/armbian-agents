@@ -13,6 +13,7 @@ panels read that file. Its format is in README.md.
 
 import argparse
 import base64
+import codecs
 import datetime as dt
 import fcntl
 import gettext
@@ -679,8 +680,9 @@ def cmd_login(args):
         # The sign-in only stores the key. Afterwards, use the new provider.
         # The first agent signed in becomes the default, as in the browser path.
         before = ",".join(opencode_providers())
-        script = (f'{" ".join(agent.login)} && armbian-agents opencode-model --before "{before}" '
-                  f'&& {{ [ -n "$(armbian-agents default)" ] || armbian-agents default {agent.id}; }}; '
+        # A failed model choice does not stop the default: the agent is signed in.
+        script = (f'{" ".join(agent.login)} && {{ armbian-agents opencode-model --before "{before}"; '
+                  f'[ -n "$(armbian-agents default)" ] || armbian-agents default {agent.id}; }}; '
                   'armbian-agents status --refresh >/dev/null')
         if not open_terminal(["bash", "-c", script]):
             emit("error", text=_("No terminal found."))
@@ -727,7 +729,15 @@ def cmd_login(args):
 
     threading.Thread(target=forward_input, daemon=True).start()
     sent_url = sent_code = asked = False
-    for raw in child.stdout:
+
+    def ask(text):
+        nonlocal asked
+        if not asked and re.search(r"paste|enter (the )?code", text, re.IGNORECASE):
+            emit("input", text=_("Paste the code that the sign-in page shows."))
+            asked = True
+
+    def scan(raw):
+        nonlocal sent_url, sent_code
         line = ANSI.sub("", raw).strip()
         url = URL.search(line)
         if url and not sent_url:
@@ -737,9 +747,18 @@ def cmd_login(args):
         if code and not sent_code:
             emit("code", code=code.group(1))
             sent_code = True
-        if not asked and re.search(r"paste|enter (the )?code", line, re.IGNORECASE):
-            emit("input", text=_("Paste the code that the sign-in page shows."))
-            asked = True
+        ask(line)
+
+    # Read in chunks: the paste prompt has no newline at its end. Complete lines
+    # get all checks. The text after the last newline is checked for the prompt only.
+    decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+    pending = ""
+    while chunk := os.read(child.stdout.fileno(), 4096):
+        *lines, pending = (pending + decoder.decode(chunk)).split("\n")
+        for raw in lines:
+            scan(raw)
+        ask(ANSI.sub("", pending).strip())
+    scan(pending + decoder.decode(b"", final=True))
     if child.wait() != 0:
         emit("error", text=_("The sign-in to %s did not finish.") % agent.name)
         return 1
