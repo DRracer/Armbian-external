@@ -495,10 +495,10 @@ pub fn targets() -> &'static [Target] {
     *t.get_or_insert_with(|| Vec::leak(scan()))
 }
 
-/// The copies only, for the text wizard: it has no page for an install next to Windows,
-/// and none for the SPI write.
+/// The copies only, for the text wizard: it has no page for an install next to Windows.
+/// A copy with the SPI write asks a second confirmation there, as in the GUI.
 pub fn copies() -> Vec<&'static Target> {
-    targets().iter().filter(|t| t.kind == Kind::Copy && !t.spi).collect()
+    targets().iter().filter(|t| t.kind == Kind::Copy).collect()
 }
 
 /// The disk of the running system, for people: "/dev/sda · 16.0 GB".

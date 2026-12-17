@@ -151,6 +151,9 @@ enum Inst {
     Choose,
     /// Type "yes": the whole drive is erased.
     Confirm,
+    /// The board starts from the drive only with u-boot in the SPI flash: the copy
+    /// writes it after this second confirmation (clone --spi).
+    Spi,
     /// A live install: no encryption, a passphrase or a security key (Left and Right).
     Crypt,
     CryptPass,
@@ -1222,8 +1225,11 @@ impl App {
                     let dev = self.inst_dev();
                     let Some(t) = clone::copies().into_iter().find(|t| t.dev == dev).cloned() else { return };
                     self.error.clear();
+                    // A copy that needs u-boot in SPI: the second confirmation.
+                    if t.spi {
+                        self.inst = Inst::Spi;
                     // A live install that armbian-install can encrypt: the encryption step.
-                    if clone::live() && t.adv.as_ref().is_some_and(|a| a.crypt) {
+                    } else if clone::live() && t.adv.as_ref().is_some_and(|a| a.crypt) {
                         self.crypt = 0;
                         self.crypt_login = true;
                         self.inst = Inst::Crypt;
@@ -1237,6 +1243,12 @@ impl App {
                         self.error.clear();
                     }
                 }
+            },
+            Inst::Spi => match k.code {
+                KeyCode::Esc => self.inst = Inst::Confirm,
+                // The copy arguments add --spi for this drive.
+                KeyCode::Enter => self.start_copy(clone::Choice::default()),
+                _ => {}
             },
             Inst::Crypt => {
                 let n = self.crypt_opts().len();
@@ -1868,7 +1880,7 @@ impl App {
     // --demo: every screen and state with fake data. No setup, no network.
 
     fn demo_state(&mut self, i: usize) {
-        const LAST: usize = 20;
+        const LAST: usize = 21;
         let i = i.min(LAST);
         self.demo = Some(i);
         self.error.clear();
@@ -1989,16 +2001,16 @@ impl App {
                 self.skipped = Some(fill(&tr("GitHub setup skipped: {}"), &["GitHub did not add the SSH key (HTTP 422): key is already in use"]));
                 self.screen = Screen::Done;
             }
-            // Install: choose, confirm, copying, copied.
-            17..=20 => {
+            // Install: choose, confirm, SPI write, copying, copied.
+            17..=21 => {
                 self.apply = Apply::Done;
                 self.inst_rows = vec!["/dev/sda · 16.0 GB".into(), "Samsung SSD 980 · 500 GB · /dev/nvme0n1".into(), "eMMC · 31.3 GB · /dev/mmcblk0".into()];
                 self.inst_devs = vec![String::new(), "/dev/nvme0n1".into(), "/dev/mmcblk0".into()];
                 self.inst_sel = 1;
                 self.inst_error.clear();
                 self.inst_typed = if i == 18 { "ye".into() } else { String::new() };
-                self.inst = [Inst::Choose, Inst::Confirm, Inst::Copying, Inst::Copied][i - 17];
-                self.progress = if i == 19 { 0.45 } else { 1.0 };
+                self.inst = [Inst::Choose, Inst::Confirm, Inst::Spi, Inst::Copying, Inst::Copied][i - 17];
+                self.progress = if i == 20 { 0.45 } else { 1.0 };
                 self.screen = Screen::Install;
             }
             _ => {
@@ -2081,10 +2093,14 @@ impl App {
                 Inst::Choose => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("select"))],
                 Inst::Confirm => {
                     // A live install that can be encrypted: the encryption step comes first.
-                    let crypt = clone::live() && clone::copies().into_iter().find(|t| t.dev == self.inst_dev()).is_some_and(|t| t.adv.as_ref().is_some_and(|a| a.crypt));
-                    let enter = if crypt { tr("next") } else if clone::live() { tr("erase and install") } else { tr("erase and copy") };
+                    let t = clone::copies().into_iter().find(|t| t.dev == self.inst_dev());
+                    let crypt = clone::live() && t.is_some_and(|t| t.adv.as_ref().is_some_and(|a| a.crypt));
+                    // A copy with the SPI write: its confirmation comes next.
+                    let spi = t.is_some_and(|t| t.spi);
+                    let enter = if crypt || spi { tr("next") } else if clone::live() { tr("erase and install") } else { tr("erase and copy") };
                     vec![("enter".into(), enter), ("esc".into(), tr("back"))]
                 }
+                Inst::Spi => vec![("enter".into(), tr("erase and copy")), ("esc".into(), tr("back"))],
                 Inst::Crypt => vec![(self.g.leftright.into(), tr("change")), ("enter".into(), tr("next")), ("esc".into(), tr("back"))],
                 // Empty passphrase: Enter starts the install.
                 Inst::CryptPass if self.crypt_pass.is_empty() => vec![("enter".into(), tr("erase and install")), ("esc".into(), tr("back"))],
@@ -2456,6 +2472,11 @@ impl App {
                         if !self.error.is_empty() {
                             self.hint_line(&self.error, p.err, max, &mut b);
                         }
+                    }
+                    Inst::Spi => {
+                        b.push(Some(vec![Span::styled(tr("Write u-boot to the SPI flash"), self.st(p.bright))]));
+                        b.push(None);
+                        b.extend(self.para(&fill(&tr("The board starts from {} only this way. It replaces the bootloader in SPI."), &[&dev]), p.dim, max).into_iter().map(Some));
                     }
                     Inst::Crypt => {
                         b.push(Some(vec![Span::styled(tr("encryption"), self.st(p.dim))]));
