@@ -153,3 +153,8 @@ msgstr "Dostawcy przed zalogowaniem, oddzieleni przecinkami."
 #: armbian-agents:755
 msgid "Install the CLI of an agent."
 msgstr "Zainstaluj CLI agenta."
+
+#: armbian-agents
+#, python-format
+msgid "Sign in in the %s window."
+msgstr "Zaloguj się w oknie %s."

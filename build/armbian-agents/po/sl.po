@@ -153,3 +153,8 @@ msgstr "Ponudniki pred prijavo, ločeni z vejico."
 #: armbian-agents:755
 msgid "Install the CLI of an agent."
 msgstr "Namesti CLI agenta."
+
+#: armbian-agents
+#, python-format
+msgid "Sign in in the %s window."
+msgstr "Prijavite se v oknu %s."

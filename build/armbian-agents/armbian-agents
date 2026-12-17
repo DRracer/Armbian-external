@@ -46,24 +46,31 @@ REUSE_SECONDS = 120
 
 
 class Agent:
-    def __init__(self, ident, name, package, command, login, login_in_terminal=False):
+    def __init__(self, ident, name, package, command, login, login_in_terminal=False, desktop=None):
         self.id = ident
         self.name = name
         self.package = package
         self.command = command
         self.login = login
         self.login_in_terminal = login_in_terminal
+        self.desktop = desktop  # (package, command) of a desktop client, else None
 
     @property
     def installed(self):
         return shutil.which(self.command) is not None
+
+    @property
+    def present(self):
+        """The CLI or the desktop client is installed."""
+        return self.installed or bool(self.desktop and shutil.which(self.desktop[1]))
 
 
 AGENTS = {
     "claude": Agent("claude", "Claude", "claude-code", "claude", ["claude", "auth", "login"]),
     "codex": Agent("codex", "Codex", "codex", "codex", ["codex", "login"]),
     # OpenCode asks for the provider in its own terminal dialog.
-    "opencode": Agent("opencode", "OpenCode", "opencode", "opencode", ["opencode", "auth", "login"], True),
+    "opencode": Agent("opencode", "OpenCode", "opencode", "opencode", ["opencode", "auth", "login"], True,
+                      desktop=("opencode-desktop", "opencode-desktop")),
 }
 
 
@@ -158,7 +165,7 @@ def blank(agent):
     return {
         "id": agent.id,
         "name": agent.name,
-        "installed": agent.installed,
+        "installed": agent.present,
         "signedIn": False,
         "expired": False,
         "plan": "",
@@ -426,9 +433,21 @@ def codex_status(old):
 OPENCODE_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config") / "opencode/opencode.json"
 
 
+# The desktop client holds its own copy of the CLI.
+OPENCODE_DESKTOP_CLI = "/usr/lib/opencode-desktop/opencode-cli"
+
+
+def opencode_cli():
+    """The OpenCode CLI: the opencode package, else the copy in the desktop client. Else None."""
+    return shutil.which("opencode") or (OPENCODE_DESKTOP_CLI if os.access(OPENCODE_DESKTOP_CLI, os.X_OK) else None)
+
+
 def opencode_output(*args):
+    cli = opencode_cli()
+    if not cli:
+        return None
     try:
-        result = subprocess.run(["opencode", *args], capture_output=True, text=True,
+        result = subprocess.run([cli, *args], capture_output=True, text=True,
                                 timeout=HTTP_TIMEOUT, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.TimeoutExpired):
         return None
@@ -437,7 +456,7 @@ def opencode_output(*args):
 
 def opencode_providers():
     """The providers that OpenCode has a sign-in for: {id: name}."""
-    if shutil.which("opencode"):
+    if opencode_cli():
         try:
             entries = json.loads(opencode_output("auth", "list", "--format", "json") or "null")
         except ValueError:
@@ -601,13 +620,28 @@ def open_terminal(argv):
     return False
 
 
+def start_desktop(agent):
+    """Start the desktop client of an agent in ~/Work. Install it if needed."""
+    package, command = agent.desktop
+    if not shutil.which(command) and not apt_install(package, lambda: shutil.which(command) is not None):
+        return False
+    WORK_DIR.mkdir(exist_ok=True)
+    subprocess.Popen([command], cwd=WORK_DIR, start_new_session=True,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return True
+
+
 def install(agent):
     """Install the CLI of an agent from the Armbian repository. polkit asks for the password."""
-    if agent.installed:
+    return apt_install(agent.package, lambda: agent.installed)
+
+
+def apt_install(package, installed):
+    if installed():
         return True
-    command = ["pkexec", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", agent.package]
+    command = ["pkexec", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", package]
     result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    return result.returncode == 0 and agent.installed
+    return result.returncode == 0 and installed()
 
 
 def set_default(agent_id):
@@ -651,6 +685,9 @@ def cmd_run(args):
             return 1
         os.chdir(WORK_DIR)
         os.execvp(agent.command, [agent.command])
+    # A desktop client replaces the terminal. Without it, the CLI starts.
+    if agent.desktop and start_desktop(agent):
+        return 0
     script = f'cd "$HOME/Work" && exec {agent.command}'
     if not agent.installed:
         script = f'armbian-agents install {agent.id} && {script}'
@@ -670,6 +707,15 @@ def emit(event, **fields):
 
 def cmd_login(args):
     agent = get_agent(args.agent)
+    if agent.desktop:
+        # The desktop client has its own sign-in: no CLI and no terminal.
+        if not shutil.which(agent.desktop[1]):
+            emit("status", text=_("Installing %s…") % agent.name)
+        if start_desktop(agent):
+            # A handoff, not the result: the status file shows the sign-in later.
+            emit("terminal", text=_("Sign in in the %s window.") % agent.name)
+            return 0
+        # No desktop client for this system: sign in with the CLI.
     if not agent.installed:
         emit("status", text=_("Installing %s…") % agent.name)
         if not install(agent):

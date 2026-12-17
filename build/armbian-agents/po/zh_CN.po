@@ -152,3 +152,8 @@ msgstr "登录前的提供商，以逗号分隔。"
 #: armbian-agents:755
 msgid "Install the CLI of an agent."
 msgstr "安装代理的 CLI。"
+
+#: armbian-agents
+#, python-format
+msgid "Sign in in the %s window."
+msgstr "请在 %s 窗口中登录。"

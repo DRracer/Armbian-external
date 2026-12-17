@@ -10,7 +10,7 @@ Architecture: all
 Depends: ${misc:Depends},
  python3,
  pkexec
-Suggests: claude-code, codex, opencode
+Suggests: claude-code, codex, opencode, opencode-desktop
 Description: Sign-in and usage limits of AI coding agents
  Signs in to Claude Code, Codex and OpenCode, and shows their usage
  limits, plans and token counts. Writes them to

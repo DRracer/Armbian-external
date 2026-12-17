@@ -152,3 +152,8 @@ msgstr "I fornitori prima dell'accesso, separati da virgole."
 #: armbian-agents:755
 msgid "Install the CLI of an agent."
 msgstr "Installa la CLI di un agente."
+
+#: armbian-agents
+#, python-format
+msgid "Sign in in the %s window."
+msgstr "Accedi nella finestra di %s."

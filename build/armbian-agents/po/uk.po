@@ -153,3 +153,8 @@ msgstr "Постачальники до входу, через кому."
 #: armbian-agents:755
 msgid "Install the CLI of an agent."
 msgstr "Встановити CLI агента."
+
+#: armbian-agents
+#, python-format
+msgid "Sign in in the %s window."
+msgstr "Увійдіть у вікні %s."

@@ -9,8 +9,8 @@ OpenCode. For any desktop. The GNOME panel is
 | Command | Result |
 |---|---|
 | `armbian-agents status [--refresh] [--json]` | Show the agents. `--refresh` asks them again and writes the status file. |
-| `armbian-agents login <agent>` | Install the CLI if needed, then sign in. Prints JSON event lines. |
-| `armbian-agents run [<agent>] [--here]` | Start an agent in `~/Work`, in a new terminal or in this one. |
+| `armbian-agents login <agent>` | Install the CLI if needed, then sign in. Prints JSON event lines. OpenCode: open the desktop client, which has its own sign-in. |
+| `armbian-agents run [<agent>] [--here]` | Start an agent in `~/Work`, in a new terminal or in this one. OpenCode: the desktop client (`opencode-desktop`), installed if needed. `--here` and systems without it: the CLI. |
 | `armbian-agents default [<agent>]` | Show or set the default agent. |
 | `armbian-agents install <agent>` | Install the CLI from the Armbian repository. polkit asks for the password. |
 
@@ -70,7 +70,7 @@ Agents: `claude`, `codex`, `opencode`.
 | `url` | `url` | The sign-in page. The CLI opens it in the browser. |
 | `code` | `code` | A code to confirm on the sign-in page. |
 | `input` | `text` | Write the code that the page shows to stdin, with a newline. |
-| `terminal` | `text` | The sign-in goes on in a terminal window. Its result shows in the status file. |
+| `terminal` | `text` | The sign-in goes on in a terminal window or in the desktop client. Its result shows in the status file. |
 | `done` | `text` | Finished. |
 | `error` | `text` | Failed. |
 

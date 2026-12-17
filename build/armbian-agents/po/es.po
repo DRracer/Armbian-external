@@ -154,3 +154,8 @@ msgstr "Los proveedores antes del inicio de sesión, separados por comas."
 #: armbian-agents:755
 msgid "Install the CLI of an agent."
 msgstr "Instalar la CLI de un agente."
+
+#: armbian-agents
+#, python-format
+msgid "Sign in in the %s window."
+msgstr "Inicie sesión en la ventana de %s."

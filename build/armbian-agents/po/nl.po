@@ -153,3 +153,8 @@ msgstr "De aanbieders vóór de aanmelding, gescheiden door komma's."
 #: armbian-agents:755
 msgid "Install the CLI of an agent."
 msgstr "De CLI van een agent installeren."
+
+#: armbian-agents
+#, python-format
+msgid "Sign in in the %s window."
+msgstr "Meld u aan in het venster van %s."
