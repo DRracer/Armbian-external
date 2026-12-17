@@ -1,0 +1,16 @@
+name: opencode-desktop
+method: build
+# OpenCode desktop client (MIT): the graphical variant of the opencode
+# package. Repacks the upstream release .deb under its own name: upstream
+# calls it "opencode" and puts the client in /usr/bin/opencode, as our
+# command line package does. Local packaging in build/opencode-desktop/debian/.
+upstream:
+  url: https://github.com/anomalyco/opencode
+  ref: v2.6.1
+releases: all
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- opencode-desktop

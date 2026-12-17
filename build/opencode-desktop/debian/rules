@@ -1,0 +1,51 @@
+#!/usr/bin/make -f
+# Repack the upstream release .deb that matches the tag. Its SHA256 must match
+# SHA256SUMS of the same release.
+include /usr/share/dpkg/pkg-info.mk
+include /usr/share/dpkg/architecture.mk
+
+PKG = debian/opencode-desktop
+LIB = usr/lib/opencode-desktop
+ASSET = opencode-desktop-linux-$(DEB_HOST_ARCH).deb
+RELEASE = https://github.com/anomalyco/opencode/releases/download/v$(DEB_VERSION_UPSTREAM)
+UP = debian/upstream
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	curl -fsSL --retry 3 -o debian/$(ASSET) $(RELEASE)/$(ASSET)
+	curl -fsSL --retry 3 -o debian/SHA256SUMS $(RELEASE)/SHA256SUMS
+	cd debian && grep "  $(ASSET)$$" SHA256SUMS | sha256sum -c -
+	dpkg-deb -x debian/$(ASSET) $(UP)
+
+# Upstream puts the client in /usr/bin/opencode: the opencode package has that
+# path. The client looks for opencode-cli next to its own file first.
+override_dh_auto_install:
+	install -D -m755 $(UP)/usr/bin/opencode $(PKG)/$(LIB)/opencode-desktop
+	install -D -m755 $(UP)/usr/share/opencode/opencode-cli $(PKG)/$(LIB)/opencode-cli
+	install -D -m644 $(UP)/usr/share/opencode/opencode-cli.version $(PKG)/$(LIB)/opencode-cli.version
+	install -D -m644 $(UP)/usr/share/opencode/apparmor-profile $(PKG)/usr/share/opencode-desktop/apparmor-profile
+	mkdir -p $(PKG)/usr/bin $(PKG)/usr/share/applications $(PKG)/usr/share/icons
+	ln -s ../lib/opencode-desktop/opencode-desktop $(PKG)/usr/bin/opencode-desktop
+	for f in $(UP)/usr/share/applications/*.desktop; do \
+		grep -q '^Exec=/usr/bin/opencode ' $$f || exit 1; \
+		sed 's|^Exec=/usr/bin/opencode |Exec=/usr/bin/opencode-desktop |' $$f \
+			> $(PKG)/usr/share/applications/$$(basename $$f) || exit 1; \
+	done
+	cp -a $(UP)/usr/share/icons/hicolor $(PKG)/usr/share/icons/
+	install -D -m644 $(UP)/usr/share/doc/opencode/LICENSE $(PKG)/usr/share/doc/opencode-desktop/LICENSE
+	install -D -m644 $(UP)/usr/share/doc/opencode/THIRD_PARTY_NOTICES.md \
+		$(PKG)/usr/share/doc/opencode-desktop/THIRD_PARTY_NOTICES.md
+
+override_dh_auto_configure override_dh_auto_test:
+
+# Upstream binaries: keep them as released. Bun appends the program to the ELF.
+# The dependencies are those of the upstream package: see debian/control.
+override_dh_strip override_dh_dwz override_dh_shlibdeps:
+
+override_dh_makeshlibs:
+	dh_makeshlibs -X$(LIB)
+
+override_dh_auto_clean:
+	rm -rf $(UP) debian/$(ASSET) debian/SHA256SUMS

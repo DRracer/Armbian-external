@@ -1,0 +1,29 @@
+Source: opencode-desktop
+Section: devel
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ curl,
+ ca-certificates
+Standards-Version: 4.7.0
+Homepage: https://opencode.ai
+
+Package: opencode-desktop
+Architecture: amd64 arm64
+Depends: ${misc:Depends},
+ libc6, libgcc-s1, libstdc++6,
+ libasound2t64 | libasound2,
+ libfontconfig1, libxkbcommon0, libxkbcommon-x11-0,
+ libwayland-client0, libx11-6, libnss3, libnspr4,
+ libatk1.0-0t64 | libatk1.0-0,
+ libatk-bridge2.0-0t64 | libatk-bridge2.0-0,
+ libcups2t64 | libcups2,
+ libdrm2, libdbus-1-3, libxcomposite1, libxdamage1, libxfixes3,
+ libxrandr2, libgbm1, libpango-1.0-0, libcairo2
+Recommends: libvulkan1, mesa-vulkan-drivers
+Description: Desktop client of the OpenCode coding agent
+ OpenCode reads, changes and runs code in a project, on request. This is
+ the graphical client. It holds its own copy of the command line program.
+ The opencode package is the terminal variant. Both can be installed.
+ .
+ Upstream: https://github.com/anomalyco/opencode (MIT).

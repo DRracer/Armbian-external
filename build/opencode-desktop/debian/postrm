@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+	DST=/etc/apparmor.d/opencode-rune-browser-engine
+	# Another OpenCode package can share the profile: keep it then.
+	if [ -f "$DST" ] && [ ! -f /usr/share/opencode/apparmor-profile ] \
+		&& [ ! -f /usr/share/opencode-dev/apparmor-profile ] \
+		&& [ ! -f /usr/share/opencode-rune/apparmor-profile ]; then
+		if command -v apparmor_parser > /dev/null 2>&1 && ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; }; then
+			apparmor_parser --remove "$DST" > /dev/null 2>&1 || true
+		fi
+		rm -f "$DST"
+	fi
+fi
+
+#DEBHELPER#

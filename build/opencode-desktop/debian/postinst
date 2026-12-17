@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+# AppArmor profile of the browser engine, as the upstream package installs it.
+# Ubuntu needs it for user namespaces. Only when this AppArmor can read it.
+if [ "$1" = "configure" ]; then
+	SRC=/usr/share/opencode-desktop/apparmor-profile
+	DST=/etc/apparmor.d/opencode-rune-browser-engine
+	if command -v apparmor_status > /dev/null 2>&1 && apparmor_status --enabled > /dev/null 2>&1 \
+		&& command -v apparmor_parser > /dev/null 2>&1 \
+		&& apparmor_parser --skip-kernel-load --debug "$SRC" > /dev/null 2>&1; then
+		install -Dm644 "$SRC" "$DST"
+		if ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; }; then
+			apparmor_parser --replace --write-cache --skip-read-cache "$DST" || true
+		fi
+	fi
+fi
+
+#DEBHELPER#
