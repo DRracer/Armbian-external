@@ -37,7 +37,7 @@ override_dh_auto_install:
 	install -D -m644 contrib/whisrs.1 $(PKG)/usr/share/man/man1/whisrs.1
 	install -D -m644 contrib/whisrsd.1 $(PKG)/usr/share/man/man1/whisrsd.1
 	# /dev/uinput for the logged-in user (uaccess) and the input group: typing.
-	install -D -m644 contrib/99-whisrs.rules $(PKG)/usr/lib/udev/rules.d/99-whisrs.rules
+	install -D -m644 contrib/70-whisrs.rules $(PKG)/usr/lib/udev/rules.d/70-whisrs.rules
 	# User service, not enabled: it needs a backend first. "whisrs setup"
 	# configures the backend and enables it.
 	install -D -m644 contrib/whisrs.service $(PKG)/usr/lib/systemd/user/whisrs.service
