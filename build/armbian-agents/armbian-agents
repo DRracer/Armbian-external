@@ -766,25 +766,31 @@ def cmd_login(args):
     if cancelled:
         stop_child()
 
+    sent_url = sent_code = asked = False
+
     def forward_input():
         nonlocal asked
         for line in sys.stdin:
+            # The CLI can ask again, for example after a verification code.
+            # Re-arm first: the CLI can answer before the write returns.
+            asked = False
             try:
                 child.stdin.write(line)
                 child.stdin.flush()
             except (BrokenPipeError, ValueError):
                 return
-            # The CLI can ask again, for example after a verification code.
-            asked = False
 
     threading.Thread(target=forward_input, daemon=True).start()
-    sent_url = sent_code = asked = False
 
     def ask(text):
+        """Emit the input event once per prompt. True when the text is a prompt."""
         nonlocal asked
-        if not asked and re.search(r"paste|enter (the )?code", text, re.IGNORECASE):
+        if not re.search(r"paste|enter (the )?code", text, re.IGNORECASE):
+            return False
+        if not asked:
             emit("input", text=_("Paste the code that the sign-in page shows."))
             asked = True
+        return True
 
     def scan(raw):
         nonlocal sent_url, sent_code
@@ -811,7 +817,9 @@ def cmd_login(args):
         *lines, pending = (pending + decoder.decode(chunk)).split("\n")
         for raw in lines:
             scan(raw)
-        ask(ANSI.sub("", pending).strip())
+        # A prompt is checked once: its text does not ask again with the next chunk.
+        if ask(ANSI.sub("", pending).strip()):
+            pending = ""
     scan(pending + decoder.decode(b"", final=True))
     if child.wait() != 0:
         emit("error", text=_("The sign-in to %s did not finish.") % agent.name)
