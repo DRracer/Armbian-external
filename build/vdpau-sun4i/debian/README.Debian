@@ -1,0 +1,19 @@
+vdpau-driver-sun4i for Debian / Armbian
+=======================================
+
+1. The overlay plane is opt-in. On Armbian add to /boot/armbianEnv.txt
+   (keep other extraargs on the same line) and reboot:
+
+     extraargs=sun4i_backend.client_planes=0xa
+
+2. Play with mpv:
+
+     mpv --vo=vdpau --hwdec=vdpau video.mp4
+
+   or put "vo=vdpau" and "hwdec=vdpau" into ~/.config/mpv/mpv.conf.
+
+libvdpau normally picks the driver itself (the X server reports sun4i-drm).
+If a player cannot load it, set VDPAU_DRIVER=sun4i-drm in its environment.
+
+The test scripts vdpau-test.sh and vdpau-frames.sh are in
+/usr/share/doc/vdpau-driver-sun4i/examples.

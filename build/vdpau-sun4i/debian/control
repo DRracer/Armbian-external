@@ -1,0 +1,33 @@
+Source: vdpau-sun4i
+Section: libs
+Priority: optional
+Maintainer: D.R.racer <drracer@seznam.cz>
+Build-Depends: debhelper-compat (= 13),
+               pkgconf,
+               libvdpau-dev,
+               libx11-dev,
+               libx11-xcb-dev,
+               libxcb1-dev,
+               libxcb-dri2-0-dev,
+               libdrm-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/DRracer/vdpau-sun4i
+Vcs-Git: https://github.com/DRracer/vdpau-sun4i.git
+Vcs-Browser: https://github.com/DRracer/vdpau-sun4i
+Rules-Requires-Root: no
+
+Package: vdpau-driver-sun4i
+Architecture: armhf
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}, libvdpau1
+Provides: vdpau-driver
+Description: VDPAU driver for the Allwinner A10/A20 (cedrus + sun4i-drm)
+ Decodes H.264 with the A10/A20 video engine (the cedrus V4L2 stateless
+ decoder) and shows the pictures directly on an overlay plane of the
+ display (sun4i-drm), scaled by the display frontend, without a copy
+ through the CPU or the GPU. Works with mpv (--vo=vdpau --hwdec=vdpau),
+ MPlayer and FFmpeg under X11 with the modesetting driver.
+ .
+ The kernel's overlay plane for video players is opt-in: add
+ "sun4i_backend.client_planes=0xa" to the kernel command line (on Armbian,
+ extraargs in /boot/armbianEnv.txt). See README.Debian.
