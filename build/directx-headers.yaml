@@ -11,6 +11,7 @@ releases:
 architectures:
 - arm64
 - amd64
+- armhf
 target: desktop
 repositories:
 - beta

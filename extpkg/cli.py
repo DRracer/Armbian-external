@@ -263,6 +263,7 @@ def cmd_build_matrix(args):
         return {"config": e["config"], "release": e["release"], "arch": e["arch"],
                 "version": e["candidates"][0]["build"]["version"],
                 "runner": config.RUNNERS[e["arch"]],
+                "platform": config.PLATFORMS.get(e["arch"], ""),
                 "image": f"{depcheck.distro_of(e['release'], args.build_dir)}:{e['release']}"}
     out = {"base": [job(k) for k in sorted(needed) if k[0] in base_names],
            "deps": [job(k) for k in sorted(needed) if k[0] in dep_names],

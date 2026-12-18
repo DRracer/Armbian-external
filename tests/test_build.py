@@ -91,7 +91,7 @@ class Config(unittest.TestCase):
 
     def test_rejects(self):
         pk = {"url": "https://deb.debian.org/debian", "suite": "sid", "package": "x"}
-        for bad in ({"architectures": ["armhf"]}, {"filter": "Name (% x)"}, {"source": {"url": "u"}},
+        for bad in ({"architectures": ["i386"]}, {"filter": "Name (% x)"}, {"source": {"url": "u"}},
                     {"repositories": ["testing"]}, {"repositories": []},
                     {"upstream": {"url": "u", "rebase": {"url": "v"}}}, {"upstream": {"url": "u", "submodules": "yes"}},
                     {"revision": 0}):
@@ -107,9 +107,12 @@ class Config(unittest.TestCase):
                 self.load(self.base(upstream=bad))
 
     def test_build_arches(self):
-        self.load(self.base(architectures=["amd64", "arm64", "riscv64"],
+        self.load(self.base(architectures=["amd64", "arm64", "riscv64", "armhf"],
                             upstream={"url": "https://example.com/x.git"}, packaging={"url": "u", "suite": "sid", "package": "x"}))
         self.assertEqual(config.RUNNERS["riscv64"], "ubuntu-24.04-riscv")
+        # armhf: a 32-bit container on the arm64 runner.
+        with self.assertRaises(config.ConfigError):
+            self.load(self.base(architectures=["i386"]))
 
     def test_no_runner_skips(self):
         pkg = self.load(self.base(architectures=["riscv64"], releases=["resolute"],
@@ -372,6 +375,32 @@ class Matrix(unittest.TestCase):
         doc = json.loads(r.stdout)
         self.assertEqual(([j["config"] for j in doc["deps"]], [j["config"] for j in doc["builds"]]),
                          (["libdrm"], ["mesa"]))
+
+    def test_runner_and_platform(self):
+        """armhf: a 32-bit container on the arm64 runner. Other architectures: no platform."""
+        with open(self.plan) as f:
+            doc = json.load(f)
+        for e in doc["entries"]:
+            e["arch"] = "armhf"
+        with open(self.plan, "w") as f:
+            json.dump(doc, f)
+        for n in ("libdrm", "mesa"):
+            path = os.path.join(self.tmp, f"{n}.yaml")
+            with open(path) as f:
+                pkg = yaml.safe_load(f)
+            pkg["architectures"] = ["amd64", "armhf"]
+            with open(path, "w") as f:
+                yaml.safe_dump(pkg, f)
+        r = self.run_matrix([])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        doc = json.loads(r.stdout)
+        self.assertEqual([(j["config"], j["runner"], j["platform"]) for j in doc["deps"] + doc["builds"]],
+                         [("libdrm", "ubuntu-24.04-arm", "linux/arm/v7"), ("mesa", "ubuntu-24.04-arm", "linux/arm/v7")])
+        self.assertEqual(config.PLATFORMS.get("amd64", ""), "")
+
+    def test_script_syntax(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        subprocess.run(["sh", "-n", os.path.join(root, "tools", "build-in-container.sh")], check=True)
 
     def test_mesa_changed_builds_libdrm_too(self):
         self.assertEqual(self.matrix(["libdrm"]), (["libdrm"], ["mesa"]))
