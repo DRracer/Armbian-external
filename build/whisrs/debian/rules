@@ -11,17 +11,16 @@ export CARGO_TARGET_DIR = $(CURDIR)/target
 PKG = debian/whisrs
 
 include /usr/share/dpkg/architecture.mk
-# whisper.cpp (whisper-rs-sys passes GGML_* to its CMake) turns on RISC-V
-# vector and other extensions by default: rv64gc_zfh_v_zvfh_zicbop_zihintpause.
-# Older GCC rejects it, and the code needs RVV, which most boards lack.
-# Build for plain rv64gc.
+# ggml turns on RISC-V vector and other extensions by default:
+# rv64gcv_zfh_zvfh_zicbop_zihintpause. Older GCC rejects it, and the code
+# needs RVV, which most boards lack. Build for plain rv64gc.
+# whisper-rs-sys reads GGML_* from the environment.
+# transcribe-cpp-sys reads CMake arguments from TRANSCRIBE_CMAKE_ARGS.
+GGML_RV_OFF := GGML_RVV GGML_RV_ZFH GGML_RV_ZVFH GGML_RV_ZVFBFWMA \
+	GGML_RV_ZICBOP GGML_RV_ZIHINTPAUSE
 ifeq ($(DEB_HOST_ARCH),riscv64)
-export GGML_RVV = OFF
-export GGML_RV_ZFH = OFF
-export GGML_RV_ZVFH = OFF
-export GGML_RV_ZVFBFWMA = OFF
-export GGML_RV_ZICBOP = OFF
-export GGML_RV_ZIHINTPAUSE = OFF
+$(foreach v,$(GGML_RV_OFF),$(eval export $(v) = OFF))
+export TRANSCRIBE_CMAKE_ARGS = $(foreach v,$(GGML_RV_OFF),-D$(v)=OFF)
 endif
 
 %:
