@@ -99,6 +99,10 @@ msgstr "请在浏览器中登录 %s。"
 msgid "Paste the code that the sign-in page shows."
 msgstr "请粘贴登录页面显示的代码。"
 
+#: armbian-agents
+msgid "This is the verification code. Enter it on the sign-in page. Then paste the longer code that the page shows."
+msgstr "这是验证码。请在登录页面输入它。然后粘贴页面显示的较长代码。"
+
 #: armbian-agents:723
 #, python-format
 msgid "The sign-in to %s did not finish."

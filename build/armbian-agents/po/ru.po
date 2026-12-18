@@ -100,6 +100,10 @@ msgstr "Войдите в %s в браузере."
 msgid "Paste the code that the sign-in page shows."
 msgstr "Вставьте код, который показывает страница входа."
 
+#: armbian-agents
+msgid "This is the verification code. Enter it on the sign-in page. Then paste the longer code that the page shows."
+msgstr "Это код подтверждения. Введите его на странице входа. Затем вставьте более длинный код, который покажет страница."
+
 #: armbian-agents:723
 #, python-format
 msgid "The sign-in to %s did not finish."

@@ -100,6 +100,10 @@ msgstr "Prijavite se v %s v brskalniku."
 msgid "Paste the code that the sign-in page shows."
 msgstr "Prilepite kodo, ki jo prikaže stran za prijavo."
 
+#: armbian-agents
+msgid "This is the verification code. Enter it on the sign-in page. Then paste the longer code that the page shows."
+msgstr "To je potrditvena koda. Vnesite jo na strani za prijavo. Nato prilepite daljšo kodo, ki jo prikaže stran."
+
 #: armbian-agents:723
 #, python-format
 msgid "The sign-in to %s did not finish."

@@ -100,6 +100,10 @@ msgstr "Melden Sie sich im Browser bei %s an."
 msgid "Paste the code that the sign-in page shows."
 msgstr "Fügen Sie den Code ein, den die Anmeldeseite zeigt."
 
+#: armbian-agents
+msgid "This is the verification code. Enter it on the sign-in page. Then paste the longer code that the page shows."
+msgstr "Das ist der Bestätigungscode. Geben Sie ihn auf der Anmeldeseite ein. Fügen Sie dann den längeren Code ein, den die Seite zeigt."
+
 #: armbian-agents:723
 #, python-format
 msgid "The sign-in to %s did not finish."

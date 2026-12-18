@@ -699,6 +699,7 @@ def cmd_run(args):
 ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07")
 URL = re.compile(r"https://\S+")
 DEVICE_CODE = re.compile(r"\b([A-Z0-9]{4}-[A-Z0-9]{4,5})\b")
+VERIFICATION_CODE = re.compile(r"looks like a verification code", re.IGNORECASE)
 
 
 def emit(event, **fields):
@@ -766,12 +767,15 @@ def cmd_login(args):
         stop_child()
 
     def forward_input():
+        nonlocal asked
         for line in sys.stdin:
             try:
                 child.stdin.write(line)
                 child.stdin.flush()
             except (BrokenPipeError, ValueError):
                 return
+            # The CLI can ask again, for example after a verification code.
+            asked = False
 
     threading.Thread(target=forward_input, daemon=True).start()
     sent_url = sent_code = asked = False
@@ -785,6 +789,10 @@ def cmd_login(args):
     def scan(raw):
         nonlocal sent_url, sent_code
         line = ANSI.sub("", raw).strip()
+        if VERIFICATION_CODE.search(line):
+            # The 6-digit code of the sign-in page goes into the browser, not here.
+            emit("status", text=_("This is the verification code. Enter it on the sign-in page. "
+                                  "Then paste the longer code that the page shows."))
         url = URL.search(line)
         if url and not sent_url:
             emit("url", url=url.group(0))
