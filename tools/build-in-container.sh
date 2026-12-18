@@ -12,6 +12,8 @@ platform=${PLATFORM:-}
 # linux32: uname -m gives armv8l, not aarch64, as on the Debian armhf builders.
 # qemu-user cannot set it, but it gives armv7l.
 personality=
+# tonistiigi/binfmt:qemu-v10.2.3
+BINFMT_IMAGE=tonistiigi/binfmt@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
 if [ -n "$platform" ]; then
 	# Try the container without emulation first. A binfmt handler also takes
 	# 32-bit binaries that the CPU can run, so install it only when necessary.
@@ -23,13 +25,12 @@ if [ -n "$platform" ]; then
 		personality="setarch linux32"
 	else
 		echo "$platform: the runner cannot run the container: $err"
-		echo "$platform: use qemu-user-static. The build is much slower."
-		sudo apt-get update -qq
-		sudo apt-get install -y -qq qemu-user-static >/dev/null
-		# On an arm64 host the package has no handler for 32-bit ARM: it expects
-		# the CPU to run it. Register one. F: the container needs no qemu binary.
-		[ -e /proc/sys/fs/binfmt_misc/qemu-arm ] || printf '%s' ':qemu-arm:M::\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x28\x00:\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff:/usr/bin/qemu-arm-static:F' |
-			sudo tee /proc/sys/fs/binfmt_misc/register >/dev/null
+		echo "$platform: use qemu-user. The build is much slower."
+		# Not the qemu-user-static of the runner (8.2): it has no openat2, and the
+		# GNU tar of resolute fails with ENOSYS. qemu 10.2 of docker/setup-qemu-action.
+		# The image registers qemu-arm with flag F: the container needs no qemu binary.
+		[ -e /proc/sys/fs/binfmt_misc/qemu-arm ] ||
+			docker run --rm --privileged "$BINFMT_IMAGE" --install arm
 		cat /proc/sys/fs/binfmt_misc/qemu-arm
 		docker run --rm --platform "$platform" "$image" uname -m
 	fi
