@@ -216,7 +216,7 @@ A build runs again only when its identity changes: the source package hash, the 
 Changed inputs can give a version that is already uploaded, for example a new Debian packaging with the same Debian revision. The upload never replaces a file. Then the plan adds the next build number: `2.71.0-1+armbian1.1~forky`, then `.2`. dpkg sorts it after the old build and before the next `revision`.
 Architecture-independent packages (`_all.deb`) come from the first architecture only.
 
-`build_depends`: the dependency builds first, in the same run. Its packages go into a local apt repository in the container, and they win over the release's own versions. A dependency always builds again with a config that needs it. When the dependency has no build for a release, the release's own version is used. When the run builds the dependency for this architecture but not for the first architecture (a new architecture such as armhf), its `_all.deb` files of the planned version come from the stable or the beta repository.
+`build_depends`: the dependency builds first, in the same run. Its packages go into a local apt repository in the container, and they win over the release's own versions. A dependency always builds again with a config that needs it. When the dependency has no build for a release, the release's own version is used. When the run builds the dependency for this architecture but not for the first architecture (a new architecture such as armhf), its `_all.deb` files come from the stable or the beta repository: the index signed with `keys/armbian.gpg`, the version of this run (`build.json`), and only the packages of that source.
 
 ### Build steps
 

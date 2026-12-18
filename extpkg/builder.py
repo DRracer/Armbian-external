@@ -27,7 +27,7 @@ import os
 import shutil
 import subprocess
 
-from . import config, net, published, source
+from . import apt, config, net, published, source
 
 MAINTAINER = "Armbian <info@armbian.com>"
 
@@ -136,37 +136,59 @@ def _changelog(tree, b, release):
         f.write(entry + old)
 
 
-def _published_all(plan_doc, pkgs, name, release, arch, repo):
-    """Download the published _all.deb files of build_depends <name>, version of the plan.
+ARMBIAN_KEY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "keys", "armbian.gpg")
+
+
+def _published_all(pkgs, name, release, arch, deps, repo):
+    """Download the published _all.deb files of build_depends <name> into repo.
 
     For a run that builds <name> for this architecture, but not for the first
-    architecture, which builds the _all.deb files (a new architecture, armhf)."""
+    architecture, which builds the _all.deb files (a new architecture, armhf).
+    The version is the one of this run (build.json): the packages of this
+    architecture depend on it. The index is signed (keys/armbian.gpg)."""
     dep = next((p for p in pkgs if p["name"] == name), None)
     first = dep and config.first_arch(dep, release)
     if not first or first == arch:
         return []
-    entry = next((e for e in plan_doc["entries"]
-                  if e["config"] == name and e["release"] == release and e["arch"] == first), None)
-    if not entry or not entry.get("candidates"):
+    built = os.path.join(deps, name, release, arch)
+    try:
+        with open(os.path.join(built, "build.json")) as f:
+            version = json.load(f)["version"]
+    except (OSError, ValueError, KeyError):
         return []
-    version = entry["candidates"][0]["build"]["version"]
+    # The source of the dependency: from a package of this run, else the config name.
+    source_name = name
+    for path in glob.glob(os.path.join(built, "*.deb")):
+        r = subprocess.run(["dpkg-deb", "-f", path, "Source", "Package"], capture_output=True, text=True)
+        fields = dict(line.split(": ", 1) for line in r.stdout.splitlines() if ": " in line)
+        source_name = (fields.get("Source") or fields.get("Package") or name).split()[0]
+        break
+    keyring = apt.Keyring(None)
+    keyring.files = [ARMBIAN_KEY]
+    component = "main" if dep["target"] == "main" else f"{release}-{dep['target']}"
     for url in (published.DEFAULT_URL, published.BETA_URL):
-        files = published.Published(url).all_files(release, entry["target"], first, version)
-        if not files:
+        try:
+            stanzas = apt.Repo(url, release, [component], keyring).packages(first)
+        except (apt.AptError, net.FetchError) as e:
+            net.log(f"build_depends {name}: {url}: {e}")
+            continue
+        picks = [st for st in stanzas if st.get("Architecture") == "all" and st.get("Version") == version
+                 and (st.get("Source") or st["Package"]).split()[0] == source_name]
+        if not picks:
             continue
         out = []
-        for package, file_url, sha in files:
-            path = os.path.join(repo, os.path.basename(file_url))
-            digest, _ = net.download(file_url, path)
-            if digest != sha:
-                raise BuildError(f"{file_url}: SHA256 mismatch")
+        for st in picks:
+            path = os.path.join(repo, os.path.basename(st["Filename"]))
+            digest, _ = net.download(f"{url}/{st['Filename']}", path)
+            if digest != st.get("SHA256"):
+                raise BuildError(f"{url}/{st['Filename']}: SHA256 mismatch")
             out.append(path)
-        net.log(f"build_depends {name}: _all.deb of {version} from {url}")
+        net.log(f"build_depends {name}: _all.deb of {source_name} {version} from {url}")
         return out
     return []
 
 
-def _deps_repo(plan_doc, pkgs, pkg, release, arch, deps, work):
+def _deps_repo(pkgs, pkg, release, arch, deps, work):
     """Local apt repository with the build outputs of build_depends. Its versions win."""
     names = pkg.get("build_depends", [])
     if not names:
@@ -181,7 +203,7 @@ def _deps_repo(plan_doc, pkgs, pkg, release, arch, deps, work):
         # This run built <name> for this architecture only: its _all.deb files are published.
         if os.path.isdir(os.path.join(deps or "", name, release, arch)) \
                 and not any(p.endswith("_all.deb") for p in found):
-            found += _published_all(plan_doc, pkgs, name, release, arch, repo)
+            found += _published_all(pkgs, name, release, arch, deps, repo)
         if not found:
             net.log(f"build_depends {name}: no build for {release}/{arch}, the release has its own")
             continue
@@ -255,7 +277,7 @@ def build(plan_doc, pkgs, packages_dir, name, release, arch, out, jobs=None, dep
         env = {"DEBIAN_FRONTEND": "noninteractive",
                "DEB_BUILD_OPTIONS": f"nocheck parallel={jobs or os.cpu_count()}"
                                     + ("" if pkg.get("include_debug") else " noautodbgsym noddebs")}
-        _deps_repo(plan_doc, pkgs, pkg, release, arch, deps, work)
+        _deps_repo(pkgs, pkg, release, arch, deps, work)
         _run(["apt-get", "-y", "--no-install-recommends", "build-dep", "./"] + (["--arch-only"] if mode == "-B" else []),
              cwd=tree, env=env)
         subprojects = _wraps(tree, (b["upstream"] or {}).get("meson_subprojects") or [])
