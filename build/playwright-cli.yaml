@@ -6,7 +6,7 @@ method: build
 # pkgbuilds/playwright-cli). Local packaging in build/playwright-cli/debian/.
 upstream:
   url: https://github.com/microsoft/playwright-cli
-  ref: v0.1.26
+  ref: v0.1.27
   # The repository also has older tags v0.2 to v0.180 that npm does not have.
   tags: 'v0.1.*'
 releases:
