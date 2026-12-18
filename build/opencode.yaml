@@ -5,7 +5,7 @@ method: build
 # asset. Local packaging in build/opencode/debian/.
 upstream:
   url: https://github.com/anomalyco/opencode
-  ref: v2.6.0
+  ref: v2.6.3
 releases: all
 architectures:
 - amd64
