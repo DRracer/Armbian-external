@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+# One armhf build for both SoCs: ARMv7 with NEON runs on the A10 (Cortex-A8)
+# and the A20 (Cortex-A7); tuned for the A20.
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+include /usr/share/dpkg/architecture.mk
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	dh_auto_build -- CPUFLAGS="-march=armv7-a -mfpu=neon -mtune=cortex-a7"
+
+override_dh_auto_install:
+	dh_auto_install -- LIBDIR=/usr/lib/$(DEB_HOST_MULTIARCH)/vdpau

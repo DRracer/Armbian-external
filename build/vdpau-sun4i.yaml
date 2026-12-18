@@ -1,0 +1,15 @@
+name: vdpau-sun4i
+method: build
+# VDPAU driver for the Allwinner A10/A20: H.264 decoding with cedrus,
+# zero-copy output on a sun4i-drm overlay plane. Needs the kernel option
+# sun4i_backend.client_planes=0xa (sunxi-6.18 and sunxi-7.3).
+# Packaging: upstream debian/, with source format 3.0 (quilt).
+upstream:
+  url: https://github.com/DRracer/vdpau-sun4i
+  ref: v0.1.0
+releases: all
+architectures:
+- armhf
+target: desktop
+install:
+- vdpau-driver-sun4i
