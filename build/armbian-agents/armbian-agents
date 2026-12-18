@@ -779,6 +779,8 @@ def cmd_login(args):
                 child.stdin.flush()
             except (BrokenPipeError, ValueError):
                 return
+            # The CLI can ask again, for example after a verification code.
+            asked = False
 
     threading.Thread(target=forward_input, daemon=True).start()
 
