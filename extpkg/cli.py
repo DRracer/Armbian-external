@@ -9,7 +9,7 @@ import sys
 from . import builder, bump, config, depcheck, net, pipeline, published, rebuild, site, status, upload
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BETA_URL = "https://fi.mirror.armbian.de/beta"
+BETA_URL = published.BETA_URL
 
 
 def _common(p):

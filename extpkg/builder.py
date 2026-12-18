@@ -27,7 +27,7 @@ import os
 import shutil
 import subprocess
 
-from . import config, net, source
+from . import config, net, published, source
 
 MAINTAINER = "Armbian <info@armbian.com>"
 
@@ -136,7 +136,37 @@ def _changelog(tree, b, release):
         f.write(entry + old)
 
 
-def _deps_repo(pkg, release, arch, deps, work):
+def _published_all(plan_doc, pkgs, name, release, arch, repo):
+    """Download the published _all.deb files of build_depends <name>, version of the plan.
+
+    For a run that builds <name> for this architecture, but not for the first
+    architecture, which builds the _all.deb files (a new architecture, armhf)."""
+    dep = next((p for p in pkgs if p["name"] == name), None)
+    first = dep and config.first_arch(dep, release)
+    if not first or first == arch:
+        return []
+    entry = next((e for e in plan_doc["entries"]
+                  if e["config"] == name and e["release"] == release and e["arch"] == first), None)
+    if not entry or not entry.get("candidates"):
+        return []
+    version = entry["candidates"][0]["build"]["version"]
+    for url in (published.DEFAULT_URL, published.BETA_URL):
+        files = published.Published(url).all_files(release, entry["target"], first, version)
+        if not files:
+            continue
+        out = []
+        for package, file_url, sha in files:
+            path = os.path.join(repo, os.path.basename(file_url))
+            digest, _ = net.download(file_url, path)
+            if digest != sha:
+                raise BuildError(f"{file_url}: SHA256 mismatch")
+            out.append(path)
+        net.log(f"build_depends {name}: _all.deb of {version} from {url}")
+        return out
+    return []
+
+
+def _deps_repo(plan_doc, pkgs, pkg, release, arch, deps, work):
     """Local apt repository with the build outputs of build_depends. Its versions win."""
     names = pkg.get("build_depends", [])
     if not names:
@@ -148,11 +178,16 @@ def _deps_repo(pkg, release, arch, deps, work):
         # _all.deb files come from the first architecture of that build.
         found += [p for p in glob.glob(os.path.join(deps or "", name, release, "*", "*_all.deb"))
                   if os.path.basename(p) not in {os.path.basename(f) for f in found}]
+        # This run built <name> for this architecture only: its _all.deb files are published.
+        if os.path.isdir(os.path.join(deps or "", name, release, arch)) \
+                and not any(p.endswith("_all.deb") for p in found):
+            found += _published_all(plan_doc, pkgs, name, release, arch, repo)
         if not found:
             net.log(f"build_depends {name}: no build for {release}/{arch}, the release has its own")
             continue
         for path in found:
-            shutil.copy2(path, repo)
+            if os.path.dirname(path) != repo:
+                shutil.copy2(path, repo)
     if not os.listdir(repo):
         return
     with open(os.path.join(repo, "Packages"), "w") as f:
@@ -220,7 +255,7 @@ def build(plan_doc, pkgs, packages_dir, name, release, arch, out, jobs=None, dep
         env = {"DEBIAN_FRONTEND": "noninteractive",
                "DEB_BUILD_OPTIONS": f"nocheck parallel={jobs or os.cpu_count()}"
                                     + ("" if pkg.get("include_debug") else " noautodbgsym noddebs")}
-        _deps_repo(pkg, release, arch, deps, work)
+        _deps_repo(plan_doc, pkgs, pkg, release, arch, deps, work)
         _run(["apt-get", "-y", "--no-install-recommends", "build-dep", "./"] + (["--arch-only"] if mode == "-B" else []),
              cwd=tree, env=env)
         subprojects = _wraps(tree, (b["upstream"] or {}).get("meson_subprojects") or [])

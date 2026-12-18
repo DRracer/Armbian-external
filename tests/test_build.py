@@ -568,6 +568,50 @@ class MatrixArchAll(unittest.TestCase):
         self.assertIsNone(config.first_arch({"architectures": ["riscv64"]}, "resolute"))
 
 
+class PublishedAll(unittest.TestCase):
+    """A run that builds a dependency for armhf only takes its _all.deb files from the repository."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.pkgs = [{"name": "dep", "architectures": ["arm64", "armhf"], "target": "desktop"}]
+        self.plan = {"entries": [{"config": "dep", "release": "trixie", "arch": "arm64", "target": "desktop",
+                                  "candidates": [{"build": {"version": "1.0-1+armbian1~trixie"}}]}]}
+        self.calls = []
+        orig_all, orig_download = builder.published.Published.all_files, net.download
+        self.addCleanup(setattr, builder.published.Published, "all_files", orig_all)
+        self.addCleanup(setattr, net, "download", orig_download)
+
+        def all_files(pub, release, target, arch, version):
+            self.calls.append((pub.url, release, target, arch, version))
+            if pub.url.endswith("/beta"):
+                return [("dep-common", "https://example/dep-common_1.0-1+armbian1~trixie_all.deb", "abc")]
+            return []
+
+        def download(url, dest, *a, **k):
+            open(dest, "w").close()
+            return "abc", 0
+        builder.published.Published.all_files = all_files
+        net.download = download
+
+    def test_stable_then_beta(self):
+        repo = os.path.join(self.tmp, "repo")
+        os.makedirs(repo)
+        got = builder._published_all(self.plan, self.pkgs, "dep", "trixie", "armhf", repo)
+        self.assertEqual([os.path.basename(p) for p in got], ["dep-common_1.0-1+armbian1~trixie_all.deb"])
+        self.assertEqual([c[0].rsplit("/", 1)[1] for c in self.calls], ["apt", "beta"])
+        self.assertEqual(self.calls[0][1:], ("trixie", "desktop", "arm64", "1.0-1+armbian1~trixie"))
+
+    def test_first_arch_builds_its_own(self):
+        self.assertEqual(builder._published_all(self.plan, self.pkgs, "dep", "trixie", "arm64", self.tmp), [])
+        self.assertEqual(self.calls, [])
+
+    def test_wrong_hash_fails(self):
+        net.download = lambda url, dest, *a, **k: (open(dest, "w").close(), ("bad", 0))[1]
+        with self.assertRaises(builder.BuildError):
+            builder._published_all(self.plan, self.pkgs, "dep", "trixie", "armhf", self.tmp)
+
+
 class NoPublished:
     def version(self, *args):
         return None

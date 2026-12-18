@@ -6,6 +6,7 @@ import threading
 from . import debver, net
 
 DEFAULT_URL = "https://fi.mirror.armbian.de/apt"
+BETA_URL = "https://fi.mirror.armbian.de/beta"
 
 
 class Published:
@@ -19,7 +20,7 @@ class Published:
         with self._lock:
             if key in self._cache:
                 return self._cache[key]
-        versions, descriptions, files = {}, {}, {}
+        versions, descriptions, files, alls = {}, {}, {}, []
         url = f"{self.url}/dists/{release}/{component}/binary-{arch}/Packages.gz"
         try:
             text = gzip.decompress(net.get_bytes(url)).decode("utf-8", "replace")
@@ -40,8 +41,10 @@ class Published:
                 descriptions[name] = f["Description"]
             if "Filename" in f and "SHA256" in f:
                 files[(name, v)] = (f"{self.url}/{f['Filename']}", f["SHA256"])
+                if f.get("Architecture") == "all":
+                    alls.append((name, v) + files[(name, v)])
         with self._lock:
-            self._cache[key] = (versions, descriptions, files)
+            self._cache[key] = (versions, descriptions, files, alls)
         return self._cache[key]
 
     def _component(self, release, target):
@@ -58,3 +61,8 @@ class Published:
     def file(self, release, target, arch, package, version):
         """(URL, SHA256) of one published binary package, or None."""
         return self._index(release, self._component(release, target), arch)[2].get((package, version))
+
+    def all_files(self, release, target, arch, version):
+        """[(package, URL, SHA256)] of the published _all.deb files of one version."""
+        alls = self._index(release, self._component(release, target), arch)[3]
+        return [(name, url, sha) for name, v, url, sha in alls if v == version]
