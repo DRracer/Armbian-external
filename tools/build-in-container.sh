@@ -45,6 +45,6 @@ exec docker run --rm ${platform:+--platform "$platform"} -v "$PWD:/work" -w /wor
 	trap "find /work -exec chown -h \"\$HOST_IDS\" {} +" EXIT
 	apt-get update -qq
 	apt-get install -y -qq --no-install-recommends python3 python3-yaml git ca-certificates \
-		dpkg-dev build-essential fakeroot patch xz-utils
+		dpkg-dev build-essential fakeroot patch xz-utils gpgv
 	git config --global --add safe.directory "*"
 	python3 -m extpkg build "$@"' sh "$@"
