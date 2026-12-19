@@ -222,37 +222,6 @@ def cmd_build_matrix(args):
     # architecture) makes none again: no job.
     needed = {k for k, e in entries.items() if not pipeline.previous_of(prev, e, e["candidates"][0])
               and pipeline.empty_key(e, e["candidates"][0]) not in empty}
-    # Same version, other inputs (a new Debian packaging, a moved tag): same
-    # file names. The upload never replaces a file. Give the build the next
-    # build number: <base>.<n>~<release>. The identity keeps the planned
-    # version, so the next run finds this build in the manifest.
-    uploaded = {}
-    for xs in prev.values():
-        for x in xs:
-            uploaded.setdefault((x["config"], x["release"], x["arch"]), set()).add(x["version"])
-    renumbered = False
-    for key in sorted(needed):
-        b = entries[key]["candidates"][0]["build"]
-        # The _all.deb files come from the first architecture: all architectures
-        # of a config and release need the same version.
-        first = (key[0], key[1], config.first_arch(by_name[key[0]], key[1]))
-        mine = uploaded.get(key, set())
-        kept = set()
-        if first != key and first in entries and first not in needed:
-            e = entries[first]
-            kept = {x["version"] for x in pipeline.previous_of(prev, e, e["candidates"][0])} - mine
-        if kept:
-            new = max(kept, key=functools.cmp_to_key(debver.compare))
-        else:
-            new = next_build_version(b["version"], mine | uploaded.get(first, set()))
-        if new != b["version"]:
-            net.warn(f"{key[0]} {key[1]}/{key[2]}: version {b['version']} is in the last manifest "
-                     f"with other build inputs, or {first[2]} has another build number. Build {new}.")
-            b["version"] = new
-            renumbered = True
-    if renumbered:
-        with open(args.plan, "w") as f:
-            json.dump(doc, f, indent=1)
     # Two levels: the dependencies of the added dependencies too.
     todo = sorted(needed)
     while todo:
@@ -269,6 +238,42 @@ def cmd_build_matrix(args):
             if key not in needed:
                 needed.add(key)
                 todo.append(key)
+    # Same version, other inputs (a new Debian packaging, a moved tag): same
+    # file names. The upload never replaces a file. Give the build the next
+    # build number: <base>.<n>~<release>. The identity keeps the planned
+    # version, so the next run finds this build in the manifest.
+    # The _all.deb files come from the first architecture: all architectures
+    # of a config and release need the same version.
+    uploaded = {}
+    for xs in prev.values():
+        for x in xs:
+            uploaded.setdefault((x["config"], x["release"]), {}).setdefault(x["arch"], set()).add(x["version"])
+
+    def published_version(key):
+        """Newest version in the last manifest with the planned identity."""
+        e = entries.get(key)
+        versions = {x["version"] for x in pipeline.previous_of(prev, e, e["candidates"][0])} if e else set()
+        return max(versions, key=functools.cmp_to_key(debver.compare)) if versions else None
+
+    renumbered = False
+    for key in sorted(needed):
+        b = entries[key]["candidates"][0]["build"]
+        first = (key[0], key[1], config.first_arch(by_name[key[0]], key[1]))
+        archs = uploaded.get(key[:2], {})
+        # An unchanged build (a dependency of a build of this run) keeps its version.
+        new = published_version(key)
+        if not new:
+            new = published_version(first)
+            if not new or new in archs.get(key[2], set()):
+                new = next_build_version(b["version"], set().union(*archs.values()))
+        if new != b["version"]:
+            net.warn(f"{key[0]} {key[1]}/{key[2]}: version {b['version']} is in the last manifest "
+                     f"with other build inputs, or {first[2]} has another build number. Build {new}.")
+            b["version"] = new
+            renumbered = True
+    if renumbered:
+        with open(args.plan, "w") as f:
+            json.dump(doc, f, indent=1)
 
     def job(key):
         e = entries[key]
