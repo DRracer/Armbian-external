@@ -561,6 +561,35 @@ class MatrixArchAll(unittest.TestCase):
         """app changed on arm64: tool builds on amd64, where its _all.deb files come from."""
         self.assertEqual(self.matrix([("tool", "amd64"), self.APP[0]], ["arm64"]), ([("tool", "amd64")], [("app", "arm64")]))
 
+    def versions(self, files):
+        """files: (arch, identity, version) of tool in the previous manifest. Planned: tool-1, version V."""
+        v = "1+armbian1~trixie"
+        with open(self.plan) as f:
+            doc = json.load(f)
+        for e in doc["entries"]:
+            e["candidates"][0]["build"]["version"] = v
+        with open(self.plan, "w") as f:
+            json.dump(doc, f)
+        prev = os.path.join(self.tmp, "prev.json")
+        with open(prev, "w") as f:
+            json.dump({"files": [{"config": "tool", "release": "trixie", "arch": a, "source": "tool",
+                                  "upstream_id": i, "filename": f"tool_{a}.deb", "version": ver}
+                                 for a, i, ver in files]}, f)
+        r = subprocess.run(["python3", "-m", "extpkg", "build-matrix", "--configs", self.tmp, "--plan", self.plan,
+                            "--previous", prev, "--only", "tool", "--live"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        doc = json.loads(r.stdout)
+        return {(j["arch"], j["version"]) for j in doc["deps"] + doc["builds"]}
+
+    def test_new_arch_takes_the_build_number_of_the_first_arch(self):
+        """amd64 is published as build 1. The first arm64 build needs the same version for the _all.deb files."""
+        self.assertEqual(self.versions([("amd64", "tool-1", "1+armbian1.1~trixie")]),
+                         {("arm64", "1+armbian1.1~trixie")})
+
+    def test_new_arch_and_changed_inputs_get_one_build_number(self):
+        self.assertEqual(self.versions([("amd64", "tool-0", "1+armbian1~trixie")]),
+                         {("amd64", "1+armbian1.1~trixie"), ("arm64", "1+armbian1.1~trixie")})
+
     def test_first_arch(self):
         pkg = {"architectures": ["arm64", "amd64", "riscv64"], "skip": ["noble/arm64"]}
         self.assertEqual(config.first_arch(pkg, "trixie"), "arm64")

@@ -1,12 +1,13 @@
 """Command line: validate, plan, fetch, run, upload."""
 
 import argparse
+import functools
 import json
 import os
 import re
 import sys
 
-from . import builder, bump, config, depcheck, net, pipeline, published, rebuild, site, status, upload
+from . import builder, bump, config, debver, depcheck, net, pipeline, published, rebuild, site, status, upload
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BETA_URL = published.BETA_URL
@@ -232,10 +233,21 @@ def cmd_build_matrix(args):
     renumbered = False
     for key in sorted(needed):
         b = entries[key]["candidates"][0]["build"]
-        new = next_build_version(b["version"], uploaded.get(key, set()))
+        # The _all.deb files come from the first architecture: all architectures
+        # of a config and release need the same version.
+        first = (key[0], key[1], config.first_arch(by_name[key[0]], key[1]))
+        mine = uploaded.get(key, set())
+        kept = set()
+        if first != key and first in entries and first not in needed:
+            e = entries[first]
+            kept = {x["version"] for x in pipeline.previous_of(prev, e, e["candidates"][0])} - mine
+        if kept:
+            new = max(kept, key=functools.cmp_to_key(debver.compare))
+        else:
+            new = next_build_version(b["version"], mine | uploaded.get(first, set()))
         if new != b["version"]:
-            net.warn(f"{key[0]} {key[1]}/{key[2]}: the build inputs changed, but version {b['version']} "
-                     f"is in the last manifest. Build {new}.")
+            net.warn(f"{key[0]} {key[1]}/{key[2]}: version {b['version']} is in the last manifest "
+                     f"with other build inputs, or {first[2]} has another build number. Build {new}.")
             b["version"] = new
             renumbered = True
     if renumbered:
