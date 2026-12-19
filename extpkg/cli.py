@@ -257,23 +257,28 @@ def cmd_build_matrix(args):
     def newest(versions):
         return max(versions, key=functools.cmp_to_key(debver.compare)) if versions else None
 
-    renumbered = False
+    groups = {}
     for key in sorted(needed):
-        b = entries[key]["candidates"][0]["build"]
-        first = (key[0], key[1], config.first_arch(by_name[key[0]], key[1]))
-        archs = uploaded.get(key[:2], {})
-        # An unchanged build (a dependency of a build of this run) keeps the
-        # published version: the one of the first architecture, else its own.
-        own = published(key)
-        new = newest(published(first)) or newest(own)
-        # Not a version that this architecture uploaded with other build inputs.
-        if not new or (new in archs.get(key[2], set()) and new not in own):
-            new = next_build_version(b["version"], set().union(*archs.values()))
-        if new != b["version"]:
-            net.warn(f"{key[0]} {key[1]}/{key[2]}: version {b['version']} is in the last manifest "
-                     f"with other build inputs, or {first[2]} has another build number. Build {new}.")
-            b["version"] = new
-            renumbered = True
+        groups.setdefault(key[:2], []).append(key)
+    renumbered = False
+    for (name, rel), keys in sorted(groups.items()):
+        first = (name, rel, config.first_arch(by_name[name], rel))
+        archs = uploaded.get((name, rel), {})
+        # One version for all jobs of a config and release. An unchanged build
+        # (a dependency of a build of this run) keeps the published version:
+        # the one of the first architecture, else the newest of another.
+        new = newest(published(first)) or newest(set().union(*(published(k) for k in entries if k[:2] == (name, rel))))
+        # Not a version that a job architecture uploaded with other build inputs.
+        if not new or any(new in archs.get(k[2], set()) and new not in published(k) for k in keys):
+            plan = entries.get(first, entries[keys[0]])["candidates"][0]["build"]["version"]
+            new = next_build_version(plan, set().union(*archs.values()))
+        for key in keys:
+            b = entries[key]["candidates"][0]["build"]
+            if new != b["version"]:
+                net.warn(f"{name} {rel}/{key[2]}: version {b['version']} is in the last manifest "
+                         f"with other build inputs, or another architecture has another build number. Build {new}.")
+                b["version"] = new
+                renumbered = True
     if renumbered:
         with open(args.plan, "w") as f:
             json.dump(doc, f, indent=1)
