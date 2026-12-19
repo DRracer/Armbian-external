@@ -12,6 +12,7 @@ platform=${PLATFORM:-}
 # linux32: uname -m gives armv8l, not aarch64, as on the Debian armhf builders.
 # qemu-user cannot set it, but it gives armv7l.
 personality=
+emulated=
 # tonistiigi/binfmt:qemu-v10.2.3
 BINFMT_IMAGE=tonistiigi/binfmt@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
 if [ -n "$platform" ]; then
@@ -26,6 +27,7 @@ if [ -n "$platform" ]; then
 	else
 		echo "$platform: the runner cannot run the container: $err"
 		echo "$platform: use qemu-user. The build is much slower."
+		emulated=1
 		# Not the qemu-user-static of the runner (8.2): it has no openat2, and the
 		# GNU tar of resolute fails with ENOSYS. qemu 10.2 of docker/setup-qemu-action.
 		# The image registers qemu-arm with flag F: the container needs no qemu binary.
@@ -37,13 +39,17 @@ if [ -n "$platform" ]; then
 fi
 exec docker run --rm ${platform:+--platform "$platform"} -v "$PWD:/work" -w /work \
 	-v "$summary:/summary.md" -e GITHUB_STEP_SUMMARY=/summary.md -e GITHUB_ACTIONS \
-	-e HOST_IDS="$(id -u):$(id -g)" -e DEBIAN_FRONTEND=noninteractive \
+	-e HOST_IDS="$(id -u):$(id -g)" -e DEBIAN_FRONTEND=noninteractive -e EMULATED="$emulated" \
 	"$image" $personality sh -euc '
 	# Give the files back to the runner user: the next checkout cleans the workspace.
 	# Not chown -R: with qemu-user, the chown -R of uutils (Ubuntu 25.10 and later)
 	# cannot read the directories of the runner (EOVERFLOW). find can.
 	trap "find /work -exec chown -h \"\$HOST_IDS\" {} +" EXIT
 	apt-get update -qq
+	# The same problem stops chmod -R in dpkg-source. Use the GNU coreutils.
+	if [ -n "$EMULATED" ] && dpkg -s coreutils-from-uutils >/dev/null 2>&1; then
+		apt-get install -y -qq --allow-remove-essential coreutils-from-gnu coreutils-from-uutils-
+	fi
 	apt-get install -y -qq --no-install-recommends python3 python3-yaml git ca-certificates \
 		dpkg-dev build-essential fakeroot patch xz-utils gpgv
 	git config --global --add safe.directory "*"
