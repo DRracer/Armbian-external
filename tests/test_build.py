@@ -604,6 +604,12 @@ class MatrixArchAll(unittest.TestCase):
                                         ("arm64", "tool-1", "1+armbian1.1~trixie")], only=None),
                          {("amd64", "1+armbian1.1~trixie"), ("arm64", "1+armbian1.1~trixie")})
 
+    def test_unchanged_dependency_takes_the_version_of_the_first_arch(self):
+        """The same identity is published as build 1 on amd64 and as build 0 on arm64."""
+        self.assertEqual(self.versions([("amd64", "tool-1", "1+armbian1.1~trixie"),
+                                        ("arm64", "tool-1", "1+armbian1~trixie")], only=None),
+                         {("amd64", "1+armbian1.1~trixie"), ("arm64", "1+armbian1.1~trixie")})
+
     def test_first_arch(self):
         pkg = {"architectures": ["arm64", "amd64", "riscv64"], "skip": ["noble/arm64"]}
         self.assertEqual(config.first_arch(pkg, "trixie"), "arm64")

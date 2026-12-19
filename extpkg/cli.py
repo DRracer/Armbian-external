@@ -249,10 +249,12 @@ def cmd_build_matrix(args):
         for x in xs:
             uploaded.setdefault((x["config"], x["release"]), {}).setdefault(x["arch"], set()).add(x["version"])
 
-    def published_version(key):
-        """Newest version in the last manifest with the planned identity."""
+    def published(key):
+        """Versions in the last manifest with the planned identity."""
         e = entries.get(key)
-        versions = {x["version"] for x in pipeline.previous_of(prev, e, e["candidates"][0])} if e else set()
+        return {x["version"] for x in pipeline.previous_of(prev, e, e["candidates"][0])} if e else set()
+
+    def newest(versions):
         return max(versions, key=functools.cmp_to_key(debver.compare)) if versions else None
 
     renumbered = False
@@ -260,12 +262,13 @@ def cmd_build_matrix(args):
         b = entries[key]["candidates"][0]["build"]
         first = (key[0], key[1], config.first_arch(by_name[key[0]], key[1]))
         archs = uploaded.get(key[:2], {})
-        # An unchanged build (a dependency of a build of this run) keeps its version.
-        new = published_version(key)
-        if not new:
-            new = published_version(first)
-            if not new or new in archs.get(key[2], set()):
-                new = next_build_version(b["version"], set().union(*archs.values()))
+        # An unchanged build (a dependency of a build of this run) keeps the
+        # published version: the one of the first architecture, else its own.
+        own = published(key)
+        new = newest(published(first)) or newest(own)
+        # Not a version that this architecture uploaded with other build inputs.
+        if not new or (new in archs.get(key[2], set()) and new not in own):
+            new = next_build_version(b["version"], set().union(*archs.values()))
         if new != b["version"]:
             net.warn(f"{key[0]} {key[1]}/{key[2]}: version {b['version']} is in the last manifest "
                      f"with other build inputs, or {first[2]} has another build number. Build {new}.")
