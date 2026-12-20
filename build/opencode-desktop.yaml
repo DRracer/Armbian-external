@@ -6,7 +6,7 @@ method: build
 # command line package does. Local packaging in build/opencode-desktop/debian/.
 upstream:
   url: https://github.com/anomalyco/opencode
-  ref: v2.6.4
+  ref: v2.6.6
 releases: all
 architectures:
 - amd64
