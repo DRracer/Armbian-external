@@ -96,6 +96,10 @@ fn light_background(linux_console: bool) -> bool {
     query_background().is_some_and(is_light)
 }
 
+/// The DA1 answer did not come in time: the OSC 11 answer can still come and reach the
+/// key events. LateReply drops it.
+static REPLY_PENDING: AtomicBool = AtomicBool::new(false);
+
 /// Ask the terminal for its background color. DA1 follows the question: every terminal
 /// answers DA1, so the wait ends at that answer, also when the terminal ignores OSC 11.
 /// No answer comes in later and lands in the input.
@@ -106,9 +110,14 @@ fn query_background() -> Option<String> {
     let _ = out.write_all(b"\x1b]11;?\x1b\\\x1b[c");
     let _ = out.flush();
     let mut got = Vec::new();
-    let end = Instant::now() + Duration::from_millis(1000);
+    let start = Instant::now();
+    let mut end = start + Duration::from_millis(1000);
     let mut stdin = std::io::stdin();
     while Instant::now() < end && !da1_answered(&got) {
+        // The answer comes slowly: a slow serial line. Wait for its end.
+        if !got.is_empty() {
+            end = start + Duration::from_millis(3000);
+        }
         let left = end.saturating_duration_since(Instant::now()).as_millis() as i32;
         if wait_input(left.max(1)) != Input::Ready {
             break;
@@ -120,11 +129,48 @@ fn query_background() -> Option<String> {
         }
     }
     let _ = terminal::disable_raw_mode();
+    if !da1_answered(&got) {
+        REPLY_PENDING.store(true, Ordering::SeqCst);
+    }
     let text = String::from_utf8_lossy(&got).into_owned();
     let start = text.find("]11;")? + 4;
     let rest = &text[start..];
     let stop = rest.find(['\x07', '\x1b']).unwrap_or(rest.len());
     Some(rest[..stop].to_string())
+}
+
+/// Drops a late OSC 11 answer from the key events. Crossterm reads ESC ] as Alt+],
+/// the color as characters, and the end as BEL (Ctrl+G) or ESC \ (Alt+\). Only the
+/// keys from Alt+] to the end go, and only for a short time after the start.
+struct LateReply {
+    until: Option<Instant>,
+    inside: bool,
+}
+
+impl LateReply {
+    fn new(pending: bool) -> Self {
+        LateReply { until: pending.then(|| Instant::now() + Duration::from_secs(5)), inside: false }
+    }
+
+    /// True: the key is part of the answer.
+    fn swallow(&mut self, k: &KeyEvent) -> bool {
+        let Some(until) = self.until else { return false };
+        if !self.inside && Instant::now() > until {
+            self.until = None;
+            return false;
+        }
+        let alt = k.modifiers.contains(KeyModifiers::ALT);
+        let ctrl = k.modifiers.contains(KeyModifiers::CONTROL);
+        if !self.inside {
+            self.inside = alt && k.code == KeyCode::Char(']');
+            return self.inside;
+        }
+        if (ctrl && k.code == KeyCode::Char('g')) || (alt && k.code == KeyCode::Char('\\')) {
+            self.until = None;
+            self.inside = false;
+        }
+        true
+    }
 }
 
 /// The DA1 answer: ESC [ ? ... c.
@@ -381,6 +427,7 @@ fn takeover_tty(path: &Path, tty: &str) -> Option<String> {
 
 struct App {
     w: Wizard,
+    late: LateReply,
     screen: Screen,
     /// The screen that Customize, an edit or a list returns to.
     back: Screen,
@@ -511,6 +558,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         error: String::new(),
         hostname: std::fs::read_to_string("/etc/hostname").map(|h| h.trim().to_string()).unwrap_or_default(),
         pal: palette(linux, light_background(linux)),
+        late: LateReply::new(REPLY_PENDING.load(Ordering::SeqCst)),
         g: glyphs(),
         lookup: None,
         inflight: None,
@@ -661,6 +709,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
                 loop {
                     match event::poll(Duration::ZERO) {
                         Ok(true) => match event::read() {
+                            Ok(Event::Key(k)) if app.late.swallow(&k) => {}
                             Ok(Event::Key(k)) if k.code == KeyCode::Enter && (app.screen, app.inst) != step => {}
                             Ok(Event::Key(k)) if k.kind != KeyEventKind::Release => app.key(k),
                             // SIGWINCH: everything draws again.
@@ -2955,6 +3004,20 @@ mod background_tests {
         assert!(!is_light("rgb:0000/0000/0000".into()));
         assert!(!is_light("rgb:3030/0a0a/2424".into()));
         assert!(!is_light("garbage".into()));
+    }
+
+    #[test]
+    fn late_reply_is_dropped_and_typed_keys_stay() {
+        let key = |c, m| KeyEvent::new(KeyCode::Char(c), m);
+        let mut late = LateReply::new(true);
+        assert!(!late.swallow(&key('a', KeyModifiers::NONE)));
+        assert!(late.swallow(&key(']', KeyModifiers::ALT)));
+        for c in "11;rgb:ffff/ffff/ffff".chars() {
+            assert!(late.swallow(&key(c, KeyModifiers::NONE)));
+        }
+        assert!(late.swallow(&key('\\', KeyModifiers::ALT)));
+        assert!(!late.swallow(&key('r', KeyModifiers::NONE)));
+        assert!(!LateReply::new(false).swallow(&key(']', KeyModifiers::ALT)));
     }
 
     #[test]
