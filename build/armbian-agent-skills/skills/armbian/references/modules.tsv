@@ -1,0 +1,543 @@
+module	command	help
+module_actualbudget	install	Install actualbudget container
+module_actualbudget	remove	Install actualbudget container
+module_actualbudget	purge	Install actualbudget container
+module_actualbudget	status	Install actualbudget container
+module_actualbudget	help	Install actualbudget container
+module_adguardhome	install	Install adguardhome container
+module_adguardhome	remove	Install adguardhome container
+module_adguardhome	purge	Install adguardhome container
+module_adguardhome	status	Install adguardhome container
+module_adguardhome	help	Install adguardhome container
+module_appimage	install	Download and install an AppImage (app=name)
+module_appimage	remove	Remove an installed AppImage (app=name)
+module_appimage	status	Check if an AppImage is installed (app=name)
+module_appimage	help	Download and manage AppImage applications
+module_aptcacherng	install	Install apt-cacher-ng container (caching proxy for Debian/Ubuntu apt repos)
+module_aptcacherng	remove	Install apt-cacher-ng container (caching proxy for Debian/Ubuntu apt repos)
+module_aptcacherng	purge	Install apt-cacher-ng container (caching proxy for Debian/Ubuntu apt repos)
+module_aptcacherng	status	Install apt-cacher-ng container (caching proxy for Debian/Ubuntu apt repos)
+module_aptcacherng	help	Install apt-cacher-ng container (caching proxy for Debian/Ubuntu apt repos)
+module_armbian_firmware	select	Module for Armbian firmware manipulating
+module_armbian_firmware	install	Module for Armbian firmware manipulating
+module_armbian_firmware	show	Module for Armbian firmware manipulating
+module_armbian_firmware	hold	Module for Armbian firmware manipulating
+module_armbian_firmware	unhold	Module for Armbian firmware manipulating
+module_armbian_firmware	repository	Module for Armbian firmware manipulating
+module_armbian_firmware	help	Module for Armbian firmware manipulating
+module_armbian_firmware	list	Module for Armbian firmware manipulating
+module_armbian_firmware	download	Module for Armbian firmware manipulating
+module_armbian_kvmtest	install	Deploy Armbian KVM instances
+module_armbian_kvmtest	remove	Deploy Armbian KVM instances
+module_armbian_kvmtest	save	Deploy Armbian KVM instances
+module_armbian_kvmtest	drop	Deploy Armbian KVM instances
+module_armbian_kvmtest	restore	Deploy Armbian KVM instances
+module_armbian_kvmtest	list	Deploy Armbian KVM instances
+module_armbian_kvmtest	help	Deploy Armbian KVM instances
+module_armbian_rsyncd	install	Install and configure Armbian rsyncd.
+module_armbian_rsyncd	remove	Install and configure Armbian rsyncd.
+module_armbian_rsyncd	status	Install and configure Armbian rsyncd.
+module_armbian_rsyncd	help	Install and configure Armbian rsyncd.
+module_armbian_runners	install	Manage self hosted runners
+module_armbian_runners	remove	Manage self hosted runners
+module_armbian_runners	remove_online	Manage self hosted runners
+module_armbian_runners	purge	Manage self hosted runners
+module_armbian_runners	status	Manage self hosted runners
+module_armbian_runners	help	Manage self hosted runners
+module_armbian_upgrades	install	Install and configure automatic updates
+module_armbian_upgrades	remove	Install and configure automatic updates
+module_armbian_upgrades	configure	Install and configure automatic updates
+module_armbian_upgrades	status	Install and configure automatic updates
+module_armbian_upgrades	defaults	Install and configure automatic updates
+module_armbian_upgrades	help	Install and configure automatic updates
+module_armbianrouter	install	Install armbian router container
+module_armbianrouter	remove	Install armbian router container
+module_armbianrouter	purge	Install armbian router container
+module_armbianrouter	status	Install armbian router container
+module_armbianrouter	help	Install armbian router container
+module_bazarr	install	Install bazarr container
+module_bazarr	remove	Install bazarr container
+module_bazarr	purge	Install bazarr container
+module_bazarr	status	Install bazarr container
+module_bazarr	help	Install bazarr container
+module_check_ip_version		Check if a domain is reachable via IPv4 and IPv6
+module_cockpit	install	Cockpit setup and service setting.
+module_cockpit	remove	Cockpit setup and service setting.
+module_cockpit	purge	Cockpit setup and service setting.
+module_cockpit	status	Cockpit setup and service setting.
+module_cockpit	help	Cockpit setup and service setting.
+module_code-server	install	Install VS Code in browser container
+module_code-server	remove	Install VS Code in browser container
+module_code-server	purge	Install VS Code in browser container
+module_code-server	status	Install VS Code in browser container
+module_code-server	help	Install VS Code in browser container
+module_connect_bt_interface		Migrated procedures from Armbian config.
+module_default	disable	Default module implementation
+module_default	enable	Default module implementation
+module_default	help	Default module implementation
+module_default	install	Default module implementation
+module_default	remove	Default module implementation
+module_default	status	Default module implementation
+module_default_network_config		Revert network config back to Armbian defaults
+module_default_wireless_network_config		Stop hostapd, clean config
+module_deluge	install	Install deluge container
+module_deluge	remove	Install deluge container
+module_deluge	purge	Install deluge container
+module_deluge	status	Install deluge container
+module_deluge	help	Install deluge container
+module_desktop_branding		Install Armbian desktop branding assets
+module_desktop_getuser		Detect first regular user for desktop setup
+module_desktop_repo		Set up custom APT repository for desktop environments
+module_desktop_supported		Check if a desktop is supported on this system
+module_desktop_yamlparse		Parse desktop YAML definitions
+module_desktops	install	Install desktop (de=name tier=minimal|mid|full [mode=build])
+module_desktops	remove	Remove desktop (de=name)
+module_desktops	disable	Disable display manager
+module_desktops	enable	Enable display manager
+module_desktops	status	Check if installed and at which tier (de=name)
+module_desktops	auto	Enable auto-login (de=name)
+module_desktops	manual	Disable auto-login (de=name)
+module_desktops	login	Check auto-login status (de=name)
+module_desktops	supported	JSON list or check one (de=name arch=X release=Y filter=available|unavailable|all status=csv-of-supported,community,unsupported)
+module_desktops	installed	Returns 0 if any desktop is installed (no de=)
+module_desktops	help	Install and manage desktop environments (YAML-driven)
+module_desktops	upgrade	Upgrade installed desktop to a higher tier (de=name tier=mid|full)
+module_desktops	downgrade	Downgrade installed desktop to a lower tier (de=name tier=minimal|mid)
+module_desktops	tier	Print the installed tier of a desktop, or 'not installed' (de=name)
+module_desktops	at-tier	Silent gate: exit 0 if a desktop is installed AND at the given tier (de=name tier=X)
+module_desktops	set-tier	Move installed desktop to a target tier; auto-detects upgrade vs downgrade (de=name tier=X)
+module_desktops	translations	Install the translations of the system language (LANG in /etc/default/locale) and remove the preloaded ones of other languages
+module_desktops	switch	Install a desktop and remove the others; keep what it needs (de=name tier=minimal|mid|full [mode=build] [stage=download|install|remove])
+module_devicetree_edit	install	Edit device tree source and compile
+module_devicetree_edit	remove	Edit device tree source and compile
+module_devicetree_edit	status	Edit device tree source and compile
+module_devicetree_edit	edit	Edit device tree source and compile
+module_devicetree_edit	help	Edit device tree source and compile
+module_devicetree_overlays	install	Add overlays to the boot config (overlays=foo,bar — comma delimited)
+module_devicetree_overlays	remove	Remove overlays from the boot config (overlays=foo,bar — comma delimited)
+module_devicetree_overlays	edit	Interactive TUI for toggling overlays (default action)
+module_devicetree_overlays	show	List currently-enabled overlays
+module_devicetree_overlays	help	Print this help
+module_docker	install	Install docker from a repo using apt
+module_docker	remove	Install docker from a repo using apt
+module_docker	purge	Install docker from a repo using apt
+module_docker	status	Install docker from a repo using apt
+module_docker	help	Install docker from a repo using apt
+module_domoticz	install	Install domoticz container
+module_domoticz	remove	Install domoticz container
+module_domoticz	purge	Install domoticz container
+module_domoticz	status	Install domoticz container
+module_domoticz	help	Install domoticz container
+module_dozzle	install	Install Dozzle container (real-time Docker log viewer)
+module_dozzle	remove	Install Dozzle container (real-time Docker log viewer)
+module_dozzle	purge	Install Dozzle container (real-time Docker log viewer)
+module_dozzle	status	Install Dozzle container (real-time Docker log viewer)
+module_dozzle	help	Install Dozzle container (real-time Docker log viewer)
+module_duplicati	install	Install duplicati container
+module_duplicati	remove	Install duplicati container
+module_duplicati	purge	Install duplicati container
+module_duplicati	status	Install duplicati container
+module_duplicati	help	Install duplicati container
+module_embyserver	install	Install embyserver container
+module_embyserver	remove	Install embyserver container
+module_embyserver	purge	Install embyserver container
+module_embyserver	status	Install embyserver container
+module_embyserver	help	Install embyserver container
+module_evcc	install	Install evcc container
+module_evcc	remove	Install evcc container
+module_evcc	purge	Install evcc container
+module_evcc	status	Install evcc container
+module_evcc	help	Install evcc container
+module_filebrowser	install	Install Filebrowser container
+module_filebrowser	remove	Install Filebrowser container
+module_filebrowser	purge	Install Filebrowser container
+module_filebrowser	status	Install Filebrowser container
+module_filebrowser	help	Install Filebrowser container
+module_generic		
+module_ghost	install	Install Ghost CMS container
+module_ghost	remove	Install Ghost CMS container
+module_ghost	purge	Install Ghost CMS container
+module_ghost	status	Install Ghost CMS container
+module_ghost	help	Install Ghost CMS container
+module_git-cli	install	Install git command-line tools
+module_git-cli	remove	Install git command-line tools
+module_git-cli	status	Install git command-line tools
+module_git-cli	help	Install git command-line tools
+module_git_cdn	install	Install git_cdn container (caching git+http proxy for GitHub clones)
+module_git_cdn	remove	Install git_cdn container (caching git+http proxy for GitHub clones)
+module_git_cdn	purge	Install git_cdn container (caching git+http proxy for GitHub clones)
+module_git_cdn	status	Install git_cdn container (caching git+http proxy for GitHub clones)
+module_git_cdn	help	Install git_cdn container (caching git+http proxy for GitHub clones)
+module_grafana	install	Install grafana container
+module_grafana	remove	Install grafana container
+module_grafana	purge	Install grafana container
+module_grafana	status	Install grafana container
+module_grafana	help	Install grafana container
+module_haos	install	Install HA supervised container
+module_haos	remove	Install HA supervised container
+module_haos	purge	Install HA supervised container
+module_haos	status	Install HA supervised container
+module_haos	help	Install HA supervised container
+module_hastebin	install	Install hastebin container
+module_hastebin	remove	Install hastebin container
+module_hastebin	purge	Install hastebin container
+module_hastebin	status	Install hastebin container
+module_hastebin	help	Install hastebin container
+module_headers	install	Install kernel headers for building kernel modules
+module_headers	remove	Remove kernel headers and build dependencies
+module_headers	status	Install kernel headers for building kernel modules
+module_headers	help	Install kernel headers for building kernel modules
+module_hedgedoc	install	Install HedgeDoc container (real-time collaborative markdown editor)
+module_hedgedoc	remove	Install HedgeDoc container (real-time collaborative markdown editor)
+module_hedgedoc	purge	Install HedgeDoc container (real-time collaborative markdown editor)
+module_hedgedoc	status	Install HedgeDoc container (real-time collaborative markdown editor)
+module_hedgedoc	help	Install HedgeDoc container (real-time collaborative markdown editor)
+module_heroic	install	Install the latest Heroic .deb for this machine's architecture
+module_heroic	update	Install a newer Heroic release when GitHub has one
+module_heroic	remove	Remove the Heroic package; keep games and login data in the home directory
+module_heroic	status	Return success when the heroic package is installed
+module_heroic	help	Heroic Games Launcher for amd64 and arm64
+module_homepage	install	Install homepage container
+module_homepage	remove	Install homepage container
+module_homepage	purge	Install homepage container
+module_homepage	status	Install homepage container
+module_homepage	help	Install homepage container
+module_images	install	Download and flash Armbian OS images for selected hardware
+module_images	remove	Download and flash Armbian OS images for selected hardware
+module_images	purge	Download and flash Armbian OS images for selected hardware
+module_images	status	Download and flash Armbian OS images for selected hardware
+module_images	help	Download and flash Armbian OS images for selected hardware
+module_immich	install	Install Immich (photo and video backup solution)
+module_immich	remove	Install Immich (photo and video backup solution)
+module_immich	purge	Install Immich (photo and video backup solution)
+module_immich	status	Install Immich (photo and video backup solution)
+module_immich	help	Install Immich (photo and video backup solution)
+module_install_engine	detect	Armbian installer engine (backend library, no UI)
+module_install_engine	plan	Armbian installer engine (backend library, no UI)
+module_jellyfin	install	Install jellyfin container
+module_jellyfin	remove	Install jellyfin container
+module_jellyfin	purge	Install jellyfin container
+module_jellyfin	status	Install jellyfin container
+module_jellyfin	help	Install jellyfin container
+module_jellyseerr	install	Install jellyseerr container
+module_jellyseerr	remove	Install jellyseerr container
+module_jellyseerr	purge	Install jellyseerr container
+module_jellyseerr	status	Install jellyseerr container
+module_jellyseerr	help	Install jellyseerr container
+module_lidarr	install	Install lidarr container
+module_lidarr	remove	Install lidarr container
+module_lidarr	purge	Install lidarr container
+module_lidarr	status	Install lidarr container
+module_lidarr	help	Install lidarr container
+module_luks_rekey	run	Give the encrypted root its own LUKS keys
+module_luks_rekey	status	Give the encrypted root its own LUKS keys
+module_luks_rekey	progress	Give the encrypted root its own LUKS keys
+module_luks_rekey	help	Give the encrypted root its own LUKS keys
+module_mariadb	install	Install mariadb container
+module_mariadb	remove	Install mariadb container
+module_mariadb	purge	Install mariadb container
+module_mariadb	status	Install mariadb container
+module_mariadb	help	Install mariadb container
+module_medusa	install	Install medusa container
+module_medusa	remove	Install medusa container
+module_medusa	purge	Install medusa container
+module_medusa	status	Install medusa container
+module_medusa	help	Install medusa container
+module_memory	install	Memory management and tuning interface
+module_memory	remove	Memory management and tuning interface
+module_memory	status	Memory management and tuning interface
+module_memory	tune	Fine-tune ZRAM compression and system memory parameters
+module_memory	help	Memory management and tuning interface
+module_mysql	install	Install mysql container
+module_mysql	remove	Install mysql container
+module_mysql	purge	Install mysql container
+module_mysql	status	Install mysql container
+module_mysql	help	Install mysql container
+module_navidrome	install	Install navidrome container
+module_navidrome	remove	Install navidrome container
+module_navidrome	purge	Install navidrome container
+module_navidrome	status	Install navidrome container
+module_navidrome	help	Install navidrome container
+module_netalertx	install	Install netalertx container
+module_netalertx	remove	Install netalertx container
+module_netalertx	purge	Install netalertx container
+module_netalertx	status	Install netalertx container
+module_netalertx	help	Install netalertx container
+module_netbox	install	Install NetBox container (IPAM/DCIM tool)
+module_netbox	remove	Install NetBox container (IPAM/DCIM tool)
+module_netbox	purge	Install NetBox container (IPAM/DCIM tool)
+module_netbox	status	Install NetBox container (IPAM/DCIM tool)
+module_netbox	help	Install NetBox container (IPAM/DCIM tool)
+module_netdata	install	Install netdata container
+module_netdata	remove	Install netdata container
+module_netdata	purge	Install netdata container
+module_netdata	status	Install netdata container
+module_netdata	help	Install netdata container
+module_network_config		Netplan wrapper
+module_nextcloud	install	Install nextcloud container
+module_nextcloud	remove	Install nextcloud container
+module_nextcloud	purge	Install nextcloud container
+module_nextcloud	status	Install nextcloud container
+module_nextcloud	help	Install nextcloud container
+module_nfs	install	Install nfs client
+module_nfs	remove	Install nfs client
+module_nfs	servers	Install nfs client
+module_nfs	mounts	Install nfs client
+module_nfs	help	Install nfs client
+module_nfsd	install	Install nfsd server
+module_nfsd	remove	Install nfsd server
+module_nfsd	manage	Install nfsd server
+module_nfsd	add	Install nfsd server
+module_nfsd	status	Install nfsd server
+module_nfsd	clients	Install nfsd server
+module_nfsd	servers	Install nfsd server
+module_nfsd	help	Install nfsd server
+module_obs	install	Install OBS Studio, choosing the Rockchip hardware build where available
+module_obs	remove	Remove OBS Studio; settings in the home directory stay
+module_obs	status	Return success when OBS Studio is installed
+module_obs	supported	Return success on an architecture OBS Studio is available for
+module_obs	help	OBS Studio with hardware encoding where available (Rockchip MPP, NVENC, VAAPI)
+module_octoprint	install	Install octoprint container
+module_octoprint	remove	Install octoprint container
+module_octoprint	purge	Install octoprint container
+module_octoprint	status	Install octoprint container
+module_octoprint	help	Install octoprint container
+module_omv	install	Install OpenMediaVault (OMV)
+module_omv	remove	Install OpenMediaVault (OMV)
+module_omv	status	Install OpenMediaVault (OMV)
+module_omv	help	Install OpenMediaVault (OMV)
+module_openhab	install	Install Openhab
+module_openhab	remove	Install Openhab
+module_openhab	purge	Install Openhab
+module_openhab	status	Install Openhab
+module_openhab	help	Install Openhab
+module_openssh-server	install	Install openssh-server container
+module_openssh-server	remove	Install openssh-server container
+module_openssh-server	purge	Install openssh-server container
+module_openssh-server	status	Install openssh-server container
+module_openssh-server	help	Install openssh-server container
+module_overlayfs	install	Set Armbian root filesystem to read only
+module_overlayfs	remove	Set Armbian root filesystem to read only
+module_overlayfs	status	Set Armbian root filesystem to read only
+module_overlayfs	help	Set Armbian root filesystem to read only
+module_owncloud	install	Install owncloud container
+module_owncloud	remove	Install owncloud container
+module_owncloud	purge	Install owncloud container
+module_owncloud	status	Install owncloud container
+module_owncloud	help	Install owncloud container
+module_partitioner	run	Armbian installer (transfer rootfs to eMMC/NVMe/SATA/USB/UFS)
+module_partitioner	install	Armbian installer (transfer rootfs to eMMC/NVMe/SATA/USB/UFS)
+module_partitioner	detect	Armbian installer (transfer rootfs to eMMC/NVMe/SATA/USB/UFS)
+module_partitioner	plan	Armbian installer (transfer rootfs to eMMC/NVMe/SATA/USB/UFS)
+module_partitioner	help	Armbian installer (transfer rootfs to eMMC/NVMe/SATA/USB/UFS)
+module_partitioner	bootloader	Armbian installer (transfer rootfs to eMMC/NVMe/SATA/USB/UFS)
+module_partitioner	clone	Armbian installer (transfer rootfs to eMMC/NVMe/SATA/USB/UFS)
+module_phpmyadmin	install	Install phpmyadmin container
+module_phpmyadmin	remove	Install phpmyadmin container
+module_phpmyadmin	purge	Install phpmyadmin container
+module_phpmyadmin	status	Install phpmyadmin container
+module_phpmyadmin	help	Install phpmyadmin container
+module_pi_hole	install	Install Pi-hole container
+module_pi_hole	remove	Install Pi-hole container
+module_pi_hole	purge	Install Pi-hole container
+module_pi_hole	password	Install Pi-hole container
+module_pi_hole	status	Install Pi-hole container
+module_pi_hole	help	Install Pi-hole container
+module_plexmediaserver	install	Install plexmediaserver from repo using apt
+module_plexmediaserver	remove	Install plexmediaserver from repo using apt
+module_plexmediaserver	status	Install plexmediaserver from repo using apt
+module_plexmediaserver	help	Install plexmediaserver from repo using apt
+module_portainer	install	Install/uninstall/check status of portainer container
+module_portainer	remove	Install/uninstall/check status of portainer container
+module_portainer	purge	Install/uninstall/check status of portainer container
+module_portainer	status	Install/uninstall/check status of portainer container
+module_portainer	help	Install/uninstall/check status of portainer container
+module_postgres	install	Install PostgreSQL with custom credentials and image
+module_postgres	remove	Install PostgreSQL container (advanced relational database)
+module_postgres	purge	Install PostgreSQL container (advanced relational database)
+module_postgres	status	Install PostgreSQL container (advanced relational database)
+module_postgres	help	Install PostgreSQL container (advanced relational database)
+module_prometheus	install	Install prometheus container
+module_prometheus	remove	Install prometheus container
+module_prometheus	purge	Install prometheus container
+module_prometheus	status	Install prometheus container
+module_prometheus	help	Install prometheus container
+module_prowlarr	install	Install prowlarr container
+module_prowlarr	remove	Install prowlarr container
+module_prowlarr	purge	Install prowlarr container
+module_prowlarr	status	Install prowlarr container
+module_prowlarr	help	Install prowlarr container
+module_proxmox	install	Proxmox VE on top of the Armbian kernel (Debian trixie)
+module_proxmox	remove	Proxmox VE on top of the Armbian kernel (Debian trixie)
+module_proxmox	purge	Proxmox VE on top of the Armbian kernel (Debian trixie)
+module_proxmox	status	Proxmox VE on top of the Armbian kernel (Debian trixie)
+module_proxmox	help	Proxmox VE on top of the Armbian kernel (Debian trixie)
+module_qbittorrent	install	Install qbittorrent container
+module_qbittorrent	remove	Install qbittorrent container
+module_qbittorrent	purge	Install qbittorrent container
+module_qbittorrent	status	Install qbittorrent container
+module_qbittorrent	help	Install qbittorrent container
+module_qr_code		Show or generate QR code for Google OTP
+module_radarr	install	Install radarr container
+module_radarr	remove	Install radarr container
+module_radarr	purge	Install radarr container
+module_radarr	status	Install radarr container
+module_radarr	help	Install radarr container
+module_redis	install	Install Redis in a container (In-Memory Data Store)
+module_redis	remove	Install Redis in a container (In-Memory Data Store)
+module_redis	purge	Install Redis in a container (In-Memory Data Store)
+module_redis	status	Install Redis in a container (In-Memory Data Store)
+module_redis	help	Install Redis in a container (In-Memory Data Store)
+module_registry_cache	install	Install OCI registry pull-through cache container (ghcr.io mirror)
+module_registry_cache	remove	Install OCI registry pull-through cache container (ghcr.io mirror)
+module_registry_cache	purge	Install OCI registry pull-through cache container (ghcr.io mirror)
+module_registry_cache	status	Install OCI registry pull-through cache container (ghcr.io mirror)
+module_registry_cache	help	Install OCI registry pull-through cache container (ghcr.io mirror)
+module_sabnzbd	install	Install sabnzbd container
+module_sabnzbd	remove	Install sabnzbd container
+module_sabnzbd	purge	Install sabnzbd container
+module_sabnzbd	status	Install sabnzbd container
+module_sabnzbd	help	Install sabnzbd container
+module_samba	help	Samba setup and service setting.
+module_samba	install	Samba setup and service setting.
+module_samba	remove	Samba setup and service setting.
+module_samba	start	Samba setup and service setting.
+module_samba	stop	Samba setup and service setting.
+module_samba	enable	Samba setup and service setting.
+module_samba	disable	Samba setup and service setting.
+module_samba	configure	Samba setup and service setting.
+module_samba	default	Samba setup and service setting.
+module_samba	status	Samba setup and service setting.
+module_see_ping		Check the internet connection with fallback DNS
+module_shlink	install	Install Shlink URL shortener container
+module_shlink	remove	Install Shlink URL shortener container
+module_shlink	purge	Install Shlink URL shortener container
+module_shlink	status	Install Shlink URL shortener container
+module_shlink	help	Install Shlink URL shortener container
+module_simple_network	simple	Netplan wrapper
+module_simple_network	advanced	Netplan wrapper
+module_simple_network	type	Netplan wrapper
+module_simple_network	stations	Netplan wrapper
+module_simple_network	select	Netplan wrapper
+module_simple_network	store	Netplan wrapper
+module_simple_network	restore	Netplan wrapper
+module_simple_network	dhcp	Netplan wrapper
+module_simple_network	static	Netplan wrapper
+module_simple_network	help	Netplan wrapper
+module_solidping	install	Install SolidPing container
+module_solidping	remove	Install SolidPing container
+module_solidping	purge	Install SolidPing container
+module_solidping	status	Install SolidPing container
+module_solidping	help	Install SolidPing container
+module_sonarr	install	Install sonarr container
+module_sonarr	remove	Install sonarr container
+module_sonarr	purge	Install sonarr container
+module_sonarr	status	Install sonarr container
+module_sonarr	help	Install sonarr container
+module_ssh_root_login	disable	PermitRootLogin no
+module_ssh_root_login	enable	PermitRootLogin yes
+module_ssh_root_login	allowed	Exit 0 when root can log in over SSH in any way
+module_ssh_root_login	password	Exit 0 when root can log in over SSH with a password
+module_ssh_root_login	help	Root login over SSH, as sshd applies it
+module_steam	install	On arm64, install the public-beta client and an extracted FEX Arch rootfs. On amd64, install Valve's steam-launcher package
+module_steam	update	On arm64, refresh the FEX rootfs and installed Proton tools. On amd64, upgrade the steam-launcher package and installed Proton tools
+module_steam	remove	Remove the Steam client or steam-launcher package; keep games and userdata
+module_steam	purge	Remove Steam, games, and userdata. On arm64 also the FEX rootfs and libvpx shim; on amd64 also Valve's apt repository
+module_steam	status	Return success when Steam is installed for this machine
+module_steam	help	Steam for arm64 and amd64, with optional Proton-CachyOS and Proton-GE
+module_steam	proton-cachyos	Install or update the latest Proton-CachyOS build for this machine under compatibilitytools.d
+module_steam	proton-ge	Install or update the latest Proton-GE build for this machine under compatibilitytools.d
+module_steam	proton-cachyos-remove	Remove Proton-CachyOS from compatibilitytools.d; keep games and the Steam client
+module_steam	proton-ge-remove	Remove Proton-GE from compatibilitytools.d; keep games and the Steam client
+module_steam	proton-cachyos-status	Return success when Proton-CachyOS is installed
+module_steam	proton-ge-status	Return success when Proton-GE is installed
+module_stirling	install	Install stirling container
+module_stirling	remove	Install stirling container
+module_stirling	purge	Install stirling container
+module_stirling	status	Install stirling container
+module_stirling	help	Install stirling container
+module_swag	install	Secure Web Application Gateway
+module_swag	remove	Secure Web Application Gateway
+module_swag	purge	Secure Web Application Gateway
+module_swag	status	Secure Web Application Gateway
+module_swag	password	Secure Web Application Gateway
+module_swag	help	Secure Web Application Gateway
+module_syncthing	install	Install syncthing container
+module_syncthing	remove	Install syncthing container
+module_syncthing	purge	Install syncthing container
+module_syncthing	status	Install syncthing container
+module_syncthing	help	Install syncthing container
+module_toggle_ipv6		Toggle IPv6 on or off
+module_transmission	install	Install transmission container
+module_transmission	remove	Install transmission container
+module_transmission	purge	Install transmission container
+module_transmission	status	Install transmission container
+module_transmission	help	Install transmission container
+module_tuning_profile	select	Pick a tuning profile from a menu
+module_tuning_profile	apply	Apply a profile by name: apply sbc|balanced|desktop|builder|nas
+module_tuning_profile	status	Show the active profile and the live kernel values
+module_tuning_profile	list	List available profiles and what each one is for
+module_tuning_profile	reset	Remove the profile and return to distribution defaults
+module_tuning_profile	cpu	CPU frequency per cluster: cpu [select|status|apply|reset|set <all|policy<list>> <governor|min|max|boost|clear> [value]]
+module_tuning_profile	help	Kernel and CPU tuning profiles for the machine's actual role
+module_unbound	install	Install unbound container
+module_unbound	remove	Install unbound container
+module_unbound	purge	Install unbound container
+module_unbound	status	Install unbound container
+module_unbound	help	Install unbound container
+module_update_skel	install	Copy /etc/skel files into existing user home directories
+module_update_skel	help	Copy /etc/skel files into existing user home directories
+module_uptimekuma	install	Install uptimekuma container
+module_uptimekuma	remove	Install uptimekuma container
+module_uptimekuma	purge	Install uptimekuma container
+module_uptimekuma	status	Install uptimekuma container
+module_uptimekuma	help	Install uptimekuma container
+module_wallos	install	Install Wallos finance tracker container
+module_wallos	remove	Install Wallos finance tracker container
+module_wallos	purge	Install Wallos finance tracker container
+module_wallos	status	Install Wallos finance tracker container
+module_wallos	help	Install Wallos finance tracker container
+module_watchtower	remove	Remove watchtower container (install no longer offered)
+module_watchtower	purge	Remove watchtower container (install no longer offered)
+module_watchtower	status	Remove watchtower container (install no longer offered)
+module_watchtower	help	Remove watchtower container (install no longer offered)
+module_webmin	help	Webmin setup and service setting.
+module_webmin	install	Webmin setup and service setting.
+module_webmin	remove	Webmin setup and service setting.
+module_webmin	start	Webmin setup and service setting.
+module_webmin	stop	Webmin setup and service setting.
+module_webmin	enable	Webmin setup and service setting.
+module_webmin	disable	Webmin setup and service setting.
+module_webmin	status	Webmin setup and service setting.
+module_webmin	check	Webmin setup and service setting.
+module_wireguard	install	Install wireguard container
+module_wireguard	client	Install wireguard container
+module_wireguard	server	Install wireguard container
+module_wireguard	remove	Install wireguard container
+module_wireguard	purge	Install wireguard container
+module_wireguard	qrcode	Install wireguard container
+module_wireguard	status	Install wireguard container
+module_wireguard	help	Install wireguard container
+module_zerotier	help	Install Zerotier
+module_zerotier	install	Install Zerotier
+module_zerotier	remove	Install Zerotier
+module_zerotier	start	Install Zerotier
+module_zerotier	stop	Install Zerotier
+module_zerotier	enable	Install Zerotier
+module_zerotier	disable	Install Zerotier
+module_zerotier	status	Install Zerotier
+module_zerotier	check	Install Zerotier
+module_zfs	install	Install ZFS filesystem support
+module_zfs	remove	Install ZFS filesystem support
+module_zfs	status	Install ZFS filesystem support
+module_zfs	tune	Fine-tune ZFS performance parameters (ARC, dirty data, TXG, compression)
+module_zfs	scan	Scan for ZFS pools that can be imported
+module_zfs	import	Import a selected ZFS pool with optional alternate mount point
+module_zfs	kernel_max	Determine maximum supported kernel version for ZFS
+module_zfs	zfs_version	Get ZFS version from DKMS
+module_zfs	zfs_installed_version	Read installed ZFS version
+module_zfs	help	Install ZFS filesystem support
+module_zsh	install	Switch system-wide login shell to ZSH
+module_zsh	remove	Switch system-wide login shell to ZSH
+module_zsh	status	Switch system-wide login shell to ZSH
+module_zsh	help	Switch system-wide login shell to ZSH

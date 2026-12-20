@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Fails when a skill names an armbian-config module or command that the
+catalog (skills/armbian/references/modules.tsv) does not have."""
+import pathlib
+import re
+import sys
+
+root = pathlib.Path(sys.argv[1])
+cmds = {}
+for line in (root / "armbian/references/modules.tsv").read_text().splitlines()[1:]:
+    mod, cmd = line.split("\t")[:2]
+    cmds.setdefault(mod, set())
+    if cmd:
+        cmds[mod].add(cmd)
+bad = 0
+for f in sorted(root.glob("*/**/*.md")):
+    for n, line in enumerate(f.read_text().splitlines(), 1):
+        for mod, cmd in re.findall(r"\b(module_[a-z0-9_-]+)(?:\s+([a-z][a-z0-9_-]*))?", line):
+            mod = mod.rstrip("-_")
+            if mod not in cmds:
+                print(f"{f.relative_to(root)}:{n}: unknown module {mod}")
+                bad += 1
+            elif cmd and cmds[mod] and cmd not in cmds[mod]:
+                # Only flag a word that looks like a command: the next word of a shell line.
+                if re.search(r"(--api|`)\s*" + re.escape(mod) + r"\s+" + re.escape(cmd), line) or line.lstrip().startswith(("sudo", "armbian-config")):
+                    print(f"{f.relative_to(root)}:{n}: {mod} has no command {cmd}")
+                    bad += 1
+sys.exit(1 if bad else 0)

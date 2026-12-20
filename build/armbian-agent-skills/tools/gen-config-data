@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Write the armbian-config module catalog of the armbian skill.
+
+Usage: tools/gen-config-data <armbian/configng checkout>
+
+Writes skills/armbian/references/modules.tsv: one line per module command,
+from the module_options of tools/modules. Run it from the package directory.
+"""
+import glob
+import os
+import re
+import sys
+
+# Internal helpers, not for agents.
+SKIP_PREFIX = ("dialog_", "show_", "see_", "generate_", "parse_menu", "set_", "update_", "checkpoint", "debug_log")
+
+
+def main():
+    src = sys.argv[1]
+    mods = {}
+    for f in sorted(glob.glob(os.path.join(src, "tools", "modules", "**", "*.sh"), recursive=True)):
+        text = open(f, errors="replace").read()
+        for block in re.findall(r"module_options\+=\(\s*(.*?)\n\)", text, re.S):
+            for name, key, val in re.findall(r'\["([^",]+),([\w-]+)"\]="([^"]*)"', block):
+                m = mods.setdefault(name, {"file": os.path.relpath(f, src)})
+                m[key] = val
+    rows = []
+    for name in sorted(mods):
+        m = mods[name]
+        if not name.startswith("module_") or name.startswith(SKIP_PREFIX):
+            continue
+        if m.get("status", "").lower() in ("disabled", "deprecated"):
+            continue
+        cmds = m.get("example", "").split()
+        # An example that starts with the module name is one call with arguments
+        # ("module_desktop_supported xfce"): it names no commands.
+        if cmds and cmds[0] == name:
+            cmds = []
+        cmds = [c for c in cmds if re.fullmatch(r"[a-z][a-z0-9_-]*", c) and c != name[len("module_"):]]
+        desc = " ".join(m.get("desc", "").split())
+        if not cmds:
+            rows.append([name, "", desc])
+        for c in cmds:
+            rows.append([name, c, " ".join(m.get("help_" + c, "").split()) or desc])
+    out = "skills/armbian/references/modules.tsv"
+    with open(out, "w") as o:
+        o.write("module\tcommand\thelp\n")
+        for r in rows:
+            o.write("\t".join(r) + "\n")
+    print(f"{len({r[0] for r in rows})} modules, {len(rows)} commands")
+
+
+main()

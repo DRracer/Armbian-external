@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+PKG = debian/armbian-agent-skills
+SKILLS = $(notdir $(wildcard skills/*))
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	mkdir -p $(PKG)/usr/share/armbian-agent-skills
+	cp -r skills/. $(PKG)/usr/share/armbian-agent-skills/
+	find $(PKG)/usr/share/armbian-agent-skills -type d -exec chmod 755 {} +
+	find $(PKG)/usr/share/armbian-agent-skills -type f -exec chmod 644 {} +
+
+# Claude Code and OpenCode read machine-wide skills from /etc.
+override_dh_link:
+	for s in $(SKILLS); do \
+		dh_link usr/share/armbian-agent-skills/$$s etc/claude-code/.claude/skills/$$s \
+			usr/share/armbian-agent-skills/$$s etc/opencode/skills/$$s || exit 1; \
+	done
+	dh_link
+
+override_dh_auto_test:
+	sh tests/check-skills skills

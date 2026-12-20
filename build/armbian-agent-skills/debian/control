@@ -1,0 +1,17 @@
+Source: armbian-agent-skills
+Section: utils
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.0
+
+Package: armbian-agent-skills
+Architecture: all
+Depends: ${misc:Depends}
+Enhances: claude-code, opencode
+Description: Armbian skills for AI coding agents
+ Teaches AI agents to configure Armbian with armbian-config and
+ armbian-install, and to build Armbian images. Claude Code and OpenCode
+ load the skills for all users:
+  armbian        configure this system
+  armbian-build  build Armbian images

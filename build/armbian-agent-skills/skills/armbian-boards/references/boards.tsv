@@ -1,0 +1,464 @@
+board	support	name	vendor	family	kernel_branches	maintainers	hardware	instructions	pinout	schematic
+9tripod-x3568-v4	community	X3568 v4	9tripod	rockchip64	current,edge	rbqvq	Rockchip RK3568 quad core 2GB-8GB RAM SoC 2 x GBE eMMC USB3 WiFi/BT PCIe SATA NVMe	no	no	no
+agilex5-socdk	community	Agilex 5 SoCDK	altera	agilex5	current	dinguyen702	dual A55 + dual A76, SD + QSPI, Agilex5 FPGA with LPDDR4/DDR4, ethernet	yes	no	yes
+aml-a311d-cc	community	Alta	libre-computer	meson-g12b	current,edge	Tonymac32	Amlogic A311D 2/4GB RAM eMMC GBE USB3	yes	no	yes
+aml-c400-plus	supported	Magicsee C400+	amlogic	meson-gxl	current,edge	jomadeto	Amlogic S912 octa core 3Gb RAM SoC eMMC	yes	no	no
+aml-s805-mxq	tvbox	MXQ	amlogic	meson8b	current		MXQ TV box based on Amlogic S805 quad core 1GB RAM SoC GBE	no	no	no
+aml-s905d3-cc	community	Solitude	libre-computer	meson-sm1	current,edge	Tonymac32	Amlogic s905d3 2/4GB RAM eMMC GBE USB3	yes	no	yes
+aml-s9xx-box	tvbox	aml-s9xx-box	amlogic	meson-gxl	current,edge	SteeManMI	Amlogic S9xx based TVBox	yes	no	no
+aml-t95z-plus	tvbox	T95Z+	amlogic	meson-gxl	edge		Amlogic S912 octa core 3Gb RAM SoC eMMC chinese clone	yes	no	no
+anbernic-rg-ds	supported	RG DS	anbernic	rk35xx	edge	crackerjacques	RK3568 quad-core dual 4" 640x480 MIPI-DSI eMMC/MicroSD WiFi/BT 2xUSB-C	yes	no	no
+anbernic-rg-rotate	community	RG Rotate	anbernic	sprd-ums512	edge	crackerjacques	Unisoc T618 (UMS512) octa core 4" 720x720 swivel touch LCD eMMC MicroSD WiFi/BT	yes	no	no
+anbernic-rg-vita-pro	supported	RG Vita Pro	anbernic	rk35xx	edge	crackerjacques	Rockchip RK3576 SoC octa core handheld 5.5" 1080x1920 touch LCD eMMC MicroSD USB3 WiFi/BT HDMI	no	no	no
+anbernic-rg40xxv-ddr3	community	RG40XX V DDR3	anbernic	sun50iw9	current,edge	Novice-PG	Allwinner H700 handheld, 4" 640x480 MIPI-DSI, LPDDR3, WiFi/BT, mini-HDMI	no	no	no
+arduino-uno-q	supported	UNO Q	arduino	qrb2210	edge	SuperKali sdeleeuw	Qualcomm QRB2210 4 core 2/4GB RAM SoC USB-C	yes	yes	yes
+armsom-aim7-io	community	AIM7 IO	armsom	rockchip-rk3588	vendor		Rockchip RK3588 SoC octa core 8-32GB SoC 2.5GBe eMMC USB3 NvME	no	yes	yes
+armsom-cm5-io	community	CM5 IO (RK3576)	armsom	rk35xx	vendor,edge	gahingwoo	Rockchip RK3576 SoC octa core 8-64GB SoC GBe eMMC USB3 NvME WIFI	no	no	yes
+armsom-cm5-rpi-cm4-io	community	CM5 CM4 IO	armsom	rk35xx	vendor		Rockchip RK3576 SoC octa core 8-64GB SoC GBe eMMC USB3 NvME WIFI	no	no	yes
+armsom-cm7s-io	community	CM7s IO	armsom	rockchip-rk3588	vendor	amazingfate	Rockchip RK3588s SoC octa core 8-32GB SoC GBe eMMC USB3 NvME	no	yes	yes
+armsom-forge1	community	Forge1	armsom	rockchip	vendor	amazingfate	Rockchip RK3506J triple core 512MB SoC 2x100MBe NAND USB2	no	no	yes
+armsom-sige1	community	Sige1	armsom	rk35xx	vendor	amazingfate	Rockchip RK3528 quad core 1-8GB SoC GBe eMMC USB3 Wifi Bt	no	yes	yes
+armsom-sige3	community	Sige3	armsom	rk35xx	vendor	amazingfate	Rockchip RK3568 quad core 1-8GB SoC GBe eMMC USB3	no	no	yes
+armsom-sige5	community	Sige5	armsom	rk35xx	vendor,edge		Rockchip RK3576 SoC octa core 8-64GB SoC 2*GBe eMMC USB3 NvME WIFI	no	yes	yes
+armsom-sige6	community	Sige6	armsom	sun60iw2	vendor	amazingfate	Allwinner A733 octa-core 2-16GB LPDDR5 WiFi6/BT GBE USB3 NVMe soldered eMMC	no	yes	no
+armsom-sige7	community	Sige7	armsom	rockchip-rk3588	current,edge,vendor		Rockchip RK3588 SoC octa core 8-64GB SoC 2*2.5GBe eMMC USB3 NvME WIFI	no	yes	yes
+armsom-sige7s	community	Sige7s	armsom	rockchip-rk3588	edge		Rockchip RK3588s SoC octa core 8-64GB SoC 2*2.5GBe eMMC USB3 NvME WIFI	no	yes	yes
+armsom-w3	community	W3	armsom	rockchip-rk3588	vendor		Rockchip RK3588 SoC octa core 8-32GB SoC 2.5GBe eMMC USB3 NvME	no	yes	yes
+avaota-a1	community	Avaota A1	yuzukihd	sun55iw3	edge	juanesf	Allwinner Cortex-A55 octa core 2/4GB RAM SoC USB3 USB-C 2x GbE LCD	no	yes	yes
+ayn-odin2	community	Ayn Odin2	ayntec	sm8550	current,edge	FantasyGmm Squishy123 kasimling	Qualcomm SM8550 octa core 8GB/12GB/16GB RAM SoC eMMC USB-C WiFi/BT	yes	no	no
+ayn-odin2mini	community	Ayn Odin2 Mini	ayntec	sm8550	current,edge	Squishy123	Qualcomm SM8550 octa core 8GB/12GB/16GB RAM SoC eMMC USB-C WiFi/BT	yes	no	no
+ayn-odin2portal	community	Ayn Odin2 Portal	ayntec	sm8550	current	Squishy123	Qualcomm SM8550 octa core 8GB/12GB/16GB RAM SoC eMMC USB-C WiFi/BT	yes	no	no
+ayn-odin3	community	Ayn Odin3	ayntec	sm8750	edge	SuperKali kasimling	Qualcomm SM8750 octa core 8GB/12GB/16GB RAM SoC eMMC USB-C WiFi/BT	no	no	no
+ayn-thor	community	Ayn Thor	ayntec	sm8550	current,edge	Squishy123	Qualcomm SM8550 octa core 8GB/12GB/16GB RAM SoC eMMC USB-C WiFi/BT	yes	no	no
+bananapi	supported	Banana Pi	sinovoip	sun7i	current,edge,legacy	DylanHP janprunk	Allwinner A20 dual core 1Gb RAM SoC 1xSATA GBE	no	yes	yes
+bananapicm4io	supported	Banana Pi CM4IO	sinovoip	meson-g12b	current,edge	pyavitz	Amlogic A311D 4GB RAM eMMC GBE USB3	yes	yes	yes
+bananapif3	supported	BananaPi BPI-F3	sinovoip	spacemit	legacy,current,edge	pyavitz	SpacemiT K1 octa core RISC-V SoC 2GB/4GB RAM 8GB/16GB eMMC 4x USB3 2x GbE	no	no	yes
+bananapim1plus	supported	Banana Pi M1+	sinovoip	sun7i	current,edge,legacy	cyryllo	Allwinner A20 dual core 1Gb SoC GBE WiFi 1xSATA	no	yes	yes
+bananapim2	community	Banana Pi M2	sinovoip	sun6i	legacy,current,edge		A31s quad core 1Gb SoC Wifi	no	no	no
+bananapim2berry	community	Banana Pi M2 Berry	sinovoip	sun8i	current,edge,legacy	milos-silni		no	no	no
+bananapim2plus	community	Banana Pi M2+	sinovoip	sun8i	current,edge,legacy	leggewie	Allwinner H3 quad core 1Gb RAM SoC Wifi GBE	no	yes	yes
+bananapim2pro	community	Banana Pi M2Pro	sinovoip	meson-sm1	current,edge	igorpecovnik	Amlogic S905X3 quad core 2-4GB RAM SoC eMMC GBE USB3 SPI Wifi	yes	yes	yes
+bananapim2s	supported	Banana Pi M2S	sinovoip	meson-g12b	current,edge	jeanrhum pyavitz	Amlogic A311D 4GB RAM eMMC 2xGBE USB3	yes	no	yes
+bananapim2ultra	community	Banana Pi M2 Ultra	sinovoip	sun8i	current,edge,legacy		Allwinner R40 quad core 2Gb SoC Wifi eMMC	no	no	yes
+bananapim2zero	community	Banana Pi M2 Zero	sinovoip	sun8i	current,edge,legacy	mhawkins-consultant	Allwinner H2+ quad core 512MB SoC Wi-Fi/BT	no	yes	yes
+bananapim3	community	Banana Pi M3	sinovoip	sun8i	current,edge,legacy	AaronNGray	Allwinner A83T octa core 2Gb SoC Wifi	no	yes	yes
+bananapim4	community	BananaPi M4	sinovoip	realtek-rtd129x	current,edge	igorpecovnik	Realtek RTD1395 quad core 1GB/2GB RAM 8GB eMMC FE USB HDMI	no	no	no
+bananapim4berry	supported	BananaPi M4 Berry	sinovoip	sun50iw9-bpi	current,edge	The-going	Allwinner H618 quad core 2/4GB RAM 8GB eMMC SoC WiFi\Bt HDMI SPI USB-C	no	yes	yes
+bananapim4zero	supported	BananaPi BPI-M4-Zero	sinovoip	sun50iw9-bpi	current,edge	juliovendramini pyavitz	Allwinner H618 quad core 1/2/4GB RAM SoC WiFi SPI USB-C	no	no	yes
+bananapim5	supported	Banana Pi M5	sinovoip	meson-sm1	current,edge	igorpecovnik	Amlogic S905X3 quad core 2-4GB RAM SoC eMMC GBE USB3 SPI	yes	yes	yes
+bananapim5pro	supported	Banana Pi M5 Pro	sinovoip	rk35xx	edge,vendor	efectn	Rockchip RK3576 SoC octa core 8-64GB SoC 2*GBe eMMC USB3 NvME WIFI	no	no	yes
+bananapim64	community	Banana Pi M64	sinovoip	sun50iw1	current,edge,legacy	devdotnetorg	Allwinner A64 quad core 2GB RAM SoC WiFi/BT eMMC GBE	no	no	yes
+bananapim7	supported	Banana Pi M7	sinovoip	rockchip-rk3588	current,edge,vendor	amazingfate	Rockchip RK3588 octa core 8-32GB RAM SoC 2*2.5GBe eMMC USB3 NvME WIFI	no	no	yes
+bananapipro	supported	Banana Pi Pro	sinovoip	sun7i	current,edge,legacy	cyryllo	Allwinner A20 dual core 1GB RAM SoC 1xSATA GBE Wifi	no	yes	yes
+bananapir2	supported	Banana Pi R2	sinovoip	mt7623	current,edge	igorpecovnik	Mediatek MT7623n quad core 2GB mPci 2xSATA 2xUSB3.0 5xGBE	yes	yes	yes
+bananapir2pro	community	Banana Pi R2 Pro	sinovoip	rockchip64	current,edge		Rockchip RK3568 quad core 2GB-4GB 5GBE eMMC SATA USB3 Mini PCIE M.2 key-e	no	no	yes
+bananapir3mini	community	Banana Pi R3 Mini	sinovoip	filogic	current	SuperKali	MediaTek MT7986A quad core Cortex-A53 2GB DDR4 8GB eMMC dual 2.5GbE	yes	no	yes
+bananapir4	community	Banana Pi R4	sinovoip	filogic	current,edge		Mediatek MT7988a quad core Cortex-A73 4/8GB RAM 8GB EMMC mPci USB3.0 4xGBE	yes	no	yes
+bananapiw2	community	BananaPi W2	sinovoip	realtek-rtd129x	current,edge	igorpecovnik	Realtek RTD1296 quad core 2GB RAM 8GB eMMC 2x GbE 2x SATA HDMI-in HDMI-out	yes	no	yes
+beaglebadge	supported	BeagleBadge	beagleboard	k3	vendor,vendor-rt	Grippy98	Texas Instruments AM62L dual core 256MB WiFi BT LoRaWAN OSPI DSI ePaper	no	no	yes
+beaglebone-ai64	supported	BeagleBone AI-64	beagleboard	k3	vendor,vendor-rt,edge	Grippy98	Texas Instruments TDA4VM dual core 4GB GBE USB3 OSPI DisplayPort HDMI	yes	yes	yes
+beagleplay	supported	BeaglePlay	beagleboard	k3	vendor,vendor-rt,edge	Grippy98	Texas Instruments AM62 quad core 2GB DDR4 eMMC GBE SPE HDMI	yes	yes	yes
+beaglev	eos	BeagleV	beagleboard	starfive	edge		StarFive JH7100 dual core (SiFive U74) 8GB SD GBE WiFi/BT HDMI 4x USB3	no	no	no
+beagley-ai	supported	BeagleY-AI	beagleboard	k3-beagle	vendor,vendor-rt,edge	Grippy98	Texas Instruments AM67A quad core 4GB DDR4 USB3 4TOPS	no	yes	yes
+beelinkx2	tvbox	X2 TV Box	beelink	sun8i	current,edge,legacy		Allwinner H3 quad core 1GB SoC WiFi eMMC	no	no	no
+bestv-r3300-l	community	R3300-L	bestv	meson-gxl	current,edge	retro98boy	Amlogic S905L-B 1GB RAM 8GB eMMC microSD FE USB2 RTL8189FTV WiFi	yes	no	no
+bigtreetech-cb1	supported	CB1	bigtreetech	sun50iw9	current,edge	JohnTheCoolingFan	Allwinner H616 quad core 512MB/1GB RAM SoC WiFi	no	no	yes
+bigtreetech-cb2	supported	CB2	bigtreetech	rockchip64	current,edge	JohnTheCoolingFan	Rockchip RK3566 quad core 2GB-8GB GBE eMMC NVMe USB3 WiFi	yes	yes	no
+boardcon-em3588	supported	EM3588	boardcon	rockchip-rk3588	vendor	boardcon-arm	Rockchip RK3588 SoC HDMI MIPI DSI Ethernet RS485 AHD SATA M.2 WiFi/BT 4G	no	no	no
+boardcon-sbc3568	supported	SBC3568	boardcon	rk35xx	vendor	boardcon-arm	Rockchip RK3568 SoC with HDMI LVDS Ethernet 4xAHD USB3 CAN RS485 2xSATA WiFi/BT M.2 etc.	no	no	no
+bobcat-285	community	285	bobcat	rk35xx	current,edge		Rockchip RK3566 quad core 2GB RAM eMMC 100M Ethernet WiFi/BT	no	no	no
+bobcat-29x	community	29X	bobcat	rk35xx	current,edge		Rockchip RK3566 quad core 2GB RAM eMMC 100M Ethernet WiFi/BT	no	no	no
+cainiao-cniot-core	community	CNIoT-CORE	cainiao	meson-g12b	current,edge	retro98boy	Amlogic A311D 2GB RAM 16GB eMMC GBE USB3 RTL8822CS WiFi/BT	yes	no	no
+cherryba-m1	community	CherryBa M1	allwinner	sun50iw9	current,edge	IsMrX	Allwinner H618 quad core 1GB 2GB 4GB RAM SoC WiFi USB-C emmc	no	no	no
+cix-acpi	supported	Cix-ACPI	cixtech	cix-p1	current,edge	HeyMeco	Cix CD8180/CD8160 SoC 12 core 8-64GB RAM PCIe 4.0	yes	no	no
+clearfogbase	community	Clearfog Base	solidrun	mvebu	current,edge		Marvell Armada 38x dual core 1GB/2GB RAM SoC 1xmPCIe M.2 2xGBE SFP	yes	no	yes
+clearfogpro	supported	Clearfog Pro	solidrun	mvebu	current,edge	Heisath	Marvell Armada 38x dual core 1GB/2GB RAM SoC 2xmPCIe M.2 GBE switch SFP	yes	no	yes
+clockworkpi-a06	community	DevTerm A06	clockwork	rockchip64	current,edge		Rockchip RK3399 hexa core 4GB RAM SoC WiFi/BT	no	no	yes
+cm3588-nas	community	CM3588 NAS	friendlyelec	rockchip-rk3588	current,edge,vendor		Rockchip RK3588 octa core 16GB RAM SoC eMMC 4x NVMe 2x USB3 USB2 USB-C 2.5GbE	no	no	yes
+coolpi-cm5	community	CM5 EVB	cool-pi	rockchip-rk3588	edge	andyshrk	Rockchip RK3588 SoC octa core 4-16GB SoC 2.5GBe PoE eMMC USB3 NVME	no	no	no
+coolpi-genbook	community	GenBook	cool-pi	rockchip-rk3588	edge,vendor	andyshrk	Rockchip RK3588 SoC octa core 4-16GB SoC eMMC USB3 NVME	yes	no	no
+cubie-a7z	community	Cubie A7Z	radxa	sun60iw2	vendor	shkolnik	Allwinner A733 (sun60iw2) octa-core 1-16GB, WiFi6/BT (USB), NPU, GPU, UFS	no	no	yes
+cubieboard	community	Cubieboard 1	cubietech	sun4i	current,edge,legacy		Allwinner A10 single core 1Gb SoC 1xSATA	no	no	yes
+cubieboard2	community	Cubieboard 2	cubietech	sun7i	current,edge,legacy		Allwinner A20 dual core 1Gb SoC 1xSATA	no	no	yes
+cubieboard4	community	Cubieboard 4	cubietech	sun9i	current,edge		Allwinner A80 SoC 8 cores 2GB RAM Wi-Fi	no	no	no
+cubietruck	community	Cubietruck	cubietech	sun7i	current,edge,legacy		Allwinner A20 dual core 2GB RAM SoC 1xSATA GBE WiFi/BT	no	no	yes
+cubietruckplus	eos	Cubietruck+	cubietech	sun8i	current,edge,legacy		Allwinner A83T octa core 2Gb SoC Wifi	no	no	no
+cubox-i	supported	Cubox i2eX/i4	solidrun	imx6	current,edge	igorpecovnik	Freescale / NXP iMx6 dual-quad core 1GB/2GB RAM SoC Wifi/BT GBE	no	no	yes
+cyber-aib-rk3588	community	Cyber Aib RK3588	rockchip	rockchip-rk3588	vendor,edge		Rockchip RK3588 octa core 8/16GB RAM SoC 64/128GB eMMC NVMe 1x USB3 1x USB-C 2x 2.5GbE 2x HDMI	no	no	no
+debix-model-a	community	DEBIX Model A	polyhex	imx8m	current,edge	HeyMeco	i.MX8MP 4xA53, 1-8GB LPDDR4, eMMC, microSD, 2x GbE, WiFi5/BT5, 4x USB3, HDMI	yes	yes	yes
+debix-model-c	community	DEBIX Model C	polyhex	imx93	current,edge	HeyMeco	NXP i.MX93 dual Cortex-A55 SoC, 1/2GB LPDDR4X, 2x GbE (EQoS TSN + FEC), Wi-Fi/BT, 2x USB2 + OTG, LVDS, Ethos-U65 NPU, 8MB NOR	yes	yes	yes
+dg-svr-865-tiny	supported	DG SVR 865 Tiny	dg741a	sm8250	current,edge	FantasyGmm	Qualcomm QCS8250 (SM8250) octa core 12/16GB RAM 256GB UFS GBE	yes	no	no
+dshanpi-a1-cm5-rpi	community	DshanPi A1 CM5 RPi IO	100ask	rk35xx	edge,current		Rockchip RK3576 octa core 4-16GB RAM eMMC GbE WiFi/BT	no	no	no
+dshanpi-a1	community	DshanPi A1	100ask	rk35xx	vendor		Rockchip RK3576 SoC octa core 4-32GB SoC 2*GBe eMMC USB3 NvME WIFI	no	yes	yes
+dshanpi-r1	community	DshanPi R1 / R1+	100ask	rk35xx	current,edge,vendor		Rockchip RK3568 quad core 1-8GB SoC GBe eMMC USB3	no	no	yes
+dusun-dsom-010r	community	Dusun DSOM 010R SoM	rockchip	rockchip64	current,edge	paolosabatino	Rockchip RK3328 quad core 1GB-4GB 1xFE USB3 [WiFi]	no	no	yes
+easepi-a2	supported	EasePi-A2	linkease	rk35xx	current,edge,vendor	ifroncy01	Rockchip RK3568 quad core 4GB SoC GBe eMMC USB3	no	no	no
+easepi-r1	community	EasePi-R1	linkease	rk35xx	current,edge	kunxiang1	Rockchip RK3568 quad core SoC 2/4GB LPDDR4 16GB eMMC m.2 2x1G 2x2.5G USB3 HDMI	no	no	no
+easepi-r2	supported	EasePi-R2	linkease	rockchip-rk3588	current,edge,vendor	ifroncy01	Rockchip RK3588 octa core 8-32GB SoC 4x2.5GBe eMMC USB3 NVMe SATA	no	no	no
+easy-eai-nano	community	Nano	easy-eai	rockchip-rv1126	vendor	hqnicolas	Rockchip RV1126 quad-core Cortex-A7 EASY-EAI Nano	no	no	no
+ebyte-ecb41-pge	community	ECB41-PGE	ebyte	rockchip	vendor	vidplace7	Rockchip RK3506G2 triple core 128MB SoC 2x100MBe NAND SD USB2	no	no	no
+eltay-rm66	community	ELTAY RM66	elron	rk35xx	current,vendor,edge	RiPetitor	Rockchip RK3566 quad core CM4 module 4/8GB RAM 32/64GB eMMC WiFi5/BT5 GbE HDMI PCIe USB3	no	no	no
+espressobin	supported	Espressobin	globalscale	mvebu64	current,edge	igorpecovnik	Marvell Armada 37x 512MB-2GB RAM SoC 1xmPCIe 1xSATA 3xGBE USB3.0 eMMC SPI	yes	yes	yes
+fe-som-rk3399	eos	FE SOM RK3399	friendlyelec	rockchip64	current,edge		Rockchip RK3399 hexa core 2GB/4GB RAM SoC GBE USB3 USB-C WiFi/BT eMMC NVMe PCI-e i2c	no	no	no
+fine3399	community	Fine3399	rockchip	rockchip64	current,edge	Lemon1151	Rockchip RK3399 hexa core 4GB SoC eMMC GBE USB3 WiFi	no	no	no
+firefly-aibox-k3	community	AIBOX-K3	firefly	spacemit-k3	legacy	leoppark94	SpacemiT K3 16-core RISC-V SoC, UFS Storage	yes	no	no
+firefly-itx-3588j	community	ITX-3588J	firefly	rockchip-rk3588	vendor	SeeleVolleri	Rockchip RK3588j octa core 4GB-32GB eMMC GBE HDMI HDMI-IN PCIe SATA USB3 WiFi 4G 5G	no	no	no
+firefly-rk3399	community	RK3399	firefly	rockchip64	current,edge		Rockchip RK3399 hexa core 4GB SoC eMMC GBE USB3 WiFi	no	no	yes
+forlinx-ok3506-s12	community	OK3506-S12	forlinx	rockchip	vendor	vidplace7	Rockchip RK3506B/J triple core 512MB SoC 1x100MBe NAND SD USB2	no	no	no
+friendlyelec-rk3588	supported	NanoPi R6/M6, NanoPC T6	friendlyelec	rockchip-rk3588	current,edge,vendor	SuperKali efectn rpardini	FriendlyElec RK3588S NanoPi R6S, R6C, M6/M6V2 and NanoPC T6 common image	yes	no	no
+fxblox-rk1	community	FxBlox RK1	rockchip	rockchip-rk3588	vendor	mahdichi	Rockchip RK3588 octa core 8-32GB SoC eMMC USB-C DP NvME SATA M2	no	no	no
+gameforce-ace	community	Ace	gameforce	rockchip64	edge		Rockchip RK3588S octa core handheld 6" 1080x1920 touch LCD 12/16GB LPDDR eMMC MicroSD USB-C WiFi/BT HDMI	no	no	no
+gateway-dk	supported	Gateway Development Kit	mono	ls1046a	current	tomazzaman	NXP LS1046A quad core Cortex-A72 8GB RAM SoC eMMC GBE SFP+	no	yes	no
+gateway-gz80x	supported	Gateway GZ80x	alfredsmart	meson-axg	current,edge	pyavitz	Amlogic A113X quad core 1Gb RAM SoC, eMMC 8Gb	no	no	no
+gl-mt2500-v2	community	GL-MT2500 v2	gl.inet	filogic	edge	JiaY-shi	MediaTek MT7981B dual core 1GB RAM 8GB eMMC 2.5G PHY USB3	yes	no	no
+gl-mt2500	community	GL-MT2500	gl.inet	filogic	edge	JiaY-shi	MediaTek MT7981B dual core 1GB RAM 8GB eMMC 2.5G PHY USB3	yes	no	no
+graperain-g3568-v2	community	G3568 v2	graperain	rockchip64	current,edge	rbqvq	Rockchip RK3568 quad core 2GB-16GB RAM SoC 2 x GBE eMMC USB3 WiFi/BT PCIe SATA NVMe	no	no	no
+h96-max-m9	tvbox	H96 Max M9	rockchip	rk35xx	edge		Rockchip RK3576 octa core TV box 8GB RAM eMMC GbE USB3 HDMI WiFi BT	no	no	no
+h96-max-v58	tvbox	H96 Max V58	rockchip	rockchip-rk3588	edge,bleedingedge		Rockchip RK3588 TV box with eMMC, GbE, USB 3.0 and HDMI	no	no	no
+h96-tvbox-3566	tvbox	h96-tvbox-3566	rockchip	rockchip64	current,edge	hqnicolas	Rockchip RK3566 quad core SoC WIFI/BT eMMC USB2/3	no	no	no
+helios4	supported	Helios4	kobol	mvebu	current,edge,legacy	leggewie	Marvell Armada 388 2GB ECC RAM SoC 4xSATA 2xUSB3.0 GBE SPI	no	no	yes
+helios64	supported	Helios64	kobol	rockchip64	current,edge	iav prahal	RK3399 hexa core 4GB SoC 2.5GbE eMMC USB3 SATA M.2 UPS	yes	no	yes
+hikey960	community	HiKey 960	huawei	uefi-arm64	current,edge		Kirin 960 octa core 3/4GB SoC eMMC USB3 WiFi/BT	yes	no	yes
+hinlink-h28k	community	H28k	hinlink	rk35xx	vendor	sputnik2019	Rockchip RK3528 quad core 1-8GB SoC GBe eMMC PCIE2.0/USB3	no	no	yes
+hinlink-h66k	community	H66K	hinlink	rk35xx	current,edge		Rockchip RK3568 quad core 1-8GB SoC 2.5GBe eMMC USB3	no	no	no
+hinlink-h68k	community	H68K	hinlink	rk35xx	current,edge		Rockchip RK3568 quad core 1-8GB SoC 2xGBe 2x2.5GBe eMMC USB3	no	no	yes
+hinlink-h88k	community	H88K	hinlink	rockchip-rk3588	vendor,edge		Rockchip RK3588 SoC octa core 4-16GB eMMC USB3 NVMe SATA 4G WiFi/BT HDMI DP HDMI-In	no	no	yes
+hinlink-hnas	community	HNAS	hinlink	rk35xx	current,edge		Rockchip RK3568 quad core 1-8GB SoC 2x2.5GBe eMMC USB3 SATA	no	no	no
+hinlink-ht2	community	HT2	hinlink	rk35xx	vendor	hoochiwetech	Rockchip RK3528 quad core 1-8GB SoC GBe eMMC USB3 Wifi Bt	no	no	yes
+huidu-hd3576v	community	HD-3576V	huidu	rk35xx	vendor	liamhnam	Rockchip RK3576 SoC octa core 4GB LPDDR5 32GB eMMC GbE USB3 WiFi6 BT HDMI-IN LVDS	no	no	no
+imb3588	supported	IMB3588	rockchip	rockchip-rk3588	vendor	JackHuang021	Rockchip RK3588 octa core 4-16GB RAM 16-128GB eMMC M.2 SATA USB2/3 2x GbE WiFi6 BT5.1 LCDS MIPI eDP HDMI	yes	no	no
+imx7sabre	eos	MCIMX7SABRE	generic	imx7d	current,legacy		Freescale / NXP iMX7d dual core + M4 1Gb RAM SoC 1xmPCIe 2xGBE	no	no	no
+indiedroid-nova	community	Indiedroid Nova	rockchip	rockchip-rk3588	current,edge,vendor	lanefu	Rockchip RK3588S octa core 4/8/16GB RAM SoC eMMC USB3 USB-C GbE	no	yes	yes
+inovato-quadra	supported	Quadra	inovato	sun50iw6	current,edge	igorpecovnik	Allwinner H6 quad core 2GB SoC WiFi eMMC	no	no	no
+jethubj100	supported	JetHub D1	jethome	jethub	current,edge	adeepn	Amlogic A113D quad core 512Mb/1Gb RAM SoC, eMMC 8/16Gb	yes	yes	no
+jethubj200	supported	JetHub D2	jethome	jethub	current,edge	adeepn	Amlogic S905X3 quad core 4GB RAM SoC eMMC GBE USB2 SPI-NOR	yes	no	no
+jethubj310	supported	JetHub D3	jethome	jethub	vendor	QwaSeeK adeepn	Amlogic S905Y5 quad core 1-4GB RAM SoC eMMC Ethernet USB2	no	no	no
+jethubj80	supported	JetHub H1	jethome	jethub	current,edge	adeepn	Amlogic S905w quad core 1Gb RAM SoC, eMMC 8/16Gb	yes	no	no
+jp-tvbox-3566	tvbox	JP-TVbox-3566	rockchip	rk35xx	current,edge	tdleiyao	Rockchip RK3566 quad core 8GB RAM SoC WIFI/BT eMMC USB2/3 SATA	no	no	no
+k3picoitx	supported	K3 Pico-ITX	spacemit	spacemit-k3	legacy,current,edge	pyavitz	SpacemiT K3 16-core 60 TOPS of AI performance 10GbE networking	yes	no	no
+khadas-edge	community	Edge	khadas	rockchip64	current,edge		Rockchip RK3399 hexa core 2G/4GB SoC GBe eMMC USB3 WiFi	no	no	yes
+khadas-edge2	supported	Edge2	khadas	rockchip-rk3588	current,edge,vendor	efectn	Rockchip RK3588s 2GB-16GB GBE eMMC NVMe SATA USB3 WiFi	yes	no	yes
+khadas-vim1	supported	VIM1	khadas	meson-gxl	current,edge	igorpecovnik	Amlogic S905x quad core 2Gb RAM SoC eMMC	yes	yes	yes
+khadas-vim1s	supported	VIM1S	khadas	meson-s4t7	legacy,edge	igorpecovnik rpardini	Amlogic S905Y4 4C 2GHz Cortex-A35 Mali-G31 MP2 2GB LPDDR4 16GB eMMC AP6256	yes	yes	yes
+khadas-vim2	supported	VIM2	khadas	meson-gxl	current,edge	igorpecovnik	Amlogic S912 octa core 2/3Gb RAM SoC eMMC	yes	no	yes
+khadas-vim3	supported	VIM3	khadas	meson-g12b	current,edge	NicoD-SBC rpardini	Amlogic A311D 2/4GB RAM eMMC GBE USB3 M.2	yes	no	yes
+khadas-vim3l	supported	VIM3L	khadas	meson-sm1	current,edge	rpardini	Amlogic S905D3 quad core 2GB RAM SoC eMMC GBE USB3 SPI	yes	no	yes
+khadas-vim4	supported	VIM4	khadas	meson-s4t7	legacy,edge	adeepn pyavitz rpardini	Amlogic A311D2 octa core 8GB RAM 32GB eMMC GBE WiFi6/BT HDMI 2.1 out HDMIin	yes	yes	yes
+kickpi-k2b-v2	community	K2B V2.2 DDR3	kickpi	sun50iw9-bpi	current,edge	Novice-PG	Allwinner H618 quad core 2GB DDR3 RAM WiFi GbE USB3	no	no	no
+kickpi-k3b	supported	K3B	kickpi	rk35xx	edge	retro98boy	Rockchip RK3562 DDR3 eMMC GBE SWT6621S WLAN/BT	yes	no	no
+kickpik2b	community	K2B	kickpi	sun50iw9-bpi	current,edge	pyavitz	Allwinner H618 quad core 1/2/4GB RAM SoC WiFi SPI USB-C	no	yes	no
+lafrite	supported	La Frite	libre-computer	meson-gxl	current,edge	Tonymac32	Amlogic S805x quad core 1Gb RAM SoC eMMC	yes	no	yes
+lamobo-r1	eos	Lamobo R1	sinovoip	sun7i	current,edge		Allwinner A20 dual core 1Gb SoC 1xSATA Switch	no	no	no
+lckfb-taishanpi-3m	community	TaishanPi 3M	jlclab	rk35xx	vendor,edge	gahingwoo	Rockchip RK3576 octa core GbE eMMC USB3 SATA WiFi BT	no	yes	no
+lckfb-taishanpi-4m	community	TaishanPi 4M	jlclab	rockchip-rk3588	vendor,edge	gahingwoo	Rockchip RK3588 octa core, dual GbE, eMMC, microSD, USB3 and two HDMI outputs	no	no	no
+lckfb-taishanpi	community	TaishanPi 1M	jlclab	rk35xx	vendor,current,edge	gahingwoo	Rockchip RK3566 quad core 1GB-2GB GBE eMMC USB3 WiFi	no	no	no
+leez-p710	community	Leez P710	lenovo	rockchip64	current,edge	andyshrk	Rockchip RK3399 hexa core 4GB RAM SOC 16GB eMMC 2x USB2 1x USB3 1x USB-C HDMI 1x GbE WiFi/BT	no	no	no
+lenovo-y700-gen4	community	Y700 Gen4	lenovo	sm8750	edge	retro98boy	Qualcomm SM8750 12GB/16GB LPDDR5X UFS USB-C WiFi/BT	no	no	no
+lepotato	supported	Le potato	libre-computer	meson-gxl	current,edge	Tonymac32	Amlogic S905x quad core 2Gb RAM SoC eMMC	no	no	yes
+licheepi-4a	eos	LicheePi 4A	sipeed	thead	current,edge,legacy	chainsx	T-Head TH1520 quad core (C910) 8/16GB RAM 32/128GB eMMC 2x GBE WiFi/BT HDMI 4x USB3	no	no	no
+lime-a10	eos	Lime A10	olimex	sun4i	current,edge		Allwinner A10 single core 512Mb SoC	no	no	no
+lime-a33	community	A33 OLinuXino	olimex	sun8i	current,edge,legacy		Allwinner A33 quad core 1Gb SoC	no	no	yes
+lime-a64	supported	A64 OLinuXino	olimex	sun50iw1	current,edge,legacy	igorpecovnik	Allwinner A64 quad core 1GB RAM SoC GBE eMMC Wi-Fi/BT	no	no	yes
+lime	community	A20 OLinuXino Lime	olimex	sun7i	current,edge,legacy		Allwinner A20 dual core 512Mb SoC	no	no	yes
+lime2	community	A20 OLinuXino Lime 2	olimex	sun7i	current,edge,legacy		Allwinner A20 dual core 1GB RAM SoC eMMC GBE 1xSATA	no	no	yes
+longanpi-3h	community	Longan Pi 3H	mangopi	sun50iw9	current,edge		Allwinner H618 quad core 1GB/2GB/4GB RAM 0/32GB eMMC GBE WiFi6/BT HDMI 2x USB2	no	yes	yes
+longanpi-4b	community	LonganPi 4B	mangopi	sun55iw3-syterkit	legacy	chainsx	Allwinner Cortex-A55 octa core 2/4GB RAM SoC USB3 PCIE USB-C 2x GbE	no	no	no
+lubancat-3-v2	community	LubanCat 3 v2	embedfire	rk35xx	vendor,current,edge	hqnicolas	Rockchip RK3576 octa core SoC GBe eMMC microSD USB3 PCIe HDMI DP	no	yes	no
+lubancat-4	community	LubanCat 4	embedfire	rockchip-rk3588	current,edge	miskin-lee	Rockchip RK3588S octa core SoC 4-16GB RAM GBe eMMC USB3 mini-PCIe HDMI	no	yes	no
+lubancat-5io	supported	LubanCat 5IO	embedfire	rockchip-rk3588	current,edge	lch08	Rockchip RK3588 octa core SoC 2xGbe eMMC NvMe PCIe SATA USB3	no	no	no
+lubancat2	community	Lubancat2	rockchip	rk35xx	edge	andyshrk	Rockchip RK3568 quad core SOC with 1-8GB eMMC USB3	no	yes	no
+luckfox-core3566	community	Core3566	luckfox	rk35xx	vendor		Rockchip RK3566 quad core 4/8GB RAM SoC WIFI/BT eMMC USB2 USB3 NVMe PCIe GbE HDMI SPI	no	yes	no
+luckfox-lyra-plus	community	Lyra+	luckfox	rockchip	vendor	vidplace7	Rockchip RK3506G2 triple core 128MB SoC 1x100MBe NAND SD USB2	no	yes	yes
+luckfox-lyra-ultra-w	community	Lyra Ultra / Ultra W	luckfox	rockchip	vendor	vidplace7	Rockchip RK3506B triple core 512MB SoC 1x100MBe EMMC USB2	yes	yes	yes
+luckfox-lyra-zero-w	community	Lyra Zero W	luckfox	rockchip	vendor	vidplace7	Rockchip RK3506B triple core 512MB SoC WIFI/BT NAND SD USB2	yes	yes	yes
+luckfox-pico-max	community	Pico Pro / Pico Max	luckfox	rockchip-rv1106	vendor		Rockchip RV1106 single core 128-256MB SoC 1x100MBe NAND USB2	no	yes	yes
+luckfox-pico-mini	community	Pico Mini	luckfox	rockchip-rv1106	vendor	vidplace7	Rockchip RV1103G single core 64MB SoC 1x100MBe NAND USB2	no	yes	yes
+luckfox-rk3308b-nova	supported	Nova	luckfox	rockchip64	current,edge	crackerjacques	Rockchip RK3308B quad core 512MB RAM 8GB eMMC 100M Ethernet USB-C OTG	yes	yes	no
+maaxboard-8ulp	community	MaaXBoard 8ULP	avnet	imx8ulp	vendor	govindsi	NXP i.MX8ULP A2 dual-core 2GB RAM 32GB eMMC	yes	no	no
+macchiatobin-doubleshot	eos	Macchiatobin DS	generic	mvebu64	current,edge		Marvell Armada 8040 quad core DDR4 RAM SoC 1xPCIx4 3xSATA 1xGBE 1x2.5GBE 2x10GBE USB3.0 eMMC SPI	no	no	no
+mangopi-m28k	community	M28K	mangopi	rk35xx	vendor	sputnik2019	Rockchip RK3528 quad core 1-8GB SoC GBe eMMC PCIE Wifi Bt	no	no	no
+mangopi-mq-quad	community	MQ-Quad	mangopi	sun50iw9	current,edge	frontesque	Allwinner H616 quad core 1GB DDR3 RAM, AXP313A PMIC, RTL8723DS WiFi	no	no	no
+mangopi-mq	community	MQ Pro	mangopi	d1	edge	khaliforce	Allwinner D1 single core (C906) 512MB/1GB RAM WiFi/BT HDMI	no	no	yes
+mba62xx-tqma62xx	supported	MBa62xx	tqgroup	k3-tq	vendor,edge	schmiedelm	TI AM625 quad Cortex-A53 SoC, 1/2GB RAM, eMMC, microSD, 2x GBE, USB, CAN, optional LVDS/CSI	yes	no	no
+mba67xx-tqma67xx	supported	MBa67xx	tqgroup	k3-tq	vendor,edge	schmiedelm	TI AM67A/J722S quad Cortex-A53 SoC, 2/8GB RAM, eMMC, microSD, 2x GBE, USB, CAN, SPE	yes	no	no
+mba8mpxl-ras314	supported	MBa8MP-RAS314	tqgroup	imx8m	current,edge	schmiedelm	NXP i.MX8M Plus quad Cortex-A53 SoC, 1/2/4/8GB RAM, 2x GBE, USB-C, USB3, HDMI, PCIe, WiFi/BT, Pi-Camera, LVDS	yes	no	no
+mba8mpxl	supported	MBa8MPxL	tqgroup	imx8m	current,edge	schmiedelm	NXP i.MX8M Plus quad Cortex-A53 SoC, 1/2/4/8GB RAM, 2x GBE, USB-C, USB3, CAN, HDMI, PCIe, LVDS	yes	no	no
+mba93xxca-tqma93xx	supported	MBa93xxCA	tqgroup	imx93	current,edge	schmiedelm	NXP i.MX93 dual Cortex-A55 SoC, 1GB/2GB RAM, 2x GBE, USB-C, USB3, CAN, RS485, DisplayPort/LVDS	yes	no	no
+mba93xxla-mini	supported	MBa93xxLA-MINI	tqgroup	imx93	current,edge	schmiedelm	NXP i.MX93 dual Cortex-A55 SoC, 1GB/2GB RAM, 2x GBE, USB-C, USB3, CAN, LVDS	yes	no	no
+mekotronics-r58-4x4	supported	R58-4X4	mekotronics	rockchip-rk3588	edge,vendor	150balbes	Rockchip RK3588 SoC octa core 1GBe eMMC USB3 NVMe WiFi/BT HDMI 4xHDMI-In	yes	no	no
+mekotronics-r58-minipc	community	R58 MiniPC	mekotronics	rockchip-rk3588	vendor		Rockchip RK3588 SoC octa core 4-16GB SoC 1GBe eMMC USB3 SATA WiFi/BT	no	no	no
+mekotronics-r58hd	supported	R58HD	mekotronics	rockchip-rk3588	vendor	igorpecovnik	Rockchip RK3588 SoC octa core 4-16GB SoC 2x1GBe eMMC USB3 NVMe SATA WiFi/BT HDMI DP HDMI-In RS232 RS485	yes	no	no
+mekotronics-r58s2	supported	R58S2	mekotronics	rockchip-rk3588	vendor	HeyMeco	Rockchip RK3588S SoC octa core 4-16GB SoC 1GbE eMMC USB3 NVMe WiFi/BT	yes	no	no
+mekotronics-r58x-4g	community	R58X-4G	mekotronics	rockchip-rk3588	edge,vendor		Rockchip RK3588 SoC octa core 4-16GB SoC 2x1GBe eMMC USB3 NVMe SATA 4G WiFi/BT HDMI DP HDMI-In RS232 RS485	no	no	no
+mekotronics-r58x-pro	community	R58X-Pro	mekotronics	rockchip-rk3588	edge,vendor		Rockchip RK3588 SoC octa core 4-16GB SoC 2x1GBe eMMC USB3 NVMe SATA WiFi/BT HDMI DP HDMI-In RS232 RS485 LCD RotaryEncoder	no	no	no
+mekotronics-r58x	community	R58X	mekotronics	rockchip-rk3588	vendor		Rockchip RK3588 SoC octa core 4-16GB SoC 2x1GBe eMMC USB3 NVMe SATA WiFi/BT HDMI DP HDMI-In RS232 RS485	no	no	no
+melea1000	community	Mele A1000	allwinner	sun4i	current,edge,legacy		Allwinner A10 single core 1Gb SoC	no	no	no
+mellowflyc5	community	Fly-C5	mellow	sun50iw9	current,edge	deece	Allwinner H618 quad core 1GB RAM SoC 100M Ethernet WiFi	no	no	no
+microzed	eos	MicroZed	generic	zynq	legacy		Xilinx Zynq 7000 dual core 1GB RAM GBE	no	no	no
+milkv-duos-arm	supported	Duo S (ARM)	milkv	sophgo-sg200x-arm64	edge	lukaszsobala	Sophgo SG2000 Cortex-A53 single core 512MB SoC headless 1x100MBe SD eMMC WiFi/BT USB2	yes	yes	yes
+milkv-duos-riscv	supported	Duo S (RISC-V)	milkv	sophgo-sg200x-riscv64	edge	lukaszsobala	Sophgo SG2000 T-Head C906 single core 512MB SoC headless 1x100MBe SD eMMC WiFi/BT USB2	yes	yes	yes
+miqi	eos	MiQi	generic	rockchip	current,edge		Rockchip RK3288 quad core 2GB SoC GBE	no	no	no
+mixtile-blade3	community	Blade 3	mixtile	rockchip-rk3588	vendor,edge	rpardini	Rockchip RK3588 SoC octa core 16GB 4x PCIe Gen3 HDMI USB3 DP HDMIrx eMMC SD PD Mini-PCIe	no	yes	yes
+mixtile-core3588e	community	Core3588E	mixtile	rockchip-rk3588	edge,vendor	rpardini	Rockchip RK3588 octa core 4-32GB RAM 32-256GB eMMC GBE SoM (260-pin SO-DIMM, Jetson TX2 NX compatible)	yes	yes	no
+mixtile-edge2	community	Edge 2	mixtile	rk35xx	current,edge,vendor		Rockchip RK3568 quad core 4GB-8GB GBE PCIe USB3 SATA NVMe	no	no	yes
+mk808c	community	MK808C	allwinner	sun7i	current,edge,legacy		Allwinner A20 dual core 1Gb SoC	no	no	no
+mksklipad50	supported	mksklipad50	makerbase	rockchip64	current,edge	torte71	Rockchip RK3328 quad core 1GB RAM eMMC USB-C USB3 USB2 WiFi	no	no	no
+mkspi	community	mkspi	makerbase	rockchip64	current,edge	redrathnure	Rockchip RK3328 quad core 1GB RAM, 1x100M Ethernet, eMMC, USB3, USB2	no	no	yes
+musebook	supported	MUSE Book	spacemit	spacemit	legacy,current	pyavitz	SpacemiT M1 octa core RISC-V SoC 8GB/16GB RAM 2x USB3	yes	no	no
+musepipro	supported	MusePi Pro	spacemit	spacemit	legacy,current,edge	pyavitz	SpacemiT M1 octa core RISC-V SoC 8GB/16GB RAM 64GB/128GB eMMC 4x USB3 1x GbE	yes	no	no
+nanopct3plus	supported	NanoPC-T3+	friendlyelec	s5p6818	edge	igorpecovnik	Nexell S5P6818 octa core 2GB RAM GbE eMMC/SD WiFi/BT (NanoPC-T3+)	yes	no	yes
+nanopct4	community	NanoPC T4	friendlyelec	rockchip64	current,edge		Rockchip RK3399 hexa core 4GB RAM SoC GBE USB3 USB-C WiFi/BT eMMC NVMe	yes	no	yes
+nanopct6-lts	eos	NanoPC T6 LTS	friendlyelec	rockchip-rk3588	current,edge,vendor	SuperKali efectn rpardini	Rockchip RK3588 octa core 4-16GB RAM eMMC NVMe USB3 USB2 USB-C 2x 2.5GbE 2x HDMI HDMI-in	no	no	no
+nanopct6	eos	NanoPC T6	friendlyelec	rockchip-rk3588	current,edge,vendor	SuperKali Tonymac32 efectn rpardini	Rockchip RK3588 octa core 4-16GB RAM eMMC NVMe USB3 USB-C mPCIe 2x 2.5GbE 2x HDMI HDMI-in	no	no	no
+nanopi-m5	supported	NanoPi M5	friendlyelec	rk35xx	current,edge,vendor	MarusGradinaru SuperKali	Rockchip RK3576 SoC octa core 4-16GB RAM SoC 2xGbE UFS USB3 WIFI NvMe	no	no	yes
+nanopi-m6	eos	NanoPi M6	friendlyelec	rockchip-rk3588	current,edge,vendor	SuperKali efectn rpardini	Rockchip RK3588S octa core 8GB RAM SoC eMMC USB3 USB2 1x GbE 1x M2-E 1x M2-M	no	no	no
+nanopi-neo3-plus	community	NanoPi NEO3+	friendlyelec	rk35xx	current,edge	cjkoenig	Rockchip RK3528A quad core 1/2GB RAM SoC GBe eMMC USB3 GPIO header	no	no	yes
+nanopi-r1	community	NanoPi R1	friendlyelec	sun8i	current,edge,legacy		Allwinner H3 quad core 512MB/1GB RAM SoC headless 1xGBE 1xETH eMMC WiFi/BT	no	no	yes
+nanopi-r1s-h5	community	NanoPi R1S H5	friendlyelec	sun50iw2	current,edge,legacy		Allwinner H5 quad core 512MB RAM 2 x GBE USB2	no	no	yes
+nanopi-r28s	community	NanoPi R28S	friendlyelec	rk35xx	vendor	wukibaka	Rockchip RK3528A quad core 1GB RAM SoC dual GBe eMMC USB2 USB-C WiFi6 BT5.3	no	no	yes
+nanopi-r2c	community	NanoPi R2C	friendlyelec	rockchip64	current,edge		Rockchip RK3328 quad core 1GB 2 x GBE USB2	no	no	yes
+nanopi-r2s-plus	community	NanoPi R2S+	friendlyelec	rockchip64	current,edge		Rockchip RK3328 quad core 1GB 2 x GBE USB2	no	no	yes
+nanopi-r2s	community	NanoPi R2S	friendlyelec	rockchip64	current,edge		Rockchip RK3328 quad core 1GB 2 x GBE USB2	no	no	yes
+nanopi-r3s-lts	supported	NanoPi R3S LTS	friendlyelec	rk35xx	current,edge	pyavitz	Rockchip RK3566 quad core 2GB RAM eMMC 2x GbE USB3 HDMI	no	no	yes
+nanopi-r3s	community	NanoPi R3S	friendlyelec	rk35xx	current,edge		Rockchip RK3566 quad core 2GB RAM eMMC 2x GbE USB3	no	no	yes
+nanopi-r4s	supported	NanoPi R4S	friendlyelec	rockchip64	current,edge	igorpecovnik	Rockchip RK3399 hexa core 1GB/4GB RAM SoC 2 x GBE USB3 USB-C	no	no	yes
+nanopi-r4se	community	NanoPi R4SE	friendlyelec	rockchip64	current,edge		Rockchip RK3399 hexa core 4GB RAM SoC 2 x GBE 32GB eMMC USB3 USB-C	no	no	yes
+nanopi-r5c	community	NanoPi R5C	friendlyelec	rockchip64	current,edge		Rockchip RK3568 quad core 4GB RAM eMMC USB3 2x 2.5GbE	no	no	yes
+nanopi-r5s	community	NanoPi R5S	friendlyelec	rockchip64	current,edge	utlark	Rockchip RK3568 quad core 4GB RAM eMMC NVMe 2x USB3 1x GbE 2x 2.5GbE	no	no	yes
+nanopi-r6c	eos	NanoPi R6C	friendlyelec	rockchip-rk3588	current,edge,vendor	SuperKali efectn rpardini	Rockchip RK3588S octa core 8GB RAM SoC eMMC 1x NVMe 1x USB3 1x USB2 1x 2.5GbE 1x GbE	no	no	no
+nanopi-r6s	eos	NanoPi R6S	friendlyelec	rockchip-rk3588	current,edge,vendor	SuperKali efectn rpardini	Rockchip RK3588S octa core 8GB RAM SoC eMMC USB3 USB2 1x GbE 2x 2.5GbE	no	no	no
+nanopi-r76s	supported	NanoPi R76S	friendlyelec	rk35xx	vendor,edge	SuperKali	Rockchip RK3576 SoC octa core 2-4-16GB RAM SoC 2x 2.5GbE eMMC USB3 WIFI	no	yes	yes
+nanopi-zero2	community	NanoPi Zero2	friendlyelec	rk35xx	vendor,current,edge		Rockchip RK3528 quad core 1/2GB RAM SoC GBe eMMC USB2 USB-C PCIe 2.1	no	yes	yes
+nanopia64	community	NanoPi A64	friendlyelec	sun50iw1	current,edge,legacy		Allwinner A64 quad core 1GB RAM SoC GBE	no	no	yes
+nanopiair	community	NanoPi Air	friendlyelec	sun8i	current,edge,legacy	1ubuntuuser	Allwinner H3 quad core 512MB RAM SoC headless WiFi/BT eMMC	no	yes	yes
+nanopiduo	community	NanoPi Duo	friendlyelec	sun8i	current,edge,legacy		Allwinner H2+ quad core 256/512MB RAM SoC headless WiFi	no	yes	yes
+nanopiduo2	community	NanoPi Duo2	friendlyelec	sun8i	current,edge,legacy		Allwinner H3 quad core 512MB RAM SoC headless WiFi/BT	no	yes	yes
+nanopifire3	supported	NanoPi Fire3	friendlyelec	s5p6818	edge	igorpecovnik	Nexell S5P6818 octa core 1GB RAM GbE SD (NanoPi Fire3)	yes	no	yes
+nanopik1plus	supported	NanoPi K1+	friendlyelec	sun50iw2	current,edge,legacy	igorpecovnik	Allwinner H5 quad core 2GB RAM Wifi GBE eMMC	no	no	yes
+nanopik2-s905	supported	NanoPi K2	friendlyelec	meson-gxbb	current,edge	igorpecovnik	Amlogic S905 K2 quad core 2GB RAM SoC WiFi eMMC	no	no	yes
+nanopim1	eos	NanoPi M1	friendlyelec	sun8i	current,edge,legacy		Allwinner H3 quad core 1Gb SoC	no	no	no
+nanopim1plus	eos	NanoPi M1+	friendlyelec	sun8i	current,edge,legacy		Allwinner H3 quad core 1GB SoC GbE/WiFi/BT eMMC	no	no	no
+nanopim1plus2	eos	NanoPi M1+ 2	friendlyelec	sun50iw2	current,edge,legacy		Allwinner H5 quad core 1GB RAM eMMC WiFi	no	no	no
+nanopim3	supported	NanoPi M3 / NanoPC-T3	friendlyelec	s5p6818	edge	igorpecovnik	Nexell S5P6818 octa core 1GB RAM GbE eMMC/SD WiFi/BT (NanoPi M3, NanoPC-T3)	yes	no	yes
+nanopim4	community	NanoPi M4	friendlyelec	rockchip64	current,edge		Rockchip RK3399 hexa core 2GB/4GB RAM SoC GBE eMMC USB3 USB-C WiFi/BT	no	no	yes
+nanopim4v2	supported	NanoPi M4V2	friendlyelec	rockchip64	current,edge	igorpecovnik	Rockchip RK3399 hexa core 4GB RAM SoC GBE eMMC USB3 USB-C WiFi/BT	no	no	yes
+nanopineo	community	NanoPi Neo	friendlyelec	sun8i	current,edge,legacy	spendist	Allwinner H3 quad core 256/512MB RAM SoC headless	no	yes	yes
+nanopineo2	community	NanoPi Neo 2	friendlyelec	sun50iw2	current,edge,legacy	spendist	Allwinner H5 quad core 256/512MB RAM SoC headless GBE	no	yes	yes
+nanopineo2black	community	NanoPi Neo 2 Black	friendlyelec	sun50iw2	current,edge,legacy		Allwinner H5 quad core 1GB RAM SoC headless GBE exchangable eMMC	no	no	yes
+nanopineo3	community	NanoPi Neo 3	friendlyelec	rockchip64	current,edge		Rockchip RK3328 quad core 1/2GB GBE USB3 USB-C	no	no	yes
+nanopineo4	community	NanoPi Neo 4	friendlyelec	rockchip64	current,edge		Rockchip RK3399 hexa core 1GB RAM SoC GBE eMMC USB3 USB-C WiFi/BT	no	no	yes
+nanopineocore2	community	NanoPi Neo Core 2	friendlyelec	sun50iw2	current,edge,legacy		Allwinner H5 quad core 1GB RAM SoC headless GBE eMMC	no	yes	yes
+nanopineoplus2	community	NanoPi Neo+ 2	friendlyelec	sun50iw2	current,edge,legacy	teknoid	Allwinner H5 quad core 1GB RAM SoC headless GBE eMMC WiFi/BT	no	yes	yes
+nezha	eos	Nezha	sipeed	d1	edge		Allwinner D1 single core (C906) 1/2GB RAM 256MB NAND GBE WiFi/BT HDMI	no	no	no
+norco-emb-3531	community	EMB-3531	norco	rockchip64	current,edge	retro98boy	Rockchip RK3399 hexa core 2GB/4GB DDR3/LPDDR4X eMMC GBE USB3 USB-WiFi PCIe x4 slot	no	no	no
+numaker-iot-ma35d16f90	community	NuMaker IoT MA35D16F90	nuvoton	nuvoton-ma35d1	vendor	TuAFBogey	Nuvoton MA35D1 dual core (Cortex-A35) + Cortex-M4 512MB RAM NAND GBE 100M Ethernet 2x USB2 CAN	yes	no	no
+odroidc1	supported	Odroid C1	hardkernel	meson8b	current	baldpope juanlufont	Amlogic S805 C1 quad core 1GB RAM SoC GBE	no	yes	yes
+odroidc2	supported	Odroid C2	hardkernel	meson-gxbb	current,edge	teknoid	Amlogic S905 C2 quad core 2GB RAM SoC GBE	no	yes	yes
+odroidc4	supported	Odroid C4	hardkernel	meson-sm1	current,edge	igorpecovnik	Amlogic S905X3 quad core 4GB RAM SoC eMMC GBE USB3 SPI	no	yes	yes
+odroidhc4	supported	Odroid HC4	hardkernel	meson-sm1	current,edge	igorpecovnik	Amlogic S905X3 quad core 4GB RAM SoC GBE USB2 SPI 2 x SATA	yes	no	yes
+odroidm1	supported	Odroid M1	hardkernel	rockchip64	current,edge	rpardini	Rockchip RK3568 quad core 4GB-8GB GBE PCIe USB3 SATA NVMe	yes	yes	yes
+odroidm1s	community	ODROID M1S	hardkernel	rk35xx	current,edge		Rockchip RK3566 quad core 4GB-8GB GBE USB3 NVMe eMMC	no	no	yes
+odroidm2	supported	Odroid M2	hardkernel	rockchip64	current,edge	mlegenovic	Rockchip RK3588s SoC octa core 4-16GB SoC eMMC USB3 NvME	no	no	no
+odroidn2	supported	Odroid N2	hardkernel	meson-g12b	current,edge	NicoD-SBC	Amlogic S922X hexa core 2GB/4GB RAM SoC 1.8-2.4Ghz eMMC GBE USB3 SPI RTC	yes	yes	yes
+odroidn2l	community	Odroid N2L	hardkernel	meson-g12b	current,edge		Amlogic S922X hexa core 2GB/4GB RAM SoC 1.8-2.4Ghz eMMC GBE USB3 SPI RTC	no	yes	no
+odroidu2	supported	Odroid U2	hardkernel	odroidu2	current,edge	BKPepe	Samsung Exynos4412 Prime quad core 2GB RAM SoC eMMC microSD 1x100MBe 2xUSB2 micro-HDMI	no	no	no
+odroidu3	community	Odroid U3	hardkernel	odroidu2	current,edge		Samsung Exynos4412 Prime quad core 2GB RAM SoC eMMC microSD 1x100MBe 3xUSB2 micro-HDMI	no	no	no
+odroidx2	community	Odroid X2	hardkernel	odroidu2	current,edge		Samsung Exynos4412 Prime quad core 2GB RAM SoC eMMC SD 1x100MBe 6xUSB2 micro-HDMI	no	no	no
+odroidxu4	supported	Odroid XU4	hardkernel	odroidxu4	current,edge	joekhoobyar	Samsung Exynos5422 octa core 2GB RAM SoC GBE USB3	no	yes	yes
+olimex-a20-olinuxino-micro	community	A20 OLinuXino Micro	olimex	sun7i	current,edge,legacy		Allwinner A20 dual core 1Gb SoC eMMC 1xSATA	no	no	yes
+olimex-som-a20	eos	SOM-A20	olimex	sun7i	current,edge		Allwinner A20 dual core 1Gb SoC	no	no	no
+olimex-som204-a20	eos	SOM204-A20	olimex	sun7i	current,edge		Allwinner A20 dual core 1Gb SoC dual ethernet	no	no	no
+olimex-teres-a64	community	Teres A64	olimex	sun50iw1	current,edge,legacy	Kreyren	Allwinner A64 quad core 2GB SoC Wi-Fi/BT Revision C	yes	no	yes
+olinux-som-a13	community	A13-SOM	olimex	sun5i	current,edge,legacy		Allwinner A13 single core 256/512MB RAM SoM	no	no	yes
+onecloud	community	OneCloud	amlogic	meson8b	current	hzyitc	Amlogic S805 quad core 1GB RAM SoC GBE	yes	no	no
+oneplus-kebab	supported	Kebab	oneplus	sm8250	current	amazingfate	Qualcomm SM8250 Snapdragon 865 octa core 8/12GB RAM 128/256GB UFS phone	yes	no	no
+oneplus-negroni	community	Negroni	oneplus	sm8450-negroni	edge		Qualcomm SM8450 Snapdragon 8 Gen 1 octa core 8/12GB RAM 128/256/512GB UFS phone	no	no	no
+orangepi-4a	community	Orange Pi 4A	xunlong	sun55iw3	edge		Allwinner T527 octa core 2/4GB RAM eMMC NVMe GBE WiFi/BT HDMI 4x USB2	no	yes	yes
+orangepi-cm5	supported	OrangePi CM5	xunlong	rockchip-rk3588	current,edge	ECO1AI	Rockchip RK3588S octa core 4/8/16GB RAM 32-256GB eMMC compute module	no	no	yes
+orangepi-r1	community	Orange Pi R1	xunlong	sun8i	current,edge,legacy		Allwinner H2+ quad core 256MB/512MB RAM SoC WiFi SPI 2xETH	no	yes	yes
+orangepi-r1plus-lts	community	Orange Pi R1+ LTS	xunlong	rockchip64	current,edge		Rockchip RK3328 quad core 1GB 2 x GBE USB2 SPI	no	yes	yes
+orangepi-r1plus	community	Orange Pi R1+	xunlong	rockchip64	current,edge		Rockchip RK3328 quad core 1GB 2 x GBE USB2 SPI	no	no	yes
+orangepi-rk3399	community	Orange Pi RK3399	xunlong	rockchip64	current,edge		Rockchip RK3399 hexa core 2G/4GB RAM SoC GBE eMMC mPCI USB3 WiFi/BT	no	yes	yes
+orangepi	eos	Orange Pi	xunlong	sun7i	current,edge,legacy		Allwinner A20 dual core 1Gb SoC Wifi USB hub	no	no	no
+orangepi2	community	Orange Pi 2	xunlong	sun8i	current,edge,legacy		Allwinner H3 quad core 1GB RAM	no	no	no
+orangepi3-lts	supported	OrangePi 3 LTS	xunlong	sun50iw6	legacy,current,edge	pyavitz	Allwinner H6 quad core 2GB RAM SoC GBE USB3	no	yes	yes
+orangepi3	community	Orange Pi 3	xunlong	sun50iw6	current,edge,legacy		Allwinner H6 quad core 2GB RAM SoC GBE USB3	no	yes	yes
+orangepi3b	community	Orange Pi 3B	xunlong	rk35xx	vendor,current,edge		Rockchip RK3566 quad core 4/8GB RAM SoC WIFI/BT eMMC USB2 USB3 NVMe PCIe GbE HDMI SPI	yes	yes	yes
+orangepi4-lts	supported	Orange Pi 4 LTS	xunlong	rockchip64	current,edge	paolosabatino	Rockchip RK3399 hexa core 3/4GB RAM SoC GBE eMMC USB3 USB-C WiFi/BT	no	yes	yes
+orangepi4	community	Orange Pi 4	xunlong	rockchip64	current,edge	paolosabatino	Rockchip RK3399 hexa core 4GB RAM SoC GBE eMMC USB3 USB-C WiFi/BT	yes	no	yes
+orangepi4pro	community	Orange Pi 4 Pro	xunlong	sun60iw2	vendor	shkolnik	Allwinner A733 octa core 2-16GB RAM GBE USB3 WiFi/BT NVMe eMMC	no	yes	yes
+orangepi5-max	community	Orange Pi 5 Max	xunlong	rockchip-rk3588	vendor,current,edge		Rockchip RK3588 octa core 4/8/16GB RAM SoC SPI NVMe 2x USB2 2x USB3 2x HDMI	no	yes	yes
+orangepi5-plus	supported	Orange Pi 5+	xunlong	rockchip-rk3588	current,edge,vendor	leoppark94	Rockchip RK3588 octa core 4/8/16GB RAM SoC SPI NVMe 2x USB2 2x USB3 1x USB-C 2x 2.5GbE 3x HDMI	no	yes	yes
+orangepi5-ultra	supported	Orange Pi 5 Ultra	xunlong	rockchip-rk3588	vendor,current,edge	KingFalse	Rockchip RK3588 octa core 4/8/16GB RAM SoC SPI NVMe 2x USB2 2x USB3 HDMI HDMI-in	no	yes	yes
+orangepi5	supported	Orange Pi 5	xunlong	rockchip-rk3588	current,edge,vendor	efectn	Rockchip RK3588S octa core 4/8/16GB RAM SoC NVMe USB3 USB-C GbE	yes	yes	yes
+orangepi5b	community	Orange Pi 5B	xunlong	rockchip-rk3588	edge,vendor		Rockchip RK3588S octa core 4/8/16GB RAM SoC eMMC USB3 USB-C GbE	no	yes	yes
+orangepi5pro	community	Orange Pi 5 Pro	xunlong	rockchip-rk3588	current,edge,vendor		Rockchip RK3588S octa core 4/8/16GB RAM SoC GBE USB3 WiFi/BT NVMe eMMC	no	yes	yes
+orangepia31s	community	Orange Pi A31s	xunlong	sun6i	current,edge		Allwinner A31s quad core 1GB RAM GBE Wi-Fi NAND	no	no	no
+orangepilite	community	Orange Pi Lite	xunlong	sun8i	current,edge,legacy		Allwinner H3 quad core 512MB RAM WiFi	no	yes	yes
+orangepilite2	community	Orange Pi Lite 2	xunlong	sun50iw6	current,edge,legacy		Allwinner H6 quad core 1GB RAM SoC WiFi USB3	no	no	yes
+orangepimini	eos	Orange Pi Mini	xunlong	sun7i	current,edge,legacy		Allwinner A20 dual core 1Gb SoC Wifi	no	no	no
+orangepione	supported	Orange Pi One	xunlong	sun8i	current,edge,legacy	StephenGraf	Allwinner H3 quad core 512MB RAM SoC	no	yes	yes
+orangepioneplus	community	Orange Pi One+	xunlong	sun50iw6	current,edge,legacy		Allwinner H6 quad core 1GB RAM SoC GBE	no	yes	yes
+orangepipc	community	Orange Pi PC	xunlong	sun8i	current,edge,legacy	lbmendes	Allwinner H3 quad core 1GB RAM SoC	no	yes	yes
+orangepipc2	supported	Orange Pi PC2	xunlong	sun50iw2	current,edge,legacy	igorpecovnik	Allwinner H5 quad core 1GB RAM SoC GBE SPI	no	no	yes
+orangepipcplus	community	Orange Pi PC +	xunlong	sun8i	current,edge,legacy	Janmcha	Allwinner H3 quad core 1GB RAM WiFi eMMC	no	yes	yes
+orangepiplus	community	Orange Pi+	xunlong	sun8i	current,edge,legacy		Allwinner H3 quad core 1GB/2GB RAM WiFi eMMC	no	no	no
+orangepiplus2e	community	Orange Pi+ 2E	xunlong	sun8i	current,edge,legacy		Allwinner H3 quad core 2GB RAM WiFi GBE eMMC	no	yes	yes
+orangepiprime	community	Orange Pi Prime	xunlong	sun50iw2	current,edge,legacy		Allwinner H5 quad core 2GB RAM Wi-Fi/BT	no	no	yes
+orangepir2s	community	Orange Pi R2S	xunlong	spacemit	legacy,current	sven-ola	Ky X1 octa core RISC-V SoC 2GB/4GB/8GB RAM, 2xGbit+2x2.5 Gbit Eth	no	no	no
+orangepirv2	community	Orange Pi RV2	xunlong	spacemit	legacy,current	sven-ola	Ky X1 octa core RISC-V SoC 2GB/4GB/8GB RAM, 2xGbit, Wifi, BT, M.2-M(2230), M.2-M(2280)	no	yes	yes
+orangepiwin	community	Orange Pi Win	xunlong	sun50iw1	current,edge,legacy		Allwinner A64 quad core 1GB/2GB RAM SoC GBE WiFi/BT	no	no	yes
+orangepizero	community	Orange Pi Zero	xunlong	sun8i	current,edge,legacy		Allwinner H2+ quad core 256/512MB RAM SoC WiFi SPI	no	yes	yes
+orangepizero2	community	Orange Pi Zero2	xunlong	sun50iw9	current,edge		Allwinner H616 quad core 512MB/1GB RAM SoC WiFi SPI USB-C	no	yes	yes
+orangepizero2w	community	Orange Pi Zero2W	xunlong	sun50iw9	current,edge	chraac	Allwinner H618 quad core 1GB/1.5GB/2GB/4GB RAM	no	yes	yes
+orangepizero3	community	Orange Pi Zero3	xunlong	sun50iw9	current,edge	chraac	Allwinner H618 quad core 1/2/4GB RAM SoC WiFi SPI USB-C	no	yes	yes
+orangepizero3w	supported	Orange Pi Zero 3W	xunlong	sun60iw2	vendor	shkolnik	Allwinner A733 octa core 1-16GB RAM WiFi6/BT UFS/eMMC microSD	no	yes	yes
+orangepizero4	community	Orange Pi Zero 4	xunlong	sun60iw2	vendor		Allwinner A733 octa core 1/2/4/6/8/12/16GB RAM WiFi6 BT5.4 GBE HDMI DP1.4 USB-C	no	no	no
+orangepizeroplus	community	Orange Pi Zero+	xunlong	sun50iw2	current,edge,legacy	schwar3kat	Allwinner H5 quad core 512MB RAM SoC GBE WiFi SPI	no	yes	yes
+orangepizeroplus2-h3	community	Orange Pi Zero+ 2 H3	xunlong	sun8i	current,edge,legacy		Allwinner H3 quad core 512MB RAM SoC Wi-Fi/BT	no	yes	yes
+orangepizeroplus2-h5	community	Orange Pi Zero+ 2 H5	xunlong	sun50iw2	current,edge,legacy		Allwinner H5 quad core 512MB RAM SoC Wi-Fi/BT	no	yes	yes
+panther-x2	eos	X2	panther	rk35xx	current,edge		Rockchip RK3566 quad core 4GB RAM SoC WIFI/BT eMMC USB2	no	no	no
+pbstvstick	community	PBS TV Stick	shaghal	sun50iw2	current,edge	julioramos0	Allwinner H5 quad core 1GB RAM Wi-Fi/BT	no	no	no
+pcduino2	eos	pcDuino2	linksprite	sun4i	current,edge		Allwinner A10 single core 1Gb SoC	no	no	no
+pcduino3	community	pcDuino 3	linksprite	sun7i	current,edge,legacy		Allwinner A20 dual core 1Gb SoC	no	no	no
+pcduino3nano	eos	pcDuino3 Nano	linksprite	sun7i	current,edge,legacy		Allwinner A20 dual core 1Gb SoC	no	no	no
+photonicat2	community	Photonicat2	ariaboard	rk35xx	current,edge	HackingGate	Rockchip RK3576 octa core 4-16GB 2x GbE eMMC HDMI WiFi USB3 3x M.2 (B/E/M-Key)	yes	no	no
+phytiumpi	community	Phytium Pi	phytium	phytium-embedded	vendor	chainsx	Phytium E2000Q quad core 2/4GB RAM 2x GBE USB3 HDMI WiFi/BT mini-PCIe	no	no	no
+pine64	community	Pine A64 / A64+	pine64	sun50iw1	current,edge,legacy	janprunk	Allwinner A64 quad core 512MB-2GB RAM SoC GBE	no	no	yes
+pine64so	community	SoPine A64	pine64	sun50iw1	current,edge,legacy		Allwinner A64 quad core 2GB RAM SoC GBE	no	no	yes
+pinebook-a64	community	Pinebook A64	pine64	sun50iw1	current,edge,legacy	Qvy-png	Allwinner A64 quad core 2GB RAM SoC WiFi/BT	no	no	yes
+pinebook-pro	community	Pinebook Pro	pine64	rockchip64	current,edge	ahoneybun	Rockchip RK3399 hexa core 2G/4GB SoC Laptop eMMC USB3 WiFi	yes	no	yes
+pinecube	community	Pine Cube	pine64	sun8i-v3s	current,edge,legacy		Allwinner S3 single core 128MB RAM SPI flash 100M Ethernet WiFi USB2 camera	no	yes	yes
+pineh64-b	community	Pine H64 model B	pine64	sun50iw6	current,edge,legacy		Allwinner H6 quad core 1-3GB RAM SoC GBE eMMC	no	no	yes
+pineh64	community	Pine H64	pine64	sun50iw6	current,edge,legacy		Allwinner H6 quad core 1-3GB RAM SoC GBE eMMC mPCI	no	no	yes
+pocketbeagle2	supported	PocketBeagle 2	beagleboard	k3-beagle	vendor,vendor-rt	Grippy98	PocketBeagle 2 Texas Instruments AM62 dual core 512MB USB2 DDR4	no	yes	yes
+pocketchip-sd	community	NextThing C.H.I.P.	allwinner	sun5i	current	TheSnowfield	Allwinner R8(A13) single core 512Mb (NextThing C.H.I.P.) with MMC2 breakout	yes	yes	yes
+qemu-uboot-arm64	community	uefi-arm64	generic	uefi-arm64	current,edge	rpardini	qemu via uboot on arm64, for "virt" qemu machine type	yes	no	no
+qemu-uboot-x86	community	uefi-x86	generic	uefi-x86	current,edge	rpardini	x86_64 via qemu + u-boot firmware, for q35 machine type	yes	no	no
+qemu-uefi-x86	community	UEFI x86 (QEMU)	generic	uefi-x86	current,edge,legacy		x86_64 via UEFI/BIOS for generic virtual board	yes	no	no
+qidi-x6	supported	Qidi-x6	makerbase	rockchip64	current,edge	Shadowrom2020	Rockchip RK3328 quad core 1GB RAM, 1x100M Ethernet, eMMC, USB3, USB2	no	no	no
+quartz64-zero	community	Quartz64 Zero	pine64	rockchip64	current,edge		Rockchip RK3566T quad core 1GB RAM WiFi6/BT USB3 HDMI	no	no	no
+quartz64a	community	Pine Quartz64 A	pine64	rockchip64	current,edge		Rockchip RK3566 quad core 4GB-8GB GBE PCIe USB3	yes	yes	yes
+quartz64b	community	Pine Quartz64 B	pine64	rockchip64	current,edge		Rockchip RK3566 quad core 4GB-8GB GBE PCIe USB3	no	yes	yes
+radxa-cm4-io	supported	CM4-IO	radxa	rk35xx	vendor	JohnTheCoolingFan	Rockchip RK3576 SoC octa core 8-64GB SoC 2*GBe eMMC USB3 NvME WIFI	no	no	yes
+radxa-cm5-io	supported	CM5 IO	radxa	rockchip-rk3588	vendor,edge	JohnTheCoolingFan amazingfate	Rockchip RK3588s SoC octa core 4-16GB SoC eMMC USB3	no	no	yes
+radxa-cubie-a5e	community	Cubie A5E	radxa	sun55iw3	current,edge	juanesf	Allwinner A527 octa core 1/2/4GB RAM 0-32GB eMMC 2x GBE WiFi6/BT M.2 2230 NVMe/USB3 HDMI	no	no	yes
+radxa-cubie-a7a	community	Cubie A7A	radxa	sun60iw2	edge		Allwinner A733 (sun60iw2) octa-core 2-16GB LPDDR5, GbE, PCIe, USB, WiFi6/BT (USB AIC8800)	no	no	no
+radxa-dragon-q6a	supported	Dragon Q6A	radxa	qcs6490	vendor,edge	HeyMeco SuperKali	Qualcomm QCS6490 Kryo octa core Adreno 643 up to 16GB LPDDR5 SoC UFS/eMMC/NVMe microSD 1x GbE WiFi6/BT5.4 4K HDMI	yes	yes	yes
+radxa-dragon-q8b	supported	Dragon Q8B	radxa	sc8280xp	vendor,edge	HeyMeco SuperKali	Qualcomm SC8280XP Snapdragon 8cx Gen 3 octa core up to 32GB RAM SoC UFS NVMe microSD 2x 2.5GbE WiFi6E/BT USB-C	yes	yes	yes
+radxa-e20c	community	E20C	radxa	rk35xx	edge,vendor	mattx433	Rockchip RK3528 quad core 1-2GB SoC 2xGBe 8GB eMMC	no	no	yes
+radxa-e24c	supported	E24C	radxa	rk35xx	edge,vendor	rpardini	Rockchip RK3528A quad core 1-4GB RAM eMMC NVMe USB2 4x GbE HDMI	no	no	yes
+radxa-e25	supported	E25	radxa	rk35xx	current,edge,vendor	igorpecovnik	Rockchip RK3568 quad core 1-8GB SoC GBe eMMC USB3	no	no	yes
+radxa-e52c	supported	E52C	radxa	rockchip-rk3588	vendor,current,edge	amazingfate schwar3kat	Rockchip RK3582 hexa core 2-8GB RAM eMMC USB3 2x 2.5GbE	no	no	yes
+radxa-e54c	supported	E54C	radxa	rockchip-rk3588	vendor	kamilsaigol schwar3kat	Rockchip RK3582 hexa core 2-32GB RAM eMMC NVMe USB3 USB2 4x GbE HDMI	no	no	yes
+radxa-nio-12l	supported	Nio 12L	radxa	genio	edge	HeyMeco	MediaTek MT8395 octa core 4/8/16GB RAM UFS GBE WiFi6/BT HDMI HDMI-in 4x USB3 USB-C	yes	no	yes
+radxa-rock-4d	supported	Rock 4D	radxa	rk35xx	vendor,edge	HeyMeco	Rockchip RK3576 SoC octa core 4-16GB SoC GBe eMMC UFS USB3 WIFI	no	no	yes
+radxa-zero	supported	Zero	radxa	meson-g12a	current,edge	engineer-80	Amlogic S905Y2 quad core 512MB/1GB/2GB/4GB RAM eMMC USB3 WiFi BT	yes	no	yes
+radxa-zero2	community	Zero 2	radxa	meson-g12b	current,edge		Amlogic A311D hexa core 4GB RAM eMMC USB3 WiFi BT	yes	no	no
+radxa-zero3	supported	ZERO 3	radxa	rk35xx	vendor,current,edge	igorpecovnik	Rockchip RK3566 quad core 1/2/4/8GB RAM WiFi/BT or GBE HDMI USB-C	no	no	yes
+recomputer-rk3576-devkit	supported	reComputer RK3576	seeed-studio	rk35xx	vendor,edge	HeyMeco Pillar1989	Seeed Studio Rockchip RK3576 octa core 8GB RAM eMMC GbE USB3 HDMI WiFi BT	no	no	no
+recomputer-rk3576-industrial	community	reComputer RK3576 Industrial	seeed-studio	rk35xx	vendor	Pillar1989	Rockchip RK3576 SoC octa core 4GB SoC 2xGBe eMMC USB3 NvME CAN RS485 mini-PCIe	no	no	no
+recomputer-rk3576-module-devkit	community	reComputer RK3576 Module Dev Kit	seeed-studio	rk35xx	vendor	Pillar1989	Rockchip RK3576 octa core 4/8GB RAM SoC	no	no	yes
+recomputer-rk3588-devkit	supported	reComputer RK3588	seeed-studio	rockchip-rk3588	vendor,edge	HeyMeco Pillar1989 djurny	Seeed Studio Rockchip RK3588 octa core 4/8/16GB RAM eMMC NVMe 2.5GbE USB3 HDMI DP WiFi BT	no	no	no
+recore	community	Iagent Recore	recore	sun50iw1	current,edge	eliasbakken	Allwinner A64 quad core 1GB RAM SoC GBE for 3D printers	yes	no	yes
+renegade	supported	Renegade	libre-computer	rockchip64	current,edge	Tonymac32	Rockchip RK3328 quad core 2GB/4GB GBE eMMC USB3	no	no	yes
+retro-lite-cm5	community	Retro Lite CM5	retroid	rockchip-rk3588	vendor	ginkage	Rockchip RK3588S octa core 4/8/16GB RAM SoC NVMe USB3 USB-C GbE	no	no	yes
+retroidpocket-rp5	community	Pocket RP5	retroid	sm8250	current,edge		Qualcomm SM8250 Snapdragon 865 octa core 8/12GB RAM 128GB UFS WiFi6/BT handheld	yes	no	no
+retroidpocket-rpmini	community	Pocket RPMini	retroid	sm8250	current,edge		Qualcomm SM8250 Snapdragon 865 octa core 6GB RAM 128GB UFS WiFi6/BT handheld	yes	no	no
+rk322x-box	tvbox	rk322x-box	rockchip	rockchip	current,edge		RK322X TVBox quad core 1GB/2GB DDR2/DDR3 eMMC/NAND SoC FE WiFi	yes	no	no
+rk3318-box	tvbox	RK3318 Box	rockchip	rockchip64	current,edge	paolosabatino	Rockchip RK3318 quad core 2/16Gb 1xETH USB3 WiFi	yes	no	no
+rk3328-heltec	community	RK3328-Heltec	rockchip	rockchip64	current,edge	sicXnull	Rockchip RK3328 quad core 2GB RAM SoC WIFI/BT eMMC	yes	no	no
+rk3566-box-demo	community	RK3566 BOX DEMO	rockchip	rk35xx	current,edge	andyshrk	Rockchip RK3566 with 4GB DDR HDMI USB3 WIFI GMAC	no	no	no
+roc-rk3399-pc	community	Renegade Elite	firefly	rockchip64	current,edge		Rockchip RK3399 hexa core 4GB DDR4 SoC eMMC GBE USB3	no	no	yes
+rock-2a	supported	ROCK 2A	radxa	rk35xx	vendor,current,edge	CodeChenL	Rockchip RK3528 quad core 1-4GB SoC 1xGBe 0-32GB eMMC	no	no	yes
+rock-2f	supported	ROCK 2F	radxa	rk35xx	vendor,current,edge	CodeChenL	Rockchip RK3528 quad core 1-4GB SoC WIFI/BT 0-32GB eMMC	no	no	yes
+rock-3a	supported	Rock 3A	radxa	rk35xx	current,edge,vendor	amazingfate catalinii	Rockchip RK3568 quad core 1-8GB SoC GBe eMMC USB3	no	no	yes
+rock-3c	community	Rock 3C	radxa	rk35xx	current,edge		Rockchip RK3566 quad core 1/2GB RAM SoC WIFI/BT eMMC USB3 PCIe	no	no	yes
+rock-4se	community	Rock 4SE	radxa	rockchip64	current,edge		Rockchip RK3399T hexa core 1-4GB SoC GBe eMMC USB3 WiFi/BT PoE	no	no	yes
+rock-5-cm-rpi-cm4-io	community	CM5 on RPi CM4 IO	radxa	rockchip-rk3588	vendor		Rockchip RK3588S octa core 4/8/16GB RAM SoC NVMe USB3 USB-C GbE	no	no	yes
+rock-5-cmio	community	CM5	radxa	rockchip-rk3588	vendor		Rockchip RK3588S octa core 4/8/16GB RAM SoC NVMe USB3 USB-C GbE	no	no	yes
+rock-5-itx	supported	Rock 5 ITX	radxa	rockchip-rk3588	current,edge,vendor	amazingfate prahal	Rockchip RK3588 SoC octa core 4-16GB SoC 2.5GBe eMMC USB3 NvME	no	no	yes
+rock-5a	supported	Rock 5A	radxa	rockchip-rk3588	current,edge,vendor	amazingfate	Rockchip RK3588s SoC octa core 4-16GB SoC eMMC USB3 NvME	no	no	yes
+rock-5b-plus	supported	Rock 5B+	radxa	rockchip-rk3588	vendor,current,edge	HeyMeco fridtjof	Rockchip RK3588 SoC octa core 4-16GB SoC 2.5GBe eMMC USB3 NvME	no	no	yes
+rock-5b	supported	Rock 5B	radxa	rockchip-rk3588	current,edge,vendor	amazingfate linhz0hz	Rockchip RK3588 SoC octa core 4-16GB SoC 2.5GBe PoE eMMC USB3 NvME	yes	no	yes
+rock-5c	supported	Rock 5C	radxa	rockchip-rk3588	vendor,current,edge	schwar3kat	Rockchip RK3588s SoC octa core 4-16GB SoC eMMC USB3 NvME	no	no	yes
+rock-5t	supported	Rock 5T	radxa	rockchip-rk3588	vendor,current,edge	HeyMeco	Rockchip RK3588 SoC octa core 4-16GB SoC 2.5GBe eMMC USB3 NvME	no	no	yes
+rock-s0	supported	Rock S0	radxa	rockchip64	current,edge	brentr	Rockchip RK3308 quad core 512MB SoC WiFi	yes	no	yes
+rock64	community	Rock 64	pine64	rockchip64	current,edge		Rockchip RK3328 quad core 1GB-4GB GBE eMMC USB3 SPI	no	no	yes
+rockpi-4a	community	Rockpi 4A	radxa	rockchip64	current,edge		Rockchip RK3399 hexa core 1-4GB SoC GBe eMMC USB3	no	no	yes
+rockpi-4b	community	Rockpi 4B	radxa	rockchip64	current,edge		Rockchip RK3399 hexa core 1-4GB SoC GBe eMMC USB3 WiFi/BT PoE	no	no	yes
+rockpi-4bplus	supported	Rockpi 4B+	radxa	rockchip64	current,edge	igorpecovnik	Rockchip RK3399 hexa core 1-4GB SoC GBe eMMC USB3 WiFi/BT PoE	no	no	yes
+rockpi-4c	community	Rockpi 4C	radxa	rockchip64	current,edge		Rockchip RK3399 hexa core 1-4GB SoC GBe eMMC USB3 WiFi/BT PoE miniDP USB host	no	no	yes
+rockpi-4cplus	community	Rockpi 4C+	radxa	rockchip64	current,edge		Rockchip RK3399 hexa core 1-4GB SoC GBe eMMC USB3 WiFi/BT PoE miniDP USB host	no	no	yes
+rockpi-e	supported	Rockpi E	radxa	rockchip64	current,edge	paolosabatino	Rockchip RK3328 quad core 256MB-2GB 1xGBE 1xETH USB3 [WiFi]	no	no	yes
+rockpi-n10	community	Rockpi N10	radxa	rockchip64	current,edge		Rockchip RK3399Pro hexa core NPU 4-8GB SoC GBe eMMC USB3 PCIe	no	no	yes
+rockpi-s	supported	Rockpi S	radxa	rockchip64	current,edge	brentr	Rockchip RK3308 quad core 256-512MB SoC WiFi	yes	no	yes
+rockpro64	supported	RockPro 64	pine64	rockchip64	current,edge	joekhoobyar	Rockchip RK3399 hexa core 2G/4GB SoC GBe eMMC USB3 WiFi	yes	yes	yes
+rpi4b	supported	Raspberry Pi	rpi-foundation	bcm2711	current,edge,legacy	teknoid	All 64b Raspberry models from Broadcom BCM2837 - BCM271x quad core 1-16Gb RAM SoC USB3 GBE USB-C WiFi/BT	no	yes	yes
+sakurapi-rk3308b	supported	Pi RK3308B	sakura	rockchip64	current,edge	TheSnowfield	Rockchip RK3308 quad core 256-512MB SoC WiFi	no	yes	yes
+sk-am62-lp	supported	SK-AM62-LP	ti	k3	vendor,vendor-rt,vendor-edge,edge	jonaswood01	Texas Instruments AM62 quad core 2GB 2xGBE OSPI HDMI	yes	no	no
+sk-am62-sip	supported	SK-AM62-SIP	ti	k3	vendor,vendor-rt,vendor-edge,edge	jonaswood01	Texas Instruments AM62SIP quad core 512MB 2xGBE OSPI HDMI	yes	no	no
+sk-am62b	supported	SK-AM62B	ti	k3	vendor,vendor-rt,vendor-edge,edge	jonaswood01	Texas Instruments AM62 quad core 2GB 2xGBE OSPI HDMI	yes	no	no
+sk-am62p	supported	SK-AM62P	ti	k3	vendor,vendor-rt,vendor-edge,edge	jonaswood01	Texas Instruments AM62P quad core 8GB 2xGBE OSPI HDMI	yes	no	no
+sk-am64b	supported	SK-AM64B	ti	k3	vendor,vendor-rt,vendor-edge,edge	jonaswood01	Texas Instruments AM64 dual core 2GB 2xGBE USB3 WiFi OSPI	yes	no	no
+sk-am68	supported	SK-AM68	ti	k3	vendor,vendor-rt,vendor-edge,edge	glneo	Texas Instruments AM68 dual core 16GB 8TOPS GBE USB3 OSPI DisplayPort HDMI	yes	no	no
+sk-am69	supported	SK-AM69	ti	k3	vendor,vendor-rt,vendor-edge,edge	glneo	Texas Instruments AM69 octa core 32GB 32TOPS GBE USB3 OSPI DisplayPort HDMI	yes	no	no
+sk-tda4vm	supported	SK-TDA4VM	ti	k3	vendor,vendor-rt,vendor-edge,edge	glneo	Texas Instruments TDA4VM dual core 4GB GBE USB3 OSPI DisplayPort HDMI	yes	no	no
+smart-am40	community	AM40	smart	rockchip64	current,edge	retro98boy	Rockchip RK3399 hexa core 4GB DDR3 32GB eMMC GBE USB3 M.2 Key-E	yes	no	no
+sovol-sv08-max	community	SV08 Max	sovol	sun50iw9	current,edge	lexfrei	Allwinner H616 quad core 1GB RAM SoC WiFi eMMC (Sovol SV08 Max printer host)	no	no	no
+sovol-sv08	community	SV08	sovol	sun50iw9	current,edge	lexfrei	Allwinner H616 quad core 1GB RAM SoC WiFi eMMC (Sovol SV08 printer host)	no	no	yes
+sovol-zero	supported	Zero 3D Printer	sovol	sun50iw9	current,edge	lexfrei	Allwinner H616 quad core 1GB RAM SoC WiFi eMMC (Sovol Zero printer host)	no	no	no
+star64	eos	Star64	pine64	starfive2	vendor		StarFive JH7110 quad core (SiFive U74) 4/8GB RAM eMMC 2x GBE WiFi/BT HDMI PCIe USB3	no	no	no
+station-m1	community	Station M1	firefly	rockchip64	current,edge	150balbes	Rockchip RK3328 quad core 1GB-4GB GBE eMMC USB3 WiFi	no	no	no
+station-m2	community	Station M2	firefly	rk35xx	current,edge,vendor		Rockchip RK3566 quad core 2GB-8GB GBE eMMC NVMe USB3 WiFi	no	no	yes
+station-m3	community	Station M3	firefly	rockchip-rk3588	vendor,current	chainsx	Rockchip RK3588S octa core 4GB-16GB GBE eMMC NVMe/SATA USB3 WiFi HDMI	no	no	no
+station-p1	community	Station P1	firefly	rockchip64	current,edge		Rockchip RK3399 hexa core 4GB LPDDR4 SoC eMMC GBE USB3	no	no	yes
+station-p2	community	Station P2	firefly	rockchip64	current,edge		Rockchip RK3568 quad core 2GB-4GB GBE eMMC NVMe SATA USB3 WiFi	no	no	no
+sunvell-r69	tvbox	Sunvell R69	allwinner	sun8i	current,edge,legacy		Allwinner H2+ quad core 1GB SoC WiFi eMMC	no	no	no
+sweet-potato	supported	Sweet Potato	libre-computer	meson-gxl	current,edge	Tonymac32	Amlogic S905x quad core 2Gb RAM SoC eMMC SPI	no	no	yes
+tanix-tx6	tvbox	Tanix TX6	allwinner	sun50iw6	current,edge,legacy		Allwinner H6 quad core 2/4GB SoC WiFi eMMC	no	no	no
+tanix-tx6s-axp313	supported	Tanix TX6s AXP313	allwinner	sun50iw9	current,edge	alnahian2011	Allwinner H616 quad core 2/4GB RAM SoC WiFi eMMC AXP313 PMIC	yes	no	no
+tanix-tx6s	supported	Tanix TX6s	allwinner	sun50iw9	current,edge	lagosproject	Allwinner H616 quad core 2/4GB RAM SoC WiFi eMMC AXP305 PMIC	yes	no	no
+thinkpad-x13s	supported	ThinkPad X13s	lenovo	sc8280xp	edge	PeterChrz rpardini	Qualcomm SC8280XP Snapdragon 8cx Gen 3 octa core 8-32GB RAM SoC NVMe WiFi6E/BT 5G USB-C	yes	no	no
+tinker-edge-r	community	Tinker Edge R	asus	rockchip64	current,edge		Rockchip RK3399Pro hexa core NPU 4GB SoC GBe eMMC USB3 PCIe WiFi/BT	no	no	yes
+tinkerboard-2	community	Tinker Board 2	asus	rockchip64	current,edge		Rockchip RK3399 hexa core 2GB SoC GBe eMMC USB3 WiFi/BT	no	no	yes
+tinkerboard	supported	Tinker Board	asus	rockchip	current,edge	paolosabatino	Rockchip RK3288 quad core 2GB RAM SoC GBE WiFi eMMC	yes	no	no
+tmds62levm	supported	TMDS62LEVM	ti	k3	vendor,vendor-rt,vendor-edge	jonaswood01	Texas Instruments AM62L dual core 2GB 2xGBE OSPI HDMI	yes	no	no
+tmds64evm	supported	TMDS64EVM	ti	k3	vendor,vendor-rt,vendor-edge,edge	jonaswood01	Texas Instruments AM64 dual core 2GB 3xGBE CPSW PRU PCIe OSPI	yes	no	no
+torder-r10d	community	R10D	torder	rk35xx	vendor	JasonYANG170	Rockchip RK3566 tablet 4GB LPDDR3 32GB eMMC 800x1280 DSI UWE5621DS Wi-Fi/BT	no	no	no
+tq-smarc2-tqma8mpxs	supported	TQ-SMARC2-TQMa8MPxS	tqgroup	imx8m	current,edge	schmiedelm	NXP i.MX8M Plus quad Cortex-A53 SoC, 1/2/4/8GB RAM, 2x GBE, USB3, CAN, HDMI, MIPI-DSI, PCIe, LVDS	yes	no	no
+tritium-h3	community	Tritium H3	libre-computer	sun8i	current,edge,legacy	Tonymac32	Allwinner H3 quad core 512MB/1GB/2GB SoC eMMC	no	no	yes
+tritium-h5	community	Tritium H5	libre-computer	sun50iw2	current,edge,legacy	Tonymac32	Allwinner H5 quad core 2GB SoC eMMC	no	no	yes
+turing-rk1	community	Turing RK1	rockchip	rockchip-rk3588	current,edge,vendor		Rockchip RK3588 octa core 8/16/32GB RAM SoM GBE NVMe eMMC USB3	yes	no	no
+turris-omnia	supported	Turris Omnia	cznic	mvebu	current,edge	BKPepe	Marvell Armada 385 dual core 1GB/2GB RAM SoC eMMC GBE switch SFP 2xUSB3 3xmPCIe mSATA WiFi	no	no	no
+udoo	supported	Udoo	seco	imx6	current,edge	igorpecovnik	NXP i.MX6 dual/quad core 1GB RAM GBE WiFi	no	yes	yes
+uefi-arm64-dt	supported	UEFI/DT arm64	generic	uefi-arm64-dt	current,edge	amazingfate	aarch64 via UEFI/DT for all UEFI-enabled boards	yes	no	no
+uefi-arm64	supported	UEFI arm64	generic	uefi-arm64	current,edge,legacy,cloud	igorpecovnik rpardini	aarch64 via UEFI for all UEFI-enabled boards	yes	no	no
+uefi-loong64	supported	UEFI loong64	generic	uefi-loong64	current,edge	amazingfate	loong64 via UEFI for all UEFI-enabled boards	yes	no	no
+uefi-riscv64	community	UEFI riscv64	generic	uefi-riscv64	current,edge,legacy		riscv64 via UEFI for all UEFI-enabled boards	yes	no	no
+uefi-x86	supported	UEFI x86	generic	uefi-x86	current,edge,legacy,cloud	igorpecovnik rpardini	x86_64 via UEFI/BIOS for a generic hardware board	yes	no	no
+unleashed	eos	Unleashed	sifive	starfive	edge		SiFive FU540 quad core (U54) 8GB RAM GBE	no	no	no
+unmatched	eos	Unmatched	sifive	starfive	edge		SiFive FU740 quad core (U74) 16GB RAM GBE NVMe PCIe 4x USB3	no	no	no
+verdin-imx8mm	supported	Verdin iMX8M Mini	toradex	imx8m	current	lucshl	NXP i.MX8M Mini dual/quad Cortex-A53 SoC, 1/2GB RAM, eMMC, GbE, USB, PCIe, MIPI-DSI, MIPI-CSI, optional Wi-Fi/BT	yes	no	no
+virtual-qemu	eos	Virtual QEMU	generic	virtual	current		Armbian virtual ARM64 image for qemu	no	no	no
+visionfive	eos	VisionFive	star-five	starfive	edge		StarFive JH7100 dual core (SiFive U74) 8GB RAM GBE WiFi/BT HDMI 4x USB3	no	no	no
+visionfive2	community	VisionFive2	star-five	starfive2	vendor	libiunc	StarFive JH7110 quad core (SiFive U74) 2/4/8GB RAM eMMC NVMe 2x GBE HDMI 4x USB3	yes	yes	yes
+walnutpi-1b-ddr3	community	Pi 1B DDR3	walnut	sun50iw9	current,edge	TallGuy74	Allwinner H618 quad core 1GB DDR3 RAM SoC WiFi/BT	no	yes	no
+walnutpi-1b	community	Pi 1B	walnut	sun50iw9	current,edge	TallGuy74	Allwinner H618 quad core 1GB/2GB/4GB LPDDR4 RAM SoC WiFi/BT	no	yes	yes
+walnutpi-box	community	Pi Box	walnut	sun50iw9	current,edge	TallGuy74	Allwinner H618 quad core 1GB/2GB/4GB RAM SoC eMMC WiFi/BT	no	no	yes
+walnutpi-zerow	community	Pi ZeroW	walnut	sun50iw9	current,edge	TallGuy74	Allwinner H618 quad core 1GB/2GB/4GB RAM SoC WiFi/BT	no	yes	yes
+wdk2023	eos	Windows Dev Kit 2023	generic	uefi-arm64	wdk2023		Qualcomm SC8280XP Snapdragon 8cx Gen 3 octa core 32GB RAM 512GB NVMe GBE WiFi6/BT 3x USB-A 2x USB-C miniDP	no	no	no
+x96-mate	tvbox	X96 Mate	allwinner	sun50iw9	current,edge	Ressetkk	Allwinner H616 quad core 4GB RAM 32/64GB eMMC 100M Ethernet WiFi/BT TV box	no	no	no
+x96q	tvbox	X96Q TV Box	allwinner	sun50iw9	current	sicXnull	Allwinner H313 quad core 1/1.5/2GB RAM 8/16GB eMMC 100M Ethernet WiFi TV box	no	no	no
+xc3399fr	community	XC3399FR	proembed	rockchip64	current,edge	liamhnam	Rockchip RK3399 hexa core 4GB LPDDR4 eMMC GBE 2x USB3 HDMI WiFi/BT	no	no	no
+xiaobao-nas	community	xiaobao-nas	rockchip	rockchip64	current,edge	Lemon1151	Rockchip RK3399 hexa core 4GB DDR3 SoC TF/PCIE GBE USB3	no	no	no
+xiaomi-elish	supported	Elish	xiaomi	uefi-arm64-dt	edge	amazingfate	Qualcomm SM8250 Snapdragon 870 octa core 6/8GB RAM 128/256GB UFS tablet	yes	no	no
+xiaomi-sheng	community	Pad 6S Pro	xiaomi	sm8550-sheng	edge	code002-2	Qualcomm SM8550 octa core 8/12/16GB tablet	yes	no	no
+xpressreal-t3	community	T3	xpressreal	realtek-rtd1619b	vendor	wei633	Realtek rtd1619b quad core 4GB Mem/32GB eMMC 1x HDMI 1x USB 3.2 1x USB 2.0	yes	no	yes
+xt-q8l-v10	tvbox	XT Q8L V10	rockchip	rockchip	current,edge		Rockchip RK3288 TVBox quad core 2GB eMMC SoC GBE WiFi	yes	no	no
+youyeetoo-r1-v3	supported	R1 v3	youyeetoo	rockchip-rk3588	vendor,current,edge	SuperKali	Rockchip RK3588S octa core 32GB RAM SoC eMMC NvME 1x USB3 4x USB2 1x GbE	no	yes	no
+youyeetoo-yy3588	supported	YY3588	youyeetoo	rockchip-rk3588	vendor,current,edge	SuperKali	Rockchip RK3588 octa core 4-32GB RAM SoC eMMC NVMe SATA USB3 1x GbE 1x 2.5GbE HDMI DP	no	no	no
+yy3568	community	YY3568	youyeetoo	rk35xx	current,edge,vendor	hqnicolas	Rockchip RK3568 quad core 1-8GB SoC 2x1GBe eMMC USB3	no	no	no
+z28pro	tvbox	Z28 PRO	rockchip	rockchip64	current		Rockchip RK3328 quad core SoC 2GB 16GB eMMC GBE WiFi/BT	yes	no	no
+zeropi	community	ZeroPi	friendlyelec	sun8i	current,edge	igorpecovnik	Allwinner H3 quad core 512MB RAM GBE SoC headless	no	no	yes
+ztl-a568	community	A568	ztl	rk35xx	current,edge	yanhy2000	RK3568 4GB, 32GB eMMC, AP6212 wifi/bt, RTL8201F RMII 100M	no	no	no

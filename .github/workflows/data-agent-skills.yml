@@ -1,0 +1,122 @@
+name: "Data: agent skills"
+
+# Weekly: keep armbian-agent-skills current.
+# 1. Write the generated data again: the board catalog (armbian/build,
+#    armbian/armbian.github.io) and the armbian-config module catalog (armbian/configng).
+# 2. Check the skills: names, references, and armbian-config modules and commands
+#    that the skills name. A removed command fails the job.
+# 3. Check the links in the skills. A broken link fails the job after the pull request.
+# If the data changed, raise the patch version and open or update a bump pull
+# request. The Build workflow builds it and merges it when all builds pass.
+#
+# Secrets:
+#   ACCESS_TOKEN_ARMBIANWORKER  pushes the branch and opens the pull request as
+#                 armbianworker. With GITHUB_TOKEN, the Build workflow does not start.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: show the change, push nothing"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "15 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-agent-skills
+  cancel-in-progress: false
+
+jobs:
+  data:
+    if: ${{ github.repository_owner == 'armbian' }}
+    runs-on: ubuntu-latest
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+      PKG: build/armbian-agent-skills
+      BRANCH: bump/armbian-agent-skills-data
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER }}
+
+      - name: Get the sources
+        run: |
+          set -euo pipefail
+          src=$RUNNER_TEMP
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/armbian/configng "$src/configng"
+          git -C "$src/configng" sparse-checkout set tools/modules
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/armbian/build "$src/build"
+          git -C "$src/build" sparse-checkout set config/boards
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/armbian/armbian.github.io "$src/site"
+          # Instructions, pinouts and schematics stay online: only their names count.
+          for d in board-instructions board-pinouts board-schematics; do
+            mkdir -p "$src/site/$d"
+            git -C "$src/site" ls-tree --name-only HEAD "$d/" | while read -r f; do
+              touch "$src/site/$f"
+            done
+          done
+
+      - name: Write the data and check the skills
+        working-directory: ${{ env.PKG }}
+        run: |
+          set -euo pipefail
+          ./tools/gen-board-data "$RUNNER_TEMP/build" "$RUNNER_TEMP/site" | tee -a "$GITHUB_STEP_SUMMARY"
+          ./tools/gen-config-data "$RUNNER_TEMP/configng" | tee -a "$GITHUB_STEP_SUMMARY"
+          sh tests/check-skills skills
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard "$PKG")" ]; then
+            echo "Generated data is up to date." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          old=$(sed -n 's/^version: //p' "$PKG.yaml")
+          new=$(echo "$old" | awk -F. '{ printf "%d.%d.%d", $1, $2, $3 + 1 }')
+          sed -i "s/^version: .*/version: $new/" "$PKG.yaml"
+          boards=$(($(wc -l < "$PKG/skills/armbian-boards/references/boards.tsv") - 1))
+          title="armbian-agent-skills: update generated data ($boards boards)"
+          body="Writes the board catalog and the armbian-config module catalog again, from armbian/build, armbian/armbian.github.io and armbian/configng. Version $old -> $new."
+
+          bot="41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "$bot"
+          git checkout -q -B "$BRANCH"
+          git add -A "$PKG" "$PKG.yaml"
+          git commit -q -s -m "$title"
+          git --no-pager show --stat HEAD
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "dry run: no push"
+            exit 0
+          fi
+          git push -q -f origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --base "${GITHUB_REF_NAME}" --title "$title" --body "$body"
+          else
+            gh pr edit "$BRANCH" --title "$title" --body "$body"
+          fi
+
+      - name: Check the links
+        working-directory: ${{ env.PKG }}
+        run: |
+          set -uo pipefail
+          bad=0
+          # Only plain addresses: no placeholders such as <board>, no local examples.
+          # Only 404 and 410 fail. Other errors (rate limits, bot blocks) are warnings.
+          for u in $(grep -rhoE 'https?://[A-Za-z0-9./_?=&%:+~<>-]+' skills | sed 's/[.)]*$//' \
+              | grep -v '[<>]' | grep -vE '^https?://(localhost|127\.|192\.168\.|10\.|example\.)' | sort -u); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 -A "Mozilla/5.0" "$u")
+            case "$code" in
+              2??) ;;
+              404|410) echo "::error::$code $u"; echo "- $code $u" >> "$GITHUB_STEP_SUMMARY"; bad=1 ;;
+              *) echo "::warning::$code $u" ;;
+            esac
+            sleep 1
+          done
+          exit $bad

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Checks each skill: frontmatter with its own name and a description,
+# links to references that exist, no forbidden names.
+set -u
+dir=$1
+rc=0
+for s in "$dir"/*/; do
+	s=${s%/}
+	n=${s##*/}
+	f=$s/SKILL.md
+	[ -f "$f" ] || { echo "$n: no SKILL.md"; rc=1; continue; }
+	head -n 5 "$f" | grep -q "^name: $n\$" || { echo "$n: name is not $n"; rc=1; }
+	d=$(head -n 5 "$f" | sed -n 's/^description: //p')
+	[ -n "$d" ] || { echo "$n: no description"; rc=1; }
+	[ "${#d}" -le 1024 ] || { echo "$n: description longer than 1024"; rc=1; }
+	for r in $(grep -rhoE "/usr/share/armbian-agent-skills/[a-z0-9-]+/[A-Za-z0-9/_.-]+\.md" "$s" | sort -u); do
+		[ -f "$dir/${r#/usr/share/armbian-agent-skills/}" ] || { echo "$n: missing $r"; rc=1; }
+	done
+done
+if grep -rqi "omarchy" "$dir"; then
+	echo "forbidden name found:"; grep -rli "omarchy" "$dir"; rc=1
+fi
+if command -v python3 > /dev/null; then
+	python3 "$(dirname "$0")/check-modules" "$dir" || rc=1
+fi
+exit $rc
