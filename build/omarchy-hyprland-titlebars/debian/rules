@@ -1,9 +1,10 @@
 #!/usr/bin/make -f
 # Upstream plugin built with CMake. Install steps follow the upstream Arch
 # PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/omarchy-hyprland-titlebars).
-# Hyprland loads a plugin only when it matches the Hyprland build: depend on
-# the exact Hyprland version that the plugin was built against.
-HYPRLAND_VERSION = $(shell dpkg-query -W -f='$${Version}' hyprland-dev)
+# Hyprland loads a plugin only when it matches the Hyprland source: depend on
+# the Hyprland source version that the plugin was built against. A Debian
+# binNMU (+bN) rebuilds the same source, so allow it, as hyprland-dev does.
+HYPRLAND_VERSION = $(shell dpkg-query -W -f='$${source:Version}' hyprland-dev)
 
 %:
 	dh $@
@@ -16,4 +17,4 @@ override_dh_auto_install:
 	install -D -m644 -t debian/omarchy-hyprland-titlebars/usr/share/doc/omarchy-hyprland-titlebars LICENSE LICENSE.MIT
 
 override_dh_gencontrol:
-	dh_gencontrol -- -Vhyprland:Depends="hyprland (= $(HYPRLAND_VERSION))"
+	dh_gencontrol -- -Vhyprland:Depends="hyprland (>= $(HYPRLAND_VERSION)), hyprland (<< $(HYPRLAND_VERSION).)"
