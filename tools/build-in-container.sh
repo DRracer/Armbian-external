@@ -46,11 +46,18 @@ exec docker run --rm ${platform:+--platform "$platform"} -v "$PWD:/work" -w /wor
 	# cannot read the directories of the runner (EOVERFLOW). find can.
 	trap "find /work -exec chown -h \"\$HOST_IDS\" {} +" EXIT
 	apt-get update -qq
-	# The same problem stops chmod -R in dpkg-source. Use the GNU coreutils.
-	if [ -n "$EMULATED" ] && dpkg -s coreutils-from-uutils >/dev/null 2>&1; then
-		apt-get install -y -qq --allow-remove-essential coreutils-from-gnu coreutils-from-uutils-
-	fi
 	apt-get install -y -qq --no-install-recommends python3 python3-yaml git ca-certificates \
 		dpkg-dev build-essential fakeroot patch xz-utils gpgv
+	# The same problem stops chmod -R in dpkg-source and in dh_installdocs.
+	# Use the GNU coreutils. Not with coreutils-from-gnu: build-essential
+	# depends on coreutils-from-uutils, and the next apt-get install puts
+	# uutils back. Links in /usr/local/bin: it is before /usr/bin in PATH,
+	# and apt does not change it.
+	if [ -n "$EMULATED" ] && dpkg -s gnu-coreutils >/dev/null 2>&1; then
+		for f in $(dpkg -L gnu-coreutils | grep "^/usr/bin/gnu"); do
+			ln -sf "$f" "/usr/local/bin/${f#/usr/bin/gnu}"
+		done
+		chmod --version | grep -q GNU
+	fi
 	git config --global --add safe.directory "*"
 	python3 -m extpkg build "$@"' sh "$@"
