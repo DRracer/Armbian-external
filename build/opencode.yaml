@@ -7,6 +7,7 @@ upstream:
   url: https://github.com/anomalyco/opencode
   ref: v2.6.6
   bump: releases
+revision: 2
 releases: all
 architectures:
 - amd64

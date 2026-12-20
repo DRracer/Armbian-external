@@ -28,6 +28,11 @@ override_dh_auto_install:
 	printf '#!/bin/sh\nexport OPENCODE_DISABLE_AUTOUPDATE=1\nexec /usr/lib/opencode/opencode "$$@"\n' > $(PKG)/usr/bin/opencode
 	chmod 755 $(PKG)/usr/bin/opencode
 	install -D -m644 LICENSE $(PKG)/usr/share/doc/opencode/LICENSE
+	# New users: each opencode command runs its own server. The shared
+	# background server stays running and uses about 370 MB of RAM.
+	# Undo: opencode service unset disabled
+	mkdir -p $(PKG)/etc/skel/.config/opencode
+	printf '{"disabled": true}\n' > $(PKG)/etc/skel/.config/opencode/service.json
 
 override_dh_auto_configure override_dh_auto_test:
 
