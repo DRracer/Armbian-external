@@ -20,7 +20,7 @@ use std::io::{self, Write};
 use std::os::fd::AsRawFd;
 use std::path::Path;
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::time::{Duration, Instant};
 use unicode_width::UnicodeWidthStr;
@@ -96,9 +96,9 @@ fn light_background(linux_console: bool) -> bool {
     query_background().is_some_and(is_light)
 }
 
-/// The DA1 answer did not come in time: the OSC 11 answer can still come and reach the
-/// key events. LateReply drops it.
-static REPLY_PENDING: AtomicBool = AtomicBool::new(false);
+/// The DA1 answer did not come in time: the rest of the answers can still come and reach
+/// the key events. LateReply drops it. The value is a Tail: where the read stopped.
+static REPLY_PENDING: AtomicU8 = AtomicU8::new(Tail::None as u8);
 
 /// Ask the terminal for its background color. DA1 follows the question: every terminal
 /// answers DA1, so the wait ends at that answer, also when the terminal ignores OSC 11.
@@ -114,8 +114,9 @@ fn query_background() -> Option<String> {
     let mut end = start + Duration::from_millis(1000);
     let mut stdin = std::io::stdin();
     while Instant::now() < end && !da1_answered(&got) {
-        // The answer comes slowly: a slow serial line. Wait for its end.
-        if !got.is_empty() {
+        // The answer comes slowly: a slow serial line. Wait for its end. Typed keys do not
+        // extend the wait.
+        if got.contains(&0x1b) {
             end = start + Duration::from_millis(3000);
         }
         let left = end.saturating_duration_since(Instant::now()).as_millis() as i32;
@@ -130,7 +131,7 @@ fn query_background() -> Option<String> {
     }
     let _ = terminal::disable_raw_mode();
     if !da1_answered(&got) {
-        REPLY_PENDING.store(true, Ordering::SeqCst);
+        REPLY_PENDING.store(tail_of(&got) as u8, Ordering::SeqCst);
     }
     let text = String::from_utf8_lossy(&got).into_owned();
     let start = text.find("]11;")? + 4;
@@ -139,37 +140,124 @@ fn query_background() -> Option<String> {
     Some(rest[..stop].to_string())
 }
 
-/// Drops a late OSC 11 answer from the key events. Crossterm reads ESC ] as Alt+],
-/// the color as characters, and the end as BEL (Ctrl+G) or ESC \ (Alt+\). Only the
-/// keys from Alt+] to the end go, and only for a short time after the start.
-struct LateReply {
-    until: Option<Instant>,
-    inside: bool,
+/// Where the read of the answers stopped.
+#[derive(Clone, Copy, PartialEq, Debug)]
+#[repr(u8)]
+enum Tail {
+    /// All answers came.
+    None,
+    /// Between the answers: both can still come, whole or in parts.
+    Idle,
+    /// Inside the OSC 11 answer.
+    Osc,
+    /// Inside the OSC 11 answer, after the ESC of its end (ESC \).
+    OscEsc,
+    /// Inside the DA1 answer.
+    Da1,
 }
 
+/// The state after the bytes that the query read.
+fn tail_of(got: &[u8]) -> Tail {
+    let osc = got.windows(2).rposition(|w| w == b"\x1b]");
+    let da1 = got.windows(2).rposition(|w| w == b"\x1b[");
+    match (osc, da1) {
+        (_, Some(d)) if osc.is_none_or(|o| d > o) => {
+            if got[d..].contains(&b'c') { Tail::Idle } else { Tail::Da1 }
+        }
+        (Some(o), _) => {
+            let rest = &got[o + 2..];
+            if rest.contains(&0x07) || rest.windows(2).any(|w| w == b"\x1b\\") {
+                Tail::Idle
+            } else if rest.last() == Some(&0x1b) {
+                Tail::OscEsc
+            } else {
+                Tail::Osc
+            }
+        }
+        _ => Tail::Idle,
+    }
+}
+
+/// Drops late answers from the key events, for 5 s at most. Crossterm reads ESC ] as
+/// Alt+], the color as characters, and the end as BEL (Ctrl+G) or ESC \ (Alt+\). A whole
+/// DA1 answer never reaches the key events. A split read gives a lone Esc: LateReply
+/// holds it briefly, to see if ] or [ follows. Typed keys outside the answers stay.
+struct LateReply {
+    until: Option<Instant>,
+    tail: Tail,
+    held: Option<(KeyEvent, Instant)>,
+}
+
+const ESC_HOLD: Duration = Duration::from_millis(100);
+
 impl LateReply {
-    fn new(pending: bool) -> Self {
-        LateReply { until: pending.then(|| Instant::now() + Duration::from_secs(5)), inside: false }
+    fn new(tail: Tail) -> Self {
+        let until = (tail != Tail::None).then(|| Instant::now() + Duration::from_secs(5));
+        LateReply { until, tail, held: None }
     }
 
-    /// True: the key is part of the answer.
-    fn swallow(&mut self, k: &KeyEvent) -> bool {
-        let Some(until) = self.until else { return false };
-        if !self.inside && Instant::now() > until {
+    fn expired(&mut self) -> bool {
+        if self.until.is_some_and(|u| Instant::now() > u) {
             self.until = None;
-            return false;
+            self.tail = Tail::None;
         }
+        self.until.is_none()
+    }
+
+    /// The keys to handle in place of `k`: none, `k`, or a held Esc and then `k`.
+    fn filter(&mut self, k: KeyEvent) -> Vec<KeyEvent> {
+        let mut out: Vec<KeyEvent> = Vec::new();
+        if self.expired() {
+            out.extend(self.held.take().map(|h| h.0));
+            out.push(k);
+            return out;
+        }
+        let plain = k.modifiers.difference(KeyModifiers::SHIFT).is_empty();
         let alt = k.modifiers.contains(KeyModifiers::ALT);
         let ctrl = k.modifiers.contains(KeyModifiers::CONTROL);
-        if !self.inside {
-            self.inside = alt && k.code == KeyCode::Char(']');
-            return self.inside;
+        if let Some((esc, _)) = self.held.take() {
+            match k.code {
+                KeyCode::Char(']') if plain => self.tail = Tail::Osc,
+                KeyCode::Char('[') if plain => self.tail = Tail::Da1,
+                _ => {
+                    out.push(esc);
+                    out.extend(self.filter(k));
+                }
+            }
+            return out;
         }
-        if (ctrl && k.code == KeyCode::Char('g')) || (alt && k.code == KeyCode::Char('\\')) {
-            self.until = None;
-            self.inside = false;
+        match self.tail {
+            Tail::None | Tail::Idle => match k.code {
+                KeyCode::Char(']') if alt => self.tail = Tail::Osc,
+                KeyCode::Char('[') if alt => self.tail = Tail::Da1,
+                KeyCode::Esc if k.modifiers.is_empty() => self.held = Some((k, Instant::now())),
+                _ => out.push(k),
+            },
+            Tail::Osc => match k.code {
+                KeyCode::Char('g') if ctrl => self.tail = Tail::Idle,
+                KeyCode::Char('\\') if alt => self.tail = Tail::Idle,
+                KeyCode::Esc => self.tail = Tail::OscEsc,
+                _ => {}
+            },
+            Tail::OscEsc => {
+                self.tail = if k.code == KeyCode::Char('\\') { Tail::Idle } else { Tail::Osc };
+            }
+            Tail::Da1 => match k.code {
+                KeyCode::Char('c') => self.tail = Tail::Idle,
+                KeyCode::Char(c) if c == '?' || c == ';' || c.is_ascii_digit() => {}
+                _ => {
+                    self.tail = Tail::Idle;
+                    out.push(k);
+                }
+            },
         }
-        true
+        out
+    }
+
+    /// A held Esc after its hold time, or at the end: the user pressed it.
+    fn flush(&mut self) -> Option<KeyEvent> {
+        let ready = self.held.is_some_and(|(_, t)| t.elapsed() >= ESC_HOLD) || self.expired();
+        if ready { self.held.take().map(|h| h.0) } else { None }
     }
 }
 
@@ -558,7 +646,13 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         error: String::new(),
         hostname: std::fs::read_to_string("/etc/hostname").map(|h| h.trim().to_string()).unwrap_or_default(),
         pal: palette(linux, light_background(linux)),
-        late: LateReply::new(REPLY_PENDING.load(Ordering::SeqCst)),
+        late: LateReply::new(match REPLY_PENDING.load(Ordering::SeqCst) {
+            x if x == Tail::Osc as u8 => Tail::Osc,
+            x if x == Tail::OscEsc as u8 => Tail::OscEsc,
+            x if x == Tail::Da1 as u8 => Tail::Da1,
+            x if x == Tail::Idle as u8 => Tail::Idle,
+            _ => Tail::None,
+        }),
         g: glyphs(),
         lookup: None,
         inflight: None,
@@ -709,9 +803,16 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
                 loop {
                     match event::poll(Duration::ZERO) {
                         Ok(true) => match event::read() {
-                            Ok(Event::Key(k)) if app.late.swallow(&k) => {}
-                            Ok(Event::Key(k)) if k.code == KeyCode::Enter && (app.screen, app.inst) != step => {}
-                            Ok(Event::Key(k)) if k.kind != KeyEventKind::Release => app.key(k),
+                            Ok(Event::Key(k)) => {
+                                for k in app.late.filter(k) {
+                                    if k.code == KeyCode::Enter && (app.screen, app.inst) != step {
+                                        continue;
+                                    }
+                                    if k.kind != KeyEventKind::Release {
+                                        app.key(k);
+                                    }
+                                }
+                            }
                             // SIGWINCH: everything draws again.
                             Ok(Event::Resize(..)) => app.redraw = true,
                             Ok(_) => {}
@@ -724,6 +825,9 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
                     }
                 }
             }
+        }
+        if let Some(k) = app.late.flush() {
+            app.key(k);
         }
         if app.demo.is_none() {
             while let Ok(msg) = rx.try_recv() {
@@ -3006,18 +3110,79 @@ mod background_tests {
         assert!(!is_light("garbage".into()));
     }
 
+    fn key(c: char, m: KeyModifiers) -> KeyEvent {
+        KeyEvent::new(KeyCode::Char(c), m)
+    }
+
+    /// The keys that pass for a sequence of crossterm key events.
+    fn pass(late: &mut LateReply, keys: &[KeyEvent]) -> String {
+        let mut out = String::new();
+        for k in keys {
+            for k in late.filter(*k) {
+                match k.code {
+                    KeyCode::Char(c) => out.push(c),
+                    KeyCode::Esc => out.push('E'),
+                    _ => out.push('?'),
+                }
+            }
+        }
+        out
+    }
+
+    fn chars(s: &str) -> Vec<KeyEvent> {
+        s.chars().map(|c| key(c, KeyModifiers::NONE)).collect()
+    }
+
     #[test]
     fn late_reply_is_dropped_and_typed_keys_stay() {
-        let key = |c, m| KeyEvent::new(KeyCode::Char(c), m);
-        let mut late = LateReply::new(true);
-        assert!(!late.swallow(&key('a', KeyModifiers::NONE)));
-        assert!(late.swallow(&key(']', KeyModifiers::ALT)));
-        for c in "11;rgb:ffff/ffff/ffff".chars() {
-            assert!(late.swallow(&key(c, KeyModifiers::NONE)));
-        }
-        assert!(late.swallow(&key('\\', KeyModifiers::ALT)));
-        assert!(!late.swallow(&key('r', KeyModifiers::NONE)));
-        assert!(!LateReply::new(false).swallow(&key(']', KeyModifiers::ALT)));
+        let mut late = LateReply::new(Tail::Idle);
+        let mut keys = chars("a");
+        keys.push(key(']', KeyModifiers::ALT));
+        keys.extend(chars("11;rgb:ffff/ffff/ffff"));
+        keys.push(key('\\', KeyModifiers::ALT));
+        keys.extend(chars("r"));
+        assert_eq!(pass(&mut late, &keys), "ar");
+        assert_eq!(pass(&mut LateReply::new(Tail::None), &[key(']', KeyModifiers::ALT)]), "]");
+    }
+
+    #[test]
+    fn answer_split_before_the_timeout_is_dropped() {
+        assert_eq!(tail_of(b"\x1b]11;rgb:ff"), Tail::Osc);
+        assert_eq!(tail_of(b"\x1b]11;rgb:ffff/ffff/ffff\x1b"), Tail::OscEsc);
+        assert_eq!(tail_of(b"\x1b]11;rgb:ffff/ffff/ffff\x07\x1b[?6"), Tail::Da1);
+        assert_eq!(tail_of(b"\x1b]11;rgb:ffff/ffff/ffff\x07"), Tail::Idle);
+        assert_eq!(tail_of(b"q"), Tail::Idle);
+        let mut late = LateReply::new(Tail::Osc);
+        let mut keys = chars("ff/ffff/ffff");
+        keys.push(KeyEvent::new(KeyCode::Char('g'), KeyModifiers::CONTROL));
+        keys.extend(chars("x"));
+        assert_eq!(pass(&mut late, &keys), "x");
+        assert_eq!(pass(&mut LateReply::new(Tail::Da1), &chars("2;22cx")), "x");
+    }
+
+    #[test]
+    fn esc_split_from_its_answer_is_dropped_and_a_real_esc_stays() {
+        let esc = KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE);
+        let mut late = LateReply::new(Tail::Idle);
+        let mut keys = vec![esc];
+        keys.extend(chars("]11;rgb:ffff/ffff/ffff"));
+        keys.push(esc);
+        keys.extend(chars("\\"));
+        keys.push(esc);
+        keys.extend(chars("[?62;22c"));
+        assert_eq!(pass(&mut late, &keys), "");
+        // A real Esc: another key, or the hold time, lets it through.
+        assert_eq!(pass(&mut late, &[esc, key('x', KeyModifiers::NONE)]), "Ex");
+        assert_eq!(pass(&mut late, &[esc]), "");
+        late.held = late.held.map(|(k, t)| (k, t - ESC_HOLD));
+        assert_eq!(late.flush().map(|k| k.code), Some(KeyCode::Esc));
+    }
+
+    #[test]
+    fn late_reply_expires_also_inside_an_answer() {
+        let mut late = LateReply::new(Tail::Osc);
+        late.until = Some(Instant::now() - Duration::from_millis(1));
+        assert_eq!(pass(&mut late, &chars("q")), "q");
     }
 
     #[test]
