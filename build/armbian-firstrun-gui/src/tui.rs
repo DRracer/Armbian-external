@@ -53,16 +53,27 @@ const CONSOLE_PALETTE: [(char, &str); 8] =
     [('1', "ff8f6b"), ('2', "8fd18f"), ('3', "f28a2e"), ('5', "f26522"), ('6', "6c6c6c"), ('7', "e4e4e4"), ('8', "a8a8a8"), ('F', "ffffff")];
 
 /// The best colors that the terminal shows: truecolor, 256 colors, else the 16 colors.
-fn palette(linux_console: bool) -> Palette {
+/// `light`: the terminal has a light background, so the text is dark.
+fn palette(linux_console: bool, light: bool) -> Palette {
     let term = std::env::var("TERM").unwrap_or_default();
     let colorterm = std::env::var("COLORTERM").unwrap_or_default();
     if !linux_console && (colorterm == "truecolor" || colorterm == "24bit") {
         let rgb = |c: u32| Color::Rgb((c >> 16) as u8, (c >> 8) as u8, c as u8);
+        if light {
+            return Palette { text: rgb(0x3a3a3a), bright: rgb(0x000000), dim: rgb(0x6c6c6c), accent: rgb(0xc05a00), ok: rgb(0x2e7d32), err: rgb(0xc62828), logo: rgb(0xf26522), faint: rgb(0x8a8a8a), qr_dark: rgb(0x000000), qr_light: rgb(0xffffff) };
+        }
         return Palette { text: rgb(0xe4e4e4), bright: rgb(0xffffff), dim: rgb(0xa8a8a8), accent: rgb(0xf28a2e), ok: rgb(0x8fd18f), err: rgb(0xff8f6b), logo: rgb(0xf26522), faint: rgb(0x6c6c6c), qr_dark: rgb(0x000000), qr_light: rgb(0xffffff) };
     }
     if !linux_console && term.contains("256color") {
         let i = Color::Indexed;
+        if light {
+            return Palette { text: i(237), bright: i(16), dim: i(242), accent: i(166), ok: i(28), err: i(160), logo: i(202), faint: i(245), qr_dark: i(16), qr_light: i(231) };
+        }
         return Palette { text: i(254), bright: i(231), dim: i(248), accent: i(208), ok: i(114), err: i(209), logo: i(202), faint: i(242), qr_dark: i(16), qr_light: i(231) };
+    }
+    if !linux_console && light {
+        // The default foreground is dark on a light background.
+        return Palette { text: Color::Reset, bright: Color::Black, dim: Color::DarkGray, accent: Color::Yellow, ok: Color::Green, err: Color::Red, logo: Color::Magenta, faint: Color::Cyan, qr_dark: Color::Black, qr_light: Color::White };
     }
     if linux_console {
         for (n, rgb) in CONSOLE_PALETTE {
@@ -71,6 +82,64 @@ fn palette(linux_console: bool) -> Palette {
         let _ = std::io::Write::flush(&mut std::io::stdout());
     }
     Palette { text: Color::Gray, bright: Color::White, dim: Color::DarkGray, accent: Color::Yellow, ok: Color::Green, err: Color::Red, logo: Color::Magenta, faint: Color::Cyan, qr_dark: Color::Black, qr_light: Color::White }
+}
+
+/// The terminal has a light background. COLORFGBG ("fg;bg") tells it, else the
+/// terminal answers OSC 11 with its background color. The Linux console is dark.
+fn light_background(linux_console: bool) -> bool {
+    if linux_console {
+        return false;
+    }
+    if let Some(bg) = std::env::var("COLORFGBG").ok().and_then(|v| v.rsplit(';').next().and_then(|b| b.parse::<u8>().ok())) {
+        return bg == 7 || bg == 15;
+    }
+    query_background().is_some_and(is_light)
+}
+
+/// Ask the terminal for its background color. DA1 follows the question: every terminal
+/// answers DA1, so the wait ends at that answer, also when the terminal ignores OSC 11.
+/// No answer comes in later and lands in the input.
+fn query_background() -> Option<String> {
+    use std::io::Read;
+    terminal::enable_raw_mode().ok()?;
+    let mut out = std::io::stdout();
+    let _ = out.write_all(b"\x1b]11;?\x1b\\\x1b[c");
+    let _ = out.flush();
+    let mut got = Vec::new();
+    let end = Instant::now() + Duration::from_millis(1000);
+    let mut stdin = std::io::stdin();
+    while Instant::now() < end && !da1_answered(&got) {
+        let left = end.saturating_duration_since(Instant::now()).as_millis() as i32;
+        if wait_input(left.max(1)) != Input::Ready {
+            break;
+        }
+        let mut buf = [0u8; 64];
+        match stdin.read(&mut buf) {
+            Ok(n) if n > 0 => got.extend_from_slice(&buf[..n]),
+            _ => break,
+        }
+    }
+    let _ = terminal::disable_raw_mode();
+    let text = String::from_utf8_lossy(&got).into_owned();
+    let start = text.find("]11;")? + 4;
+    let rest = &text[start..];
+    let stop = rest.find(['\x07', '\x1b']).unwrap_or(rest.len());
+    Some(rest[..stop].to_string())
+}
+
+/// The DA1 answer: ESC [ ? ... c.
+fn da1_answered(got: &[u8]) -> bool {
+    got.windows(3).position(|w| w == b"\x1b[?").is_some_and(|i| got[i..].contains(&b'c'))
+}
+
+/// "rgb:RRRR/GGGG/BBBB" (1 to 4 hex digits each) with a luminance above one half.
+fn is_light(color: String) -> bool {
+    let Some(parts) = color.strip_prefix("rgb:") else { return false };
+    let v: Vec<f64> = parts
+        .split('/')
+        .filter_map(|h| u32::from_str_radix(h, 16).ok().map(|n| n as f64 / ((1u64 << (4 * h.len())) - 1) as f64))
+        .collect();
+    v.len() == 3 && 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] > 0.5
 }
 
 /// Symbols, in one place. The Terminus console fonts have all of them but the check mark.
@@ -441,7 +510,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         from: Screen::User,
         error: String::new(),
         hostname: std::fs::read_to_string("/etc/hostname").map(|h| h.trim().to_string()).unwrap_or_default(),
-        pal: palette(linux),
+        pal: palette(linux, light_background(linux)),
         g: glyphs(),
         lookup: None,
         inflight: None,
@@ -2872,5 +2941,26 @@ mod session_tests {
         assert_eq!(takeover_tty(&path, "/dev/tty1"), None);
         fs::remove_file(path).unwrap();
         fs::remove_dir(dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod background_tests {
+    use super::*;
+
+    #[test]
+    fn light_and_dark_backgrounds() {
+        assert!(is_light("rgb:ffff/ffff/ffff".into()));
+        assert!(is_light("rgb:fa/fa/f0".into()));
+        assert!(!is_light("rgb:0000/0000/0000".into()));
+        assert!(!is_light("rgb:3030/0a0a/2424".into()));
+        assert!(!is_light("garbage".into()));
+    }
+
+    #[test]
+    fn da1_answer_ends_the_wait() {
+        assert!(!da1_answered(b"\x1b]11;rgb:ffff/ffff/ffff\x1b\\"));
+        assert!(!da1_answered(b"\x1b[?62;22"));
+        assert!(da1_answered(b"\x1b]11;rgb:ffff/ffff/ffff\x07\x1b[?62;22c"));
     }
 }
