@@ -6,6 +6,7 @@ import threading
 from . import debver, net
 
 DEFAULT_URL = "https://fi.mirror.armbian.de/apt"
+BETA_URL = "https://fi.mirror.armbian.de/beta"
 
 
 class Published:

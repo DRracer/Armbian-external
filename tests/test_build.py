@@ -91,7 +91,7 @@ class Config(unittest.TestCase):
 
     def test_rejects(self):
         pk = {"url": "https://deb.debian.org/debian", "suite": "sid", "package": "x"}
-        for bad in ({"architectures": ["armhf"]}, {"filter": "Name (% x)"}, {"source": {"url": "u"}},
+        for bad in ({"architectures": ["i386"]}, {"filter": "Name (% x)"}, {"source": {"url": "u"}},
                     {"repositories": ["testing"]}, {"repositories": []},
                     {"upstream": {"url": "u", "rebase": {"url": "v"}}}, {"upstream": {"url": "u", "submodules": "yes"}},
                     {"revision": 0}):
@@ -107,9 +107,12 @@ class Config(unittest.TestCase):
                 self.load(self.base(upstream=bad))
 
     def test_build_arches(self):
-        self.load(self.base(architectures=["amd64", "arm64", "riscv64"],
+        self.load(self.base(architectures=["amd64", "arm64", "riscv64", "armhf"],
                             upstream={"url": "https://example.com/x.git"}, packaging={"url": "u", "suite": "sid", "package": "x"}))
         self.assertEqual(config.RUNNERS["riscv64"], "ubuntu-24.04-riscv")
+        # armhf: a 32-bit container on the arm64 runner.
+        with self.assertRaises(config.ConfigError):
+            self.load(self.base(architectures=["i386"]))
 
     def test_no_runner_skips(self):
         pkg = self.load(self.base(architectures=["riscv64"], releases=["resolute"],
@@ -373,6 +376,32 @@ class Matrix(unittest.TestCase):
         self.assertEqual(([j["config"] for j in doc["deps"]], [j["config"] for j in doc["builds"]]),
                          (["libdrm"], ["mesa"]))
 
+    def test_runner_and_platform(self):
+        """armhf: a 32-bit container on the arm64 runner. Other architectures: no platform."""
+        with open(self.plan) as f:
+            doc = json.load(f)
+        for e in doc["entries"]:
+            e["arch"] = "armhf"
+        with open(self.plan, "w") as f:
+            json.dump(doc, f)
+        for n in ("libdrm", "mesa"):
+            path = os.path.join(self.tmp, f"{n}.yaml")
+            with open(path) as f:
+                pkg = yaml.safe_load(f)
+            pkg["architectures"] = ["amd64", "armhf"]
+            with open(path, "w") as f:
+                yaml.safe_dump(pkg, f)
+        r = self.run_matrix([])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        doc = json.loads(r.stdout)
+        self.assertEqual([(j["config"], j["runner"], j["platform"]) for j in doc["deps"] + doc["builds"]],
+                         [("libdrm", "ubuntu-24.04-arm", "linux/arm/v7"), ("mesa", "ubuntu-24.04-arm", "linux/arm/v7")])
+        self.assertEqual(config.PLATFORMS.get("amd64", ""), "")
+
+    def test_script_syntax(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        subprocess.run(["sh", "-n", os.path.join(root, "tools", "build-in-container.sh")], check=True)
+
     def test_mesa_changed_builds_libdrm_too(self):
         self.assertEqual(self.matrix(["libdrm"]), (["libdrm"], ["mesa"]))
 
@@ -532,11 +561,122 @@ class MatrixArchAll(unittest.TestCase):
         """app changed on arm64: tool builds on amd64, where its _all.deb files come from."""
         self.assertEqual(self.matrix([("tool", "amd64"), self.APP[0]], ["arm64"]), ([("tool", "amd64")], [("app", "arm64")]))
 
+    def versions(self, files, only="tool"):
+        """Versions of the tool jobs. files: (arch, identity, version) of tool in the
+        previous manifest. Planned: tool-1, version V."""
+        v = "1+armbian1~trixie"
+        with open(self.plan) as f:
+            doc = json.load(f)
+        for e in doc["entries"]:
+            e["candidates"][0]["build"]["version"] = v
+        with open(self.plan, "w") as f:
+            json.dump(doc, f)
+        prev = os.path.join(self.tmp, "prev.json")
+        with open(prev, "w") as f:
+            json.dump({"files": [{"config": "tool", "release": "trixie", "arch": a, "source": "tool",
+                                  "upstream_id": i, "filename": f"tool_{a}.deb", "version": ver}
+                                 for a, i, ver in files]}, f)
+        r = subprocess.run(["python3", "-m", "extpkg", "build-matrix", "--configs", self.tmp, "--plan", self.plan,
+                            "--previous", prev, "--live"] + (["--only", only] if only else []),
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        doc = json.loads(r.stdout)
+        return {(j["arch"], j["version"]) for j in doc["deps"] + doc["builds"] if j["config"] == "tool"}
+
+    def test_new_arch_takes_the_build_number_of_the_first_arch(self):
+        """amd64 is published as build 1. The first arm64 build needs the same version for the _all.deb files."""
+        self.assertEqual(self.versions([("amd64", "tool-1", "1+armbian1.1~trixie")]),
+                         {("arm64", "1+armbian1.1~trixie")})
+
+    def test_new_arch_and_changed_inputs_get_one_build_number(self):
+        self.assertEqual(self.versions([("amd64", "tool-0", "1+armbian1~trixie")]),
+                         {("amd64", "1+armbian1.1~trixie"), ("arm64", "1+armbian1.1~trixie")})
+
+    def test_other_upload_histories_get_one_build_number(self):
+        v = "1+armbian1~trixie"
+        self.assertEqual(self.versions([("amd64", "tool-0", v), ("arm64", "tool-0", v),
+                                        ("arm64", "tool-00", "1+armbian1.1~trixie")]),
+                         {("amd64", "1+armbian1.2~trixie"), ("arm64", "1+armbian1.2~trixie")})
+
+    def test_unchanged_dependency_keeps_its_published_version(self):
+        """app is new on both architectures: tool builds again, with the version in the manifest."""
+        self.assertEqual(self.versions([("amd64", "tool-1", "1+armbian1.1~trixie"),
+                                        ("arm64", "tool-1", "1+armbian1.1~trixie")], only=None),
+                         {("amd64", "1+armbian1.1~trixie"), ("arm64", "1+armbian1.1~trixie")})
+
+    def test_unchanged_dependency_takes_the_version_of_the_first_arch(self):
+        """The same identity is published as build 1 on amd64 and as build 0 on arm64."""
+        self.assertEqual(self.versions([("amd64", "tool-1", "1+armbian1.1~trixie"),
+                                        ("arm64", "tool-1", "1+armbian1~trixie")], only=None),
+                         {("amd64", "1+armbian1.1~trixie"), ("arm64", "1+armbian1.1~trixie")})
+
+    def test_unchanged_dependency_takes_the_version_of_another_arch(self):
+        """Only arm64 is published: the amd64 build takes its version, for the _all.deb files."""
+        self.assertEqual(self.versions([("arm64", "tool-1", "1+armbian1~trixie")], only=None),
+                         {("amd64", "1+armbian1~trixie"), ("arm64", "1+armbian1~trixie")})
+
     def test_first_arch(self):
         pkg = {"architectures": ["arm64", "amd64", "riscv64"], "skip": ["noble/arm64"]}
         self.assertEqual(config.first_arch(pkg, "trixie"), "arm64")
         self.assertEqual(config.first_arch(pkg, "noble"), "amd64")
         self.assertIsNone(config.first_arch({"architectures": ["riscv64"]}, "resolute"))
+
+
+class PublishedAll(unittest.TestCase):
+    """A run that builds a dependency for armhf only takes its _all.deb files from the signed repository."""
+
+    VERSION = "1.0-1+armbian1~trixie"
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.pkgs = [{"name": "dep", "architectures": ["arm64", "armhf"], "target": "desktop"}]
+        self.deps = os.path.join(self.tmp, "deps")
+        os.makedirs(f"{self.deps}/dep/trixie/armhf")
+        with open(f"{self.deps}/dep/trixie/armhf/build.json", "w") as f:
+            json.dump({"version": self.VERSION, "files": []}, f)
+        self.repo = os.path.join(self.tmp, "repo")
+        os.makedirs(self.repo)
+        self.calls = []
+        stanza = lambda pkg, src, ver: {"Package": pkg, "Source": src, "Version": ver, "Architecture": "all",
+                                        "Filename": f"pool/{pkg}_{ver}_all.deb", "SHA256": "abc"}
+        self.index = {"apt": [], "beta": [stanza("dep-common", "dep", self.VERSION),
+                                         stanza("other-common", "other", self.VERSION),
+                                         stanza("dep-common", "dep", "0.9-1+armbian1~trixie")]}
+        orig_packages, orig_download = builder.apt.Repo.packages, net.download
+        self.addCleanup(setattr, builder.apt.Repo, "packages", orig_packages)
+        self.addCleanup(setattr, net, "download", orig_download)
+
+        def packages(repo, arch):
+            self.calls.append((repo.url.rsplit("/", 1)[1], repo.suite, repo.components, arch))
+            return self.index[repo.url.rsplit("/", 1)[1]]
+
+        def download(url, dest, *a, **k):
+            open(dest, "w").close()
+            return "abc", 0
+        builder.apt.Repo.packages = packages
+        net.download = download
+
+    def fetch(self, arch="armhf"):
+        return [os.path.basename(p) for p in builder._published_all(self.pkgs, "dep", "trixie", arch, self.deps, self.repo)]
+
+    def test_stable_then_beta_only_this_source_and_version(self):
+        self.assertEqual(self.fetch(), [f"dep-common_{self.VERSION}_all.deb"])
+        self.assertEqual(self.calls, [("apt", "trixie", ["trixie-desktop"], "arm64"),
+                                      ("beta", "trixie", ["trixie-desktop"], "arm64")])
+
+    def test_first_arch_builds_its_own(self):
+        self.assertEqual(self.fetch("arm64"), [])
+        self.assertEqual(self.calls, [])
+
+    def test_no_build_of_this_run(self):
+        os.remove(f"{self.deps}/dep/trixie/armhf/build.json")
+        self.assertEqual(self.fetch(), [])
+
+    def test_wrong_hash_fails(self):
+        net.download = lambda url, dest, *a, **k: (open(dest, "w").close(), ("bad", 0))[1]
+        with self.assertRaises(builder.BuildError):
+            self.fetch()
 
 
 class NoPublished:

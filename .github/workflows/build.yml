@@ -9,8 +9,9 @@ name: "Build packages"
 #   deps     the other configs that others name in build_depends (libdrm for mesa)
 #   build    the other configs; build_depends come from the earlier stages
 #            All three: one job per config, release and architecture, on a
-#            native runner (amd64, arm64, riscv64). The build step runs in
-#            a container of the release (docker run).
+#            runner of the architecture (amd64, arm64, riscv64). armhf
+#            uses the arm64 runner. The build step runs in a container of
+#            the release (docker run).
 #   publish  place the built files, upload, remove old versions
 #
 # Dry run is the default. Pull requests are always dry runs. Scheduled runs
@@ -139,6 +140,8 @@ jobs:
           name: plan
 
       - name: Build ${{ matrix.version }}
+        env:
+          PLATFORM: ${{ matrix.platform }}
         run: tools/build-in-container.sh "${{ matrix.image }}" --plan plan.json --config "${{ matrix.config }}" --release "${{ matrix.release }}" --arch "${{ matrix.arch }}" --out built
 
       - uses: actions/upload-artifact@v7
@@ -175,6 +178,8 @@ jobs:
           merge-multiple: true
 
       - name: Build ${{ matrix.version }}
+        env:
+          PLATFORM: ${{ matrix.platform }}
         run: tools/build-in-container.sh "${{ matrix.image }}" --plan plan.json --config "${{ matrix.config }}" --release "${{ matrix.release }}" --arch "${{ matrix.arch }}" --out built --deps deps
 
       # dep-*, not built-*: the build jobs upload built-* while other build jobs download.
@@ -220,6 +225,8 @@ jobs:
           merge-multiple: true
 
       - name: Build ${{ matrix.version }}
+        env:
+          PLATFORM: ${{ matrix.platform }}
         run: tools/build-in-container.sh "${{ matrix.image }}" --plan plan.json --config "${{ matrix.config }}" --release "${{ matrix.release }}" --arch "${{ matrix.arch }}" --out built --deps deps
 
       - uses: actions/upload-artifact@v7

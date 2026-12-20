@@ -1,7 +1,7 @@
 name: fastfetch
 method: build
 # Debian packaging on the newest upstream release.
-# Patch: bundled yyjson. Not built: bookworm (no C23 compiler), armhf (no native runner).
+# Patch: bundled yyjson. Not built: bookworm (no C23 compiler).
 packaging:
   url: https://deb.debian.org/debian
   suite: sid

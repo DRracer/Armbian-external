@@ -144,7 +144,7 @@ For developers who maintain a PPA:
 | Releases | Ubuntu | Debian and Ubuntu, from one config |
 | In git | The full `debian/` for each series | A reference to a Debian or Ubuntu source package, and our patches |
 | Upload | A signed source package. Launchpad builds it | Nothing by hand. GitHub runners build binary packages. The Armbian repository signs them when it publishes |
-| Architectures | All that Launchpad builds | `amd64`, `arm64`, `riscv64` |
+| Architectures | All that Launchpad builds | `amd64`, `arm64`, `armhf`, `riscv64` |
 | Trigger | Each upload | Daily. Only builds whose sources, patches or config changed |
 | Version | Set by hand or by a script | Automatic: `<upstream>-<revision>+armbian<n>~<release>` |
 | Build dependencies | Other PPAs or the archive | `build_depends`: built in the same run |
@@ -198,7 +198,7 @@ install: [fastfetch]
 | `revision` | Armbian revision. Default 1. Increase it when the patches or the build keys change, but the sources do not. If you do not, the build gets the next build number (see below). |
 | `build_depends` | Other build configs whose packages this build needs, for example `libdrm` for `mesa`. Two levels at most: `mesa` → `mesa-libclc` → `spirv-llvm-translator-22`. |
 
-Architectures: `amd64`, `arm64` and `riscv64`, on native runners. Ubuntu needs RVA23 on riscv64 from 25.10. The riscv64 runners do not have it, so the plan skips `resolute/riscv64` (`NO_RUNNER` in `extpkg/config.py`).
+Architectures: `amd64`, `arm64`, `armhf` and `riscv64`. `amd64`, `arm64` and `riscv64` use native runners. `armhf` uses the `arm64` runner with a `linux/arm/v7` container (`PLATFORMS` in `extpkg/config.py`). The `arm64` runners are not all the same CPU. Neoverse N2 hosts run 32-bit code. Neoverse V3 hosts do not (December 2026: about one job of four). `tools/build-in-container.sh` first runs the container without emulation, with `setarch linux32` (`uname -m` gives `armv8l`, as on the Debian builders). If the runner cannot run it, the script registers `qemu-arm` 10.2 with the `tonistiigi/binfmt` image (`BINFMT_IMAGE`). The `qemu-user-static` 8.2 of the runner has no `openat2`, so the GNU tar of resolute fails with `ENOSYS`. With emulation, the `chmod -R` and `chown -R` of uutils (Ubuntu 25.10 and later) fail with `EOVERFLOW`, so the script installs `coreutils-from-gnu` in the container. With emulation, the build is approximately 9 times slower, and a large build can reach the job timeout of 360 minutes. The next run builds it again, possibly on an N2 host. A failed armhf build also stops the automatic merge of a bump pull request. Ubuntu needs RVA23 on riscv64 from 25.10. The riscv64 runners do not have it, so the plan skips `resolute/riscv64` (`NO_RUNNER` in `extpkg/config.py`).
 
 Version of the built packages:
 
@@ -216,7 +216,7 @@ A build runs again only when its identity changes: the source package hash, the 
 Changed inputs can give a version that is already uploaded, for example a new Debian packaging with the same Debian revision. The upload never replaces a file. Then the plan adds the next build number: `2.71.0-1+armbian1.1~forky`, then `.2`. dpkg sorts it after the old build and before the next `revision`.
 Architecture-independent packages (`_all.deb`) come from the first architecture only.
 
-`build_depends`: the dependency builds first, in the same run. Its packages go into a local apt repository in the container, and they win over the release's own versions. A dependency always builds again with a config that needs it. When the dependency has no build for a release, the release's own version is used.
+`build_depends`: the dependency builds first, in the same run. Its packages go into a local apt repository in the container, and they win over the release's own versions. A dependency always builds again with a config that needs it. When the dependency has no build for a release, the release's own version is used. When the run builds the dependency for this architecture but not for the first architecture (a new architecture such as armhf), its `_all.deb` files come from the stable or the beta repository: the index signed with `keys/armbian.gpg`, the version of this run (`build.json`), and only the packages of that source.
 
 ### Build steps
 
@@ -309,7 +309,7 @@ Pull requests build only the changed configs (`build/<name>.yaml`, `build/<name>
 1. **plan**: resolve the sources. List the builds whose identity is not in the manifest of the last live run. Dry runs and pull requests also use that manifest.
 2. **base**: the `build_depends` of configs that are `build_depends` themselves.
 3. **deps**: the other configs that others name in `build_depends`, with the base outputs.
-4. **build**: the other configs, with the base and deps outputs. All three stages: one job per config, release and architecture. Container `debian:<release>` or `ubuntu:<release>`, runner `ubuntu-24.04` (amd64), `ubuntu-24.04-arm` (arm64) or `ubuntu-24.04-riscv` (riscv64). `apt-get build-dep`, then `dpkg-buildpackage`. Tests are not run (`nocheck`).
+4. **build**: the other configs, with the base and deps outputs. All three stages: one job per config, release and architecture. Container `debian:<release>` or `ubuntu:<release>`, runner `ubuntu-24.04` (amd64), `ubuntu-24.04-arm` (arm64 and armhf) or `ubuntu-24.04-riscv` (riscv64). `apt-get build-dep`, then `dpkg-buildpackage`. Tests are not run (`nocheck`).
 5. **publish**: place the built files in the Sync layout, upload, and remove old versions. Status and manifest go to `.sync/shard-build.json` and `.sync/manifest-shard-build.json`, next to the Sync shards.
 
 A failed build skips only its own release and architecture. Its old files stay.
@@ -554,7 +554,7 @@ Keys added or replaced during the port, each checked against the signer of its r
 
 - `url` sources have no upstream hash, unless the config pins one.
 - Old versions are removed only for files that this tool uploaded. Files from the old pipeline need a one-time cleanup.
-- Method build: `amd64` and `arm64` only, on native runners. No emulation.
+- Method build: no `i386` and no `loong64`. `armhf` uses emulation when the arm64 runner cannot run 32-bit code.
 - Method build: one packaging source for all releases. Differences between releases go into `patches/<release>/`.
 - Method build: `build_depends` is two levels deep at most. A dependency of a dependency cannot have dependencies.
 - Method build: tests do not run (`nocheck`).

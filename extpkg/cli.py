@@ -1,15 +1,16 @@
 """Command line: validate, plan, fetch, run, upload."""
 
 import argparse
+import functools
 import json
 import os
 import re
 import sys
 
-from . import builder, bump, config, depcheck, net, pipeline, published, rebuild, site, status, upload
+from . import builder, bump, config, debver, depcheck, net, pipeline, published, rebuild, site, status, upload
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BETA_URL = "https://fi.mirror.armbian.de/beta"
+BETA_URL = published.BETA_URL
 
 
 def _common(p):
@@ -221,26 +222,6 @@ def cmd_build_matrix(args):
     # architecture) makes none again: no job.
     needed = {k for k, e in entries.items() if not pipeline.previous_of(prev, e, e["candidates"][0])
               and pipeline.empty_key(e, e["candidates"][0]) not in empty}
-    # Same version, other inputs (a new Debian packaging, a moved tag): same
-    # file names. The upload never replaces a file. Give the build the next
-    # build number: <base>.<n>~<release>. The identity keeps the planned
-    # version, so the next run finds this build in the manifest.
-    uploaded = {}
-    for xs in prev.values():
-        for x in xs:
-            uploaded.setdefault((x["config"], x["release"], x["arch"]), set()).add(x["version"])
-    renumbered = False
-    for key in sorted(needed):
-        b = entries[key]["candidates"][0]["build"]
-        new = next_build_version(b["version"], uploaded.get(key, set()))
-        if new != b["version"]:
-            net.warn(f"{key[0]} {key[1]}/{key[2]}: the build inputs changed, but version {b['version']} "
-                     f"is in the last manifest. Build {new}.")
-            b["version"] = new
-            renumbered = True
-    if renumbered:
-        with open(args.plan, "w") as f:
-            json.dump(doc, f, indent=1)
     # Two levels: the dependencies of the added dependencies too.
     todo = sorted(needed)
     while todo:
@@ -257,12 +238,57 @@ def cmd_build_matrix(args):
             if key not in needed:
                 needed.add(key)
                 todo.append(key)
+    # Same version, other inputs (a new Debian packaging, a moved tag): same
+    # file names. The upload never replaces a file. Give the build the next
+    # build number: <base>.<n>~<release>. The identity keeps the planned
+    # version, so the next run finds this build in the manifest.
+    # The _all.deb files come from the first architecture: all architectures
+    # of a config and release need the same version.
+    uploaded = {}
+    for xs in prev.values():
+        for x in xs:
+            uploaded.setdefault((x["config"], x["release"]), {}).setdefault(x["arch"], set()).add(x["version"])
+
+    def published(key):
+        """Versions in the last manifest with the planned identity."""
+        e = entries.get(key)
+        return {x["version"] for x in pipeline.previous_of(prev, e, e["candidates"][0])} if e else set()
+
+    def newest(versions):
+        return max(versions, key=functools.cmp_to_key(debver.compare)) if versions else None
+
+    groups = {}
+    for key in sorted(needed):
+        groups.setdefault(key[:2], []).append(key)
+    renumbered = False
+    for (name, rel), keys in sorted(groups.items()):
+        first = (name, rel, config.first_arch(by_name[name], rel))
+        archs = uploaded.get((name, rel), {})
+        # One version for all jobs of a config and release. An unchanged build
+        # (a dependency of a build of this run) keeps the published version:
+        # the one of the first architecture, else the newest of another.
+        new = newest(published(first)) or newest(set().union(*(published(k) for k in entries if k[:2] == (name, rel))))
+        # Not a version that a job architecture uploaded with other build inputs.
+        if not new or any(new in archs.get(k[2], set()) and new not in published(k) for k in keys):
+            plan = entries.get(first, entries[keys[0]])["candidates"][0]["build"]["version"]
+            new = next_build_version(plan, set().union(*archs.values()))
+        for key in keys:
+            b = entries[key]["candidates"][0]["build"]
+            if new != b["version"]:
+                net.warn(f"{name} {rel}/{key[2]}: version {b['version']} is in the last manifest "
+                         f"with other build inputs, or another architecture has another build number. Build {new}.")
+                b["version"] = new
+                renumbered = True
+    if renumbered:
+        with open(args.plan, "w") as f:
+            json.dump(doc, f, indent=1)
 
     def job(key):
         e = entries[key]
         return {"config": e["config"], "release": e["release"], "arch": e["arch"],
                 "version": e["candidates"][0]["build"]["version"],
                 "runner": config.RUNNERS[e["arch"]],
+                "platform": config.PLATFORMS.get(e["arch"], ""),
                 "image": f"{depcheck.distro_of(e['release'], args.build_dir)}:{e['release']}"}
     out = {"base": [job(k) for k in sorted(needed) if k[0] in base_names],
            "deps": [job(k) for k in sorted(needed) if k[0] in dep_names],

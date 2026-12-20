@@ -16,8 +16,13 @@ from . import query
 MIRROR_METHODS = ("apt", "github", "url")
 BUILD_METHODS = ("build",)
 METHODS = MIRROR_METHODS + BUILD_METHODS
-# Runner of each build architecture. Native runners only: no emulation.
-RUNNERS = {"amd64": "ubuntu-24.04", "arm64": "ubuntu-24.04-arm", "riscv64": "ubuntu-24.04-riscv"}
+# Runner of each build architecture. armhf: the arm64 runner, with a 32-bit
+# container (PLATFORMS). Not all arm64 runners can run 32-bit code:
+# tools/build-in-container.sh adds emulation only when necessary.
+RUNNERS = {"amd64": "ubuntu-24.04", "arm64": "ubuntu-24.04-arm", "riscv64": "ubuntu-24.04-riscv",
+           "armhf": "ubuntu-24.04-arm"}
+# Container platform of an architecture that is not the architecture of its runner.
+PLATFORMS = {"armhf": "linux/arm/v7"}
 BUILD_ARCHES = tuple(RUNNERS)
 # Releases that the runner of an architecture cannot run. Ubuntu needs RVA23
 # on riscv64 from 25.10. The riscv64 runners do not have it: SIGILL.
