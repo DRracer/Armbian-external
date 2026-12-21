@@ -6,7 +6,7 @@ method: build
 # (omacom/omarchy-pkgs, pkgbuilds/omarchy-themes-backgrounds).
 upstream:
   url: https://github.com/omacom/omarchy-themes-backgrounds
-  ref: v2026.12.01
+  ref: v2026.12.21
   bump_group: omarchy
 releases:
 - forky

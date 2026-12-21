@@ -5,7 +5,7 @@ method: build
 # upstream Arch PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/omarchy-themes-intros).
 upstream:
   url: https://github.com/omacom/omarchy-themes-intros
-  ref: v2026.12.03
+  ref: v2026.12.21
   bump_group: omarchy
 releases:
 - forky
