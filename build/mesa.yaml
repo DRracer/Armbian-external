@@ -2,6 +2,7 @@ name: mesa
 method: build
 # mojyack/mesa t210-develop (Tegra X1) on Debian packaging.
 # Patches: all releases: mesa-libclc in place of the libclc of the LLVM packages.
+# llvmpipe-arm-libgcc_s: armhf llvmpipe crash (#322).
 # trixie: LLVM 19. trixie, resolute: no venus-protocol-dev, the meson subproject.
 # forky: no llvm-spirv-22 yet. noble, bookworm: LLVM, SPIR-V tools or meson too old.
 packaging:
@@ -25,6 +26,7 @@ build_depends:
 - directx-headers
 - cbindgen
 - mesa-libclc           # patches/mesa-libclc.patch
+revision: 2             # patches/llvmpipe-arm-libgcc_s.patch
 releases:
 - sid
 - trixie

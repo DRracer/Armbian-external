@@ -1,1 +1,2 @@
 mesa-libclc.patch
+llvmpipe-arm-libgcc_s.patch
