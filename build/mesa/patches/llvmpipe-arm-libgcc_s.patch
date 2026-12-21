@@ -1,0 +1,41 @@
+llvmpipe: crash on armhf since Mesa 25.2 (Mesa commit 5b89be3545aa).
+On 32-bit Arm, the JIT code refers to __aeabi_unwind_cpp_pr1 of libgcc_s.
+MCJIT looks for it with dlsym() in the global scope. libglvnd loads
+libGLX_mesa with RTLD_LOCAL, so libgcc_s is not there and the lookup fails.
+After that failure, the other external symbols of the module stay at 0,
+and the JIT code calls address 0. Load libgcc_s with RTLD_GLOBAL, as the
+dlopen that 5b89be3545aa removed did.
+See https://github.com/armbian/external/issues/322
+
+diff --git a/src/gallium/auxiliary/gallivm/lp_bld_misc.cpp b/src/gallium/auxiliary/gallivm/lp_bld_misc.cpp
+index cddbd203f50..6d993bd3ec3 100644
+--- a/src/gallium/auxiliary/gallivm/lp_bld_misc.cpp
++++ b/src/gallium/auxiliary/gallivm/lp_bld_misc.cpp
+@@ -47,6 +47,7 @@
+ #include <llvm/Analysis/TargetLibraryInfo.h>
+ #include <llvm/ExecutionEngine/SectionMemoryManager.h>
+ #include <llvm/Support/CommandLine.h>
++#include <llvm/Support/DynamicLibrary.h>
+ #include <llvm/Support/PrettyStackTrace.h>
+ #include <llvm/ExecutionEngine/ObjectCache.h>
+ #include <llvm/Support/TargetSelect.h>
+@@ -112,6 +113,19 @@ void lp_bld_init_native_targets()
+    llvm::InitializeNativeTargetAsmPrinter();
+ 
+    llvm::InitializeNativeTargetDisassembler();
++
++#if DETECT_ARCH_ARM && DETECT_OS_LINUX
++   /*
++    * On 32-bit Arm, the code that MCJIT makes refers to the EHABI unwind
++    * personality routines (__aeabi_unwind_cpp_pr*) of libgcc_s. MCJIT looks
++    * for external symbols with dlsym() in the global scope. libglvnd loads
++    * the GLX driver with RTLD_LOCAL, so libgcc_s is not in that scope unless
++    * the program links it. The lookup fails, the other external symbols of
++    * the module are not resolved, and the JIT code calls address 0.
++    * LoadLibraryPermanently() opens libgcc_s with RTLD_GLOBAL.
++    */
++   llvm::sys::DynamicLibrary::LoadLibraryPermanently("libgcc_s.so.1");
++#endif
+ #if MESA_DEBUG
+    {
+       char *env_llc_options = os_get_option_dup("GALLIVM_LLC_OPTIONS");
