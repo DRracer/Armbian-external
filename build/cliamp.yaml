@@ -5,7 +5,7 @@ method: build
 # (omacom/omarchy-pkgs, pkgbuilds/cliamp).
 upstream:
   url: https://github.com/bjarneo/cliamp
-  ref: v3.0.2
+  ref: v3.1.0
 releases:
 - forky
 - sid
