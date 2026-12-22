@@ -6,7 +6,7 @@ method: build
 # packaging in build/pi-coding-agent/debian/.
 upstream:
   url: https://github.com/earendil-works/pi
-  ref: v1.10.0
+  ref: v1.11.0
   bump: releases
 releases: all
 architectures:
