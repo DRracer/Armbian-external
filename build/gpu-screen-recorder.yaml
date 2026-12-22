@@ -5,7 +5,7 @@ method: build
 # packaging in build/gpu-screen-recorder/debian/.
 upstream:
   url: https://repo.dec05eba.com/gpu-screen-recorder
-  ref: 6.2.3
+  ref: 6.2.4
 releases:
 - forky
 - sid
