@@ -10,8 +10,9 @@ Architecture: all
 Depends: ${misc:Depends}
 Enhances: claude-code, opencode
 Description: Armbian skills for AI coding agents
- Teaches AI agents to configure Armbian with armbian-config and
- armbian-install, and to build Armbian images. Claude Code and OpenCode
- load the skills for all users:
-  armbian        configure this system
+ Teaches AI agents to work on an Armbian system. Claude Code and OpenCode
+ load the skills for all users. The package has 26 skills:
+  armbian        configure the system with armbian-config and armbian-install
   armbian-build  build Armbian images
+  armbian-*      24 topic skills: boards, hardware, storage, network,
+                 security, desktop, containers, services, debug and more

@@ -7,6 +7,8 @@ releases: all
 architectures:
 - amd64
 - arm64
+- armhf
+- riscv64
 target: utils
 install:
 - armbian-agent-skills
