@@ -2251,8 +2251,13 @@ export component AppWindow inherits Window {
                         edited(t) => {
                             root.account-edited(t);
                         }
+                        // Enter goes through the fields. Without a valid username: apply() shows why.
                         accepted => {
-                            root.apply();
+                            if root.can-apply {
+                                password-field.focus();
+                            } else {
+                                root.apply();
+                            }
                         }
                     }
 
@@ -2303,8 +2308,13 @@ export component AppWindow inherits Window {
                                 reveal(y, h) => {
                                     root.reveal(y, h);
                                 }
+                                // Without a password: apply() shows the error.
                                 accepted => {
-                                    root.apply();
+                                    if root.password != "" {
+                                        password2-field.focus();
+                                    } else {
+                                        root.apply();
+                                    }
                                 }
                             }
                         }
@@ -2312,7 +2322,7 @@ export component AppWindow inherits Window {
                         VerticalLayout {
                             alignment: start;
                             width: (root.col-w - 16 * root.px) / 2;
-                            Field {
+                            password2-field := Field {
                                 px: root.px;
                                 dense: root.dense;
                                 label: @tr("Confirm password");
