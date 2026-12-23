@@ -182,10 +182,14 @@ fn parse_location(text: &str, tz: &str, cc: &str) -> Option<Location> {
 }
 
 /// ipinfo.io for the address, then the location services in order.
+/// `locate`: false checks only the network and asks no location service.
 /// Returns (online, location). Online without a location: all location services failed.
-pub fn detect() -> (bool, Option<Location>) {
+pub fn detect(locate: bool) -> (bool, Option<Location>) {
     if curl("https://ipinfo.io/ip").is_none() {
         return (false, None);
+    }
+    if !locate {
+        return (true, None);
     }
     let loc = SERVICES.iter().find_map(|(url, tz, cc)| curl(url).and_then(|t| parse_location(&t, tz, cc)));
     (true, loc)

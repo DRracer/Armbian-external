@@ -15,6 +15,8 @@ use std::sync::Arc;
 
 pub const PRESET: &str = "/root/.not_logged_in_yet";
 pub const CONFIG: &str = "/etc/armbian/firstrun-gui.conf";
+/// "n" in the presets: no location lookup.
+const LOCATION_VAR: &str = "SET_LANG_BASED_ON_LOCATION";
 pub const FIRSTLOGIN: &str = "/usr/lib/armbian/armbian-firstlogin";
 /// Dry run: root-only /run, not the shared /tmp.
 pub const DRY_RUN_OUT: &str = "/run/armbian-firstrun-gui.preset";
@@ -637,6 +639,9 @@ pub struct Wizard {
     /// Number of the newest network check: the results of older checks are ignored.
     check_id: u64,
     pub dry_run: bool,
+    /// Off with the preset SET_LANG_BASED_ON_LOCATION=n, as in armbian-firstlogin: the time
+    /// zone, locale and keyboard of the image stay.
+    geolocation: bool,
     /// Values before the region page opened: Cancel restores them.
     saved: Option<([String; 3], [bool; 3])>,
     /// The form can be sent.
@@ -771,6 +776,7 @@ impl Wizard {
             checking: false,
             check_id: 0,
             dry_run,
+            geolocation: !preset.get(LOCATION_VAR).is_some_and(|v| v.eq_ignore_ascii_case("n")),
             saved: None,
             can_apply: false,
             account_error: String::new(),
@@ -828,12 +834,13 @@ impl Wizard {
         self.check_id += 1;
         let id = self.check_id;
         let tx = self.tx.clone();
+        let locate = self.geolocation;
         std::thread::spawn(move || {
             // A cable with a link: wait up to 20 s for the address (DHCP). Else check once:
             // the Wi-Fi page checks again every 5 s, for a cable that comes later.
             let start = std::time::Instant::now();
             let (online, loc) = loop {
-                let r = if wifi::fake_offline() { (false, None) } else { data::detect() };
+                let r = if wifi::fake_offline() { (false, None) } else { data::detect(locate) };
                 if r.0 || quiet || !wifi::wired_link() || start.elapsed().as_secs() >= 20 {
                     break r;
                 }
@@ -1373,7 +1380,7 @@ impl Wizard {
             ("PRESET_DEFAULT_REALNAME", realname_or_username(&f.realname, &f.username)),
             ("PRESET_TIMEZONE", self.tz.value.clone()),
             ("PRESET_LOCALE", self.locale.value.clone()),
-            ("SET_LANG_BASED_ON_LOCATION", "y".into()),
+            (LOCATION_VAR, if self.geolocation { "y".into() } else { "n".into() }),
             ("PRESET_KEYBOARD_LAYOUT", layout.into()),
             ("PRESET_KEYBOARD_VARIANT", variant.into()),
             ("PRESET_USER_SHELL", if self.has_zsh && f.shell == "zsh" { "zsh".into() } else { "bash".into() }),
@@ -1531,6 +1538,18 @@ mod tests {
         let mut w = Wizard::new(&BTreeMap::new(), &BTreeMap::new(), tx, true);
         w.ip = "10.0.2.15".into();
         w
+    }
+
+    #[test]
+    fn location_preset() {
+        for (value, on) in [(None, true), (Some(""), true), (Some("y"), true), (Some("n"), false), (Some("N"), false)] {
+            let preset = value.map(|v| (LOCATION_VAR.to_string(), v.to_string())).into_iter().collect();
+            let (tx, _rx) = std::sync::mpsc::channel();
+            let w = Wizard::new(&preset, &BTreeMap::new(), tx, true);
+            assert_eq!(w.geolocation, on, "{value:?}");
+            // armbian-firstlogin gets the same answer.
+            assert!(w.preset_vars().contains(&(LOCATION_VAR, if on { "y" } else { "n" }.into())));
+        }
     }
 
     #[test]
