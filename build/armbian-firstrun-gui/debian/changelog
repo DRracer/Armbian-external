@@ -1,3 +1,13 @@
+armbian-firstrun-gui (0.1.39) unstable; urgency=medium
+
+  * The graphical setup shows the mouse cursor (Slint 1.19).
+  * SET_LANG_BASED_ON_LOCATION=n: no location lookup. The time zone, locale
+    and keyboard stay the image defaults.
+  * Enter on the account page goes to the next field: username, password,
+    confirmation, finish.
+
+ -- Igor Pecovnik <igor@armbian.com>  Wed, 23 Dec 2026 12:04:05 +0100
+
 armbian-firstrun-gui (0.1.38) unstable; urgency=medium
 
   * Offer another kernel branch when the repository has one and the network
