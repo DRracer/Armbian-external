@@ -5,7 +5,7 @@ Author: Igor Pecovnik <igor@armbian.com>
 
 --- a/calloop_backend/input.rs
 +++ b/calloop_backend/input.rs
-@@ -29,6 +29,23 @@
+@@ -32,6 +32,23 @@
  
  use crate::fullscreenwindowadapter::FullscreenWindowAdapter;
  
@@ -29,8 +29,8 @@ Author: Igor Pecovnik <igor@armbian.com>
  #[cfg(feature = "libseat")]
  struct SeatWrap {
      seat: Rc<RefCell<libseat::Seat>>,
-@@ -203,13 +220,12 @@
-                             window.try_dispatch_event(event).map_err(Self::Error::other)?;
+@@ -290,13 +307,12 @@
+                             window.dispatch_event_with_result(event).map_err(Self::Error::other)?;
                          }
                          input::event::PointerEvent::MotionAbsolute(abs_motion_event) => {
 -                            let mouse_pos = LogicalPosition {
@@ -46,36 +46,36 @@ Author: Igor Pecovnik <igor@armbian.com>
 +                                screen_size.width,
 +                                screen_size.height,
 +                            );
-                             self.mouse_pos.set(Some(mouse_pos));
+                             self.mouse_pos = Some(mouse_pos);
                              let event = WindowEvent::PointerMoved { position: mouse_pos };
-                             window.try_dispatch_event(event).map_err(Self::Error::other)?;
-@@ -241,9 +257,11 @@
-                 input::Event::Touch(touch_event) => {
-                     if let Some(event) = match touch_event {
-                         input::event::TouchEvent::Down(touch_down_event) => {
--                            self.last_touch_pos = LogicalPosition::new(
--                                touch_down_event.x_transformed(screen_size.width as u32) as _,
--                                touch_down_event.y_transformed(screen_size.height as u32) as _,
-+                            self.last_touch_pos = rotated_position(
-+                                touch_down_event.x_transformed(1),
-+                                touch_down_event.y_transformed(1),
-+                                screen_size.width,
-+                                screen_size.height,
-                             );
-                             Some(WindowEvent::PointerPressed {
-                                 position: self.last_touch_pos,
-@@ -255,9 +273,11 @@
-                             button: PointerEventButton::Left,
-                         }),
-                         input::event::TouchEvent::Motion(touch_motion_event) => {
--                            self.last_touch_pos = LogicalPosition::new(
--                                touch_motion_event.x_transformed(screen_size.width as u32) as _,
--                                touch_motion_event.y_transformed(screen_size.height as u32) as _,
-+                            self.last_touch_pos = rotated_position(
-+                                touch_motion_event.x_transformed(1),
-+                                touch_motion_event.y_transformed(1),
-+                                screen_size.width,
-+                                screen_size.height,
-                             );
-                             Some(WindowEvent::PointerMoved { position: self.last_touch_pos })
-                         }
+                             window.dispatch_event_with_result(event).map_err(Self::Error::other)?;
+@@ -358,9 +374,11 @@
+                 }
+                 input::Event::Touch(touch_event) => match touch_event {
+                     input::event::TouchEvent::Down(touch_down_event) => {
+-                        let pos = LogicalPosition::new(
+-                            touch_down_event.x_transformed(screen_size.width as u32) as _,
+-                            touch_down_event.y_transformed(screen_size.height as u32) as _,
++                        let pos = rotated_position(
++                            touch_down_event.x_transformed(1),
++                            touch_down_event.y_transformed(1),
++                            screen_size.width,
++                            screen_size.height,
+                         );
+                         let slot = touch_down_event.slot().unwrap_or(0) as i32;
+                         set_touch_pos(&mut self.last_touch_positions, slot, pos);
+@@ -384,9 +402,11 @@
+                         }));
+                     }
+                     input::event::TouchEvent::Motion(touch_motion_event) => {
+-                        let pos = LogicalPosition::new(
+-                            touch_motion_event.x_transformed(screen_size.width as u32) as _,
+-                            touch_motion_event.y_transformed(screen_size.height as u32) as _,
++                        let pos = rotated_position(
++                            touch_motion_event.x_transformed(1),
++                            touch_motion_event.y_transformed(1),
++                            screen_size.width,
++                            screen_size.height,
+                         );
+                         let slot = touch_motion_event.slot().unwrap_or(0) as i32;
+                         set_touch_pos(&mut self.last_touch_positions, slot, pos);

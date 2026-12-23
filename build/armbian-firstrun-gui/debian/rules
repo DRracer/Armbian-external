@@ -1,10 +1,13 @@
 #!/usr/bin/make -f
 # Source: build/armbian-firstrun-gui/ in armbian/external.
-# Rust 1.85 or newer. Ubuntu noble has it in /usr/lib/rust-1.85/bin (rustc-1.85,
-# cargo-1.85). Build scripts call "rustc": put that directory first in PATH.
+# Rust 1.95 or newer:
+# - forky, sid: rustc of the release;
+# - trixie: rustc-web (installs as rustc and cargo);
+# - noble, resolute: rustc-1.97 in /usr/lib/rust-1.97/bin. Build scripts call
+#   "rustc": put that directory first in PATH.
+export PATH := $(if $(wildcard /usr/lib/rust-1.97/bin),/usr/lib/rust-1.97/bin:)$(PATH)
 export CARGO_HOME = $(CURDIR)/debian/cargo-home
 export CARGO_TARGET_DIR = $(CURDIR)/target
-export PATH := $(if $(wildcard /usr/lib/rust-1.85/bin),/usr/lib/rust-1.85/bin:)$(PATH)
 PKG = debian/armbian-firstrun-gui
 SLINT_BACKEND = target/i-slint-backend-linuxkms
 
@@ -15,15 +18,15 @@ override_dh_auto_configure:
 	# Patch a private copy. Keep the shared Cargo registry unchanged.
 	mkdir -p target
 	curl --fail --location --retry 3 --output $(SLINT_BACKEND).crate \
-		https://static.crates.io/crates/i-slint-backend-linuxkms/i-slint-backend-linuxkms-1.13.1.crate
-	echo 'efe95e5c81a08027a03535d69aa025740275b11fb613abf555441ce074001119  $(SLINT_BACKEND).crate' | sha256sum --check
+		https://static.crates.io/crates/i-slint-backend-linuxkms/i-slint-backend-linuxkms-1.19.1.crate
+	echo '8d422c55c4b1b564d5622edfbb99036a68b558dbfee3f48257cc11c6cd4ba105  $(SLINT_BACKEND).crate' | sha256sum --check
 	rm -rf $(SLINT_BACKEND)
 	mkdir -p $(SLINT_BACKEND)
 	tar -xzf $(SLINT_BACKEND).crate --strip-components=1 -C $(SLINT_BACKEND)
-	patch --batch --forward --fuzz=0 -p1 -d $(SLINT_BACKEND) < debian/slint-linuxkms-row-pitch.patch
 	patch --batch --forward --fuzz=0 -p1 -d $(SLINT_BACKEND) < debian/slint-linuxkms-rotate-input.patch
 
 override_dh_auto_build:
+	rustc --version
 	cargo build --release --locked
 
 override_dh_auto_install:

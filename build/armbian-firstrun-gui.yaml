@@ -3,7 +3,7 @@ method: build
 # Armbian first-run wizard (GPL-3.0): graphical setup on the screen, or a
 # text setup in a terminal, at the first boot. It writes presets for armbian-firstlogin. Local source and
 # packaging in build/armbian-firstrun-gui/. Keyboard presets: armbian/build#11350.
-# Rust 1.85 or newer: not bookworm and jammy. noble uses rustc-1.85.
+# Rust 1.95 or newer: trixie uses rustc-web, noble and resolute use rustc-1.97.
 version: 0.1.38
 releases:
 - trixie

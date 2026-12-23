@@ -32,10 +32,10 @@ GitHub sign-in (optional): a found GitHub account offers "Sign in" (text wizard:
 ## Develop
 
 Run `make -f debian/rules override_dh_auto_configure` before a Cargo build.
-It downloads the LinuxKMS backend, checks its SHA256 and applies the scanout row-pitch fix.
+It downloads the LinuxKMS backend, checks its SHA256 and applies the rotated-input fix.
 The patched source stays under `target/`. Other crate dependencies use Cargo as usual.
 
-`cargo build --features dev` draws in an X11 window. `FRG_FAKE_WIFI=1` shows fake wireless networks. Keep `rust-version` at the oldest Rust of the releases (trixie: 1.85): `resolver = "3"` keeps `Cargo.lock` compatible.
+`cargo build --features dev` draws in an X11 window. `FRG_FAKE_WIFI=1` shows fake wireless networks. Keep `rust-version` at the oldest Rust that Slint and the releases allow (1.95; trixie: `rustc-web` 1.96): `resolver = "3"` keeps `Cargo.lock` compatible.
 
 Code: `src/wizard.rs` (answers, rules, page order, presets; no Slint), `src/main.rs` (the window), `src/tui.rs` (the text wizard), `src/i18n.rs` (translations), `src/data.rs` (lists, location), `src/git.rs` (git account lookup), `src/wifi.rs` (NetworkManager or netplan), `ui/app.slint` (layout).
 

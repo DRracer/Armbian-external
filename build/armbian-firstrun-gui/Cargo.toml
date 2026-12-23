@@ -2,14 +2,14 @@
 name = "armbian-firstrun-gui"
 version = "0.1.38"
 edition = "2021"
-rust-version = "1.85"
-# Pick crate versions that build with rust-version (trixie: 1.85).
+rust-version = "1.95"
+# Pick crate versions that build with rust-version (trixie: rustc-web 1.96).
 resolver = "3"
 license = "GPL-3.0-only"
 description = "Armbian first-run wizard"
 
 [dependencies]
-slint = { version = "~1.13", default-features = false, features = ["std", "compat-1-2", "renderer-software", "software-renderer-systemfonts", "image-default-formats", "backend-linuxkms-noseat"] }
+slint = { version = "~1.19", default-features = false, features = ["std", "compat-1-2", "renderer-software", "software-renderer-systemfonts", "image-default-formats", "backend-linuxkms-noseat"] }
 roxmltree = "0.20"
 serde_json = "1"
 udev = "0.9"
@@ -20,7 +20,7 @@ nix = { version = "0.30", features = ["poll"] }
 drm = "0.14"
 # Profile pictures. Slint uses the same version for its images.
 # The wizard in a terminal (--text).
-ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
 # Columns of the text: wide characters (Chinese, Japanese, Korean) take two.
 unicode-width = "0.2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
@@ -28,7 +28,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 qrcode = { version = "0.14", default-features = false }
 
 [build-dependencies]
-slint-build = "~1.13"
+slint-build = "~1.19"
 
 [patch.crates-io]
 i-slint-backend-linuxkms = { path = "target/i-slint-backend-linuxkms" }

@@ -3,12 +3,13 @@ Section: admin
 Priority: optional
 Maintainer: Armbian <info@armbian.com>
 Build-Depends: debhelper-compat (= 13),
- cargo (>= 1.85) | cargo-1.85,
- rustc (>= 1.85) | rustc-1.85,
+ cargo (>= 1.95) | cargo-web (>= 1.95) | cargo-1.97,
+ rustc (>= 1.95) | rustc-web (>= 1.95) | rustc-1.97,
  ca-certificates,
  curl,
  patch,
  pkgconf,
+ libfontconfig-dev,
  libinput-dev,
  libudev-dev,
  libxkbcommon-dev
