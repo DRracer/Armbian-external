@@ -11,7 +11,7 @@ ICONS = $(PKG)/usr/share/icons/hicolor
 # etc/ drop-ins installed as upstream does. The others wait for a Debian
 # adaptation: see debian/armbian/adapt.list.
 ETC_DIRS = fastfetch intel_lpmd modprobe.d mise NetworkManager pipewire profile.d \
-	sudoers.d sysctl.d systemd sysusers.d tmpfiles.d udev xdg xkb
+	sudoers.d sysctl.d systemd sysusers.d tmpfiles.d udev wireplumber xdg xkb
 
 %:
 	dh $@

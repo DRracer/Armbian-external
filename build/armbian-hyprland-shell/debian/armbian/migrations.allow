@@ -67,3 +67,5 @@
 1795023056.sh  # Install Fantasi, the image maker
 1795093470.sh  # Use theme loops from the external package
 1795191169.sh  # Install Flowtunes, endless music in the genre you pick
+
+# v4.6.2: none. Each new migration needs sudo, /etc, Arch packages or one laptop model.

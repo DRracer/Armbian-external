@@ -13,9 +13,11 @@ A bound key, such as volume, lights the panel without reaching the lock
 surface. Treat that activity as a wake too.
 
 Upstream file: shell/plugins/lock/Service.qml (v4.6.0).
---- a/shell/plugins/lock/Service.qml	2026-12-05 08:31:37.765541638 +0100
-+++ b/shell/plugins/lock/Service.qml	2026-12-05 08:31:37.778014092 +0100
-@@ -260,6 +260,9 @@
+diff --git a/shell/plugins/lock/Service.qml b/shell/plugins/lock/Service.qml
+index 0c08dfc..83c6f2d 100644
+--- a/shell/plugins/lock/Service.qml
++++ b/shell/plugins/lock/Service.qml
+@@ -260,6 +260,9 @@ Item {
    function armBlankTimer(delayMs) {
      var now = Date.now()
      var targetMs = delayMs || idleBlankTimer.idleMs
@@ -25,7 +27,7 @@ Upstream file: shell/plugins/lock/Service.qml (v4.6.0).
      if (idleBlankTimer.running && idleBlankTimer.armedAt > 0) {
        var elapsedMs = now - idleBlankTimer.armedAt
        if (elapsedMs > idleBlankTimer.interval + 2000) targetMs = Math.max(targetMs, idleBlankTimer.resumeMs)
-@@ -271,6 +274,10 @@
+@@ -271,6 +274,10 @@ Item {
    }
  
    function runWake(delayMs) {
@@ -36,7 +38,7 @@ Upstream file: shell/plugins/lock/Service.qml (v4.6.0).
      if (lockRequested && fingerprintPaused && fingerprintResumeTimer.running
          && FingerprintModel.spannedSleep(Date.now() - fingerprintResumeTimer.lastTickMs, fingerprintResumeTimer.interval)) {
        fingerprintResumeTimer.stop()
-@@ -371,6 +378,7 @@
+@@ -371,6 +378,7 @@ Item {
    }
  
    function runBlank() {
@@ -44,7 +46,7 @@ Upstream file: shell/plugins/lock/Service.qml (v4.6.0).
      pauseFingerprint()
      if (!blankProcess.running) blankProcess.running = true
    }
-@@ -858,6 +866,10 @@
+@@ -858,6 +866,10 @@ Item {
      // panel lights (on NVIDIA it waits out a VT switch and a modeset), so the
      // idle run-up blanked the lock just as it appeared.
      readonly property int resumeMs: 15000
@@ -55,20 +57,18 @@ Upstream file: shell/plugins/lock/Service.qml (v4.6.0).
      interval: idleMs
      repeat: false
      property double armedAt: 0
-@@ -886,7 +898,15 @@
-     timeout: idleBlankTimer.idleMs / 1000
-     respectInhibitors: false
+@@ -894,8 +906,12 @@ Item {
      onIsIdleChanged: {
--      if (isIdle && root.lockRequested && !root.authenticatingPassword && !idleBlankTimer.running) root.runBlank()
-+      // A key after a blank lights the panel: give the monitor the wake grace.
-+      if (!isIdle && idleBlankTimer.displayBlanked && root.lockRequested) {
-+        root.runWake()
-+        return
-+      }
-+      if (isIdle && root.lockRequested && !root.authenticatingPassword && !idleBlankTimer.running) {
-+        if (Date.now() < idleBlankTimer.wakeGraceUntil) root.armBlankTimer()
-+        else root.runBlank()
-+      }
+       if (!root.lockRequested) return
+       if (isIdle) {
+-        if (!root.authenticatingPassword && !idleBlankTimer.running) root.runBlank()
+-      } else if (root.fingerprintPaused) {
++        if (!root.authenticatingPassword && !idleBlankTimer.running) {
++          if (Date.now() < idleBlankTimer.wakeGraceUntil) root.armBlankTimer()
++          else root.runBlank()
++        }
++      } else if (root.fingerprintPaused || idleBlankTimer.displayBlanked) {
++        // A key after a blank lights the panel: give the monitor the wake grace.
+         root.runWake()
+       }
      }
-   }
- 

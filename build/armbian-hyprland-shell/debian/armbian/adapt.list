@@ -31,6 +31,8 @@ omarchy-version | done | Version of the armbian-hyprland-shell package (overlay)
 omarchy-update-available | done | Reports a new armbian-hyprland-shell in the apt lists (overlay).
 omarchy-update-system-pkgs | done | apt-get update and upgrade, changed conffiles kept (overlay).
 omarchy-update-keyring, omarchy-update-aur-pkgs | done | No-op: apt keys come from keyring packages; no AUR (overlay).
+omarchy-update-keyring-wkd-sync | done | No-op: omarchy-update pauses archlinux-keyring-wkd-sync.timer, which Debian does not have.
+omarchy-update-firmware, Secure Boot part | done | Runs only when /var/lib/omarchy/boot/state says secure_boot=enabled. Armbian does not write that file, so the Arch package fwupd-efi-omarchy-signed is not installed.
 omarchy-update-time | done | Armbian uses chrony, not systemd-timesyncd. Restart chrony, else timesyncd (overlay).
 etc/NetworkManager/dispatcher.d/90-omarchy-resync-time | done | Restarts systemd-timesyncd only when it runs. Armbian uses chrony: its own dispatcher 20-chrony-onoffline resyncs after a network change.
 omarchy-update-pkg-prune, omarchy-update-orphan-pkgs | done | apt-get autoclean and autoremove, same prompts (overlay).
