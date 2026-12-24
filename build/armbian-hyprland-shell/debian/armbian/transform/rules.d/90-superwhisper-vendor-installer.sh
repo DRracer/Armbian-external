@@ -17,3 +17,4 @@ replace bin/omarchy-remove-dictation-superwhisper 'omarchy-pkg-drop superwhisper
 replace install/user/first-run/superwhisper.sh 'omarchy-pkg-present superwhisper-bin && ' \
 	'omarchy-pkg-present $(awk '"'"'$1 == "superwhisper-bin" && $2 !~ /^source:/ { print $2 }'"'"' /usr/share/armbian-hyprland-shell/deps.map) && ' 1
 replace default/omarchy/omarchy-menu.jsonc 'omarchy-pkg-present superwhisper-bin' 'omarchy-cmd-present superwhisper' 2
+replace migrations/1797249403.sh 'omarchy-pkg-present superwhisper-bin || exit 0' 'omarchy-cmd-present superwhisper || exit 0' 1

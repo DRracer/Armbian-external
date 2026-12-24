@@ -68,4 +68,5 @@
 1795093470.sh  # Use theme loops from the external package
 1795191169.sh  # Install Flowtunes, endless music in the genre you pick
 
-# v4.6.2: none. Each new migration needs sudo, /etc, Arch packages or one laptop model.
+# v4.6.2: user settings only. The others need sudo, /etc, Arch packages or one laptop model.
+1797249403.sh  # Turn off Superwhisper keepMicrophoneReady on laptops (guard: transform 90)
