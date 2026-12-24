@@ -6,7 +6,7 @@ method: build
 # (omacom/omarchy-pkgs, pkgbuilds/omarchy-local-ai).
 upstream:
   url: https://github.com/omacom/omarchy-local-ai
-  ref: v0.26.0
+  ref: v0.27.0
   bump_group: omarchy
 releases:
 - forky
