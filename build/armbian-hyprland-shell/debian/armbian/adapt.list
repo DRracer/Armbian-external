@@ -40,7 +40,7 @@ sbin commands (rfkill, iw, modprobe) | done | Arch merges /usr/sbin into /usr/bi
 pkexec | done | Arch polkit has pkexec. Debian splits it into the pkexec package (deps.map polkit).
 Shell in a VM (virtio GPU) | done | Qt Quick OpenGL loses alpha on virgl: bar and notification layers turn opaque black. uwsm sets QT_QUICK_BACKEND=software on a virtio GPU (overlay usr/share/uwsm/env.d/52-armbian-vm-qt).
 pactl, rfkill, cryptsetup | done | Arch base packages provide them. deps.map maps libpulse, util-linux and cryptsetup to the Debian packages.
-superwhisper-bin (dictation) | done | Proprietary: only the vendor channel may distribute it. Install, first run and removal use the official vendor installer in ~/.local (transform 90-superwhisper-vendor-installer). deps.map recommends its dependencies.
+superwhisper-bin (dictation) | done | Proprietary: only the vendor channel may distribute it. Install, first run and removal use the official vendor installer in ~/.local (transform 90-superwhisper-vendor-installer). deps.map recommends its dependencies. First run installs it only when they are all installed: first run cannot ask for sudo.
 default/bashrc | done | bash owns /etc/skel/.bashrc, and dpkg cannot divert a conffile. User setup and omarchy-reinstall-configs copy it over an unchanged Debian ~/.bashrc (overlay install/user/bashrc.sh, transform 45-bashrc-user-step).
 omarchy-settings.install (passwordless sudo) | done | Same steps in the maintainer scripts and usr/lib/armbian-hyprland-shell/passwordless-transition (overlay).
 /run/lock (sudo-passwordless and Windows VM locks) | done | Arch /run/lock is root 0755, Debian 1777: the lock checks refused it. /run/omarchy from the package tmpfiles (transform 89-protected-lock-dir).

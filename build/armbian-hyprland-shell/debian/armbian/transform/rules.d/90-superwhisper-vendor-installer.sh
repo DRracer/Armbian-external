@@ -11,6 +11,9 @@ replace bin/omarchy-remove-dictation-superwhisper 'omarchy-pkg-drop superwhisper
 ' 'uninstaller="$data_home/superwhisper/app/current/uninstall.sh"
 [[ ! -x $uninstaller ]] || "$uninstaller"
 ' 1
-# Upstream preinstalls the package. Here first run installs it.
-replace install/user/first-run/superwhisper.sh 'omarchy-pkg-present superwhisper-bin && ' '' 1
+# Upstream preinstalls the package. Here first run installs it, but only when
+# the installer's apt dependencies are present: first run cannot ask for sudo.
+# A failed step makes first run repeat at every login.
+replace install/user/first-run/superwhisper.sh 'omarchy-pkg-present superwhisper-bin && ' \
+	'omarchy-pkg-present $(awk '"'"'$1 == "superwhisper-bin" && $2 !~ /^source:/ { print $2 }'"'"' /usr/share/armbian-hyprland-shell/deps.map) && ' 1
 replace default/omarchy/omarchy-menu.jsonc 'omarchy-pkg-present superwhisper-bin' 'omarchy-cmd-present superwhisper' 2

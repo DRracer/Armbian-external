@@ -8,7 +8,7 @@ upstream:
   url: https://github.com/basecamp/omarchy
   ref: v4.6.1
 # Packaging changes without a new upstream tag.
-revision: 1
+revision: 2
 releases:
 - forky
 - sid
