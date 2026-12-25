@@ -958,7 +958,9 @@ fn panel_output() -> Option<(String, Option<&'static str>)> {
     None
 }
 
-/// Sets SLINT_DRM_MODE (index of a smaller mode with the same aspect) or SLINT_SCALE_FACTOR.
+/// Sets SLINT_DRM_MODE (the size of a smaller mode with the same aspect) or SLINT_SCALE_FACTOR.
+/// The size, not the index: sysfs lists modes that the kernel does not give to Slint (the
+/// same size again with another picture aspect), so the indexes differ.
 fn choose_mode() {
     if std::env::var_os("SLINT_DRM_MODE").is_some() || std::env::var_os("SLINT_SCALE_FACTOR").is_some() {
         return;
@@ -974,14 +976,13 @@ fn choose_mode() {
     }
     let smaller = modes
         .iter()
-        .enumerate()
-        .filter(|(_, &(w, h))| (720..=1200).contains(&height((w, h))) && w * ph == h * pw)
-        .max_by_key(|(_, &(w, h))| w * h);
+        .filter(|&&(w, h)| (720..=1200).contains(&height((w, h))) && w * ph == h * pw)
+        .max_by_key(|&&(w, h)| w * h);
     match smaller {
-        Some((i, _)) => {
-            // The mode index belongs to this display: Slint must use the same one.
+        Some((w, h)) => {
+            // The mode belongs to this display: Slint must use the same one.
             std::env::set_var("SLINT_DRM_OUTPUT", output);
-            std::env::set_var("SLINT_DRM_MODE", i.to_string());
+            std::env::set_var("SLINT_DRM_MODE", format!("{w}x{h}"));
         }
         None => {
             let scale = ((picture_height as f32 / 900.0) * 4.0).floor() / 4.0;
