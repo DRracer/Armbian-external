@@ -4,6 +4,7 @@ method: build
 # Patches: all releases: mesa-libclc in place of the libclc of the LLVM packages.
 # llvmpipe-arm-libgcc_s: armhf llvmpipe crash (#322).
 # lima-depth-reload: lima GPU page fault.
+# lima-job-bo-index: lima draw path scans the BO list of the job for every BO.
 # trixie: LLVM 19. trixie, resolute: no venus-protocol-dev, the meson subproject.
 # forky: no llvm-spirv-22 yet. noble, bookworm: LLVM, SPIR-V tools or meson too old.
 packaging:
@@ -27,7 +28,7 @@ build_depends:
 - directx-headers
 - cbindgen
 - mesa-libclc           # patches/mesa-libclc.patch
-revision: 3             # patches/lima-depth-reload.patch
+revision: 4             # patches/lima-depth-reload.patch, lima-job-bo-index.patch
 releases:
 - sid
 - trixie

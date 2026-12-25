@@ -1,0 +1,125 @@
+lima: the draw path scans the BO list of the job for every BO.
+lima_job_add_bo() and lima_job_has_bo() compared each buffer object (BO)
+of each draw with every BO of the job, so the work per frame grows with
+draws times BOs. Client-side vertex arrays put the vertices of each draw
+into new BOs, so such a job can have thousands of BOs.
+Keep an array for each pipe of the job, indexed by the GEM handle, with
+the position of the BO in gem_bos. The kernel gives GEM handles densely
+from 1 for each fd, so the array is small in practice (at most 4772
+entries in the tests). Handles from 65536 up use the linear scan, so that
+one large handle cannot make each job allocate a large array. A hash
+table was slower than the scan for jobs with some hundred BOs.
+Not sent to Mesa yet.
+
+diff --git a/src/gallium/drivers/lima/lima_job.c b/src/gallium/drivers/lima/lima_job.c
+index b10d711..dd896dc 100644
+--- a/src/gallium/drivers/lima/lima_job.c
++++ b/src/gallium/drivers/lima/lima_job.c
+@@ -124,6 +124,7 @@ lima_job_create(struct lima_context *ctx,
+    for (int i = 0; i < 2; i++) {
+       util_dynarray_init(s->gem_bos + i, s);
+       util_dynarray_init(s->bos + i, s);
++      util_dynarray_init(s->bo_index + i, s);
+    }
+ 
+    util_dynarray_init(&s->vs_cmd_array, s);
+@@ -215,13 +216,52 @@ lima_job_get(struct lima_context *ctx)
+    return ctx->job;
+ }
+ 
++/* The kernel gives GEM handles densely from 1 for each fd (idr_alloc in
++ * drm_gem_handle_create), so an array indexed by the handle is small in
++ * practice. Handles from this value up are found with a linear scan, so
++ * that one large handle cannot make each job allocate a large array. */
++#define LIMA_JOB_BO_INDEX_MAX (1 << 16)
++
++static struct drm_lima_gem_submit_bo *
++lima_job_find_bo(struct lima_job *job, int pipe, uint32_t handle)
++{
++   if (handle >= LIMA_JOB_BO_INDEX_MAX) {
++      util_dynarray_foreach(job->gem_bos + pipe, struct drm_lima_gem_submit_bo, gem_bo) {
++         if (gem_bo->handle == handle)
++            return gem_bo;
++      }
++      return NULL;
++   }
++
++   struct util_dynarray *index = job->bo_index + pipe;
++   if (handle >= util_dynarray_num_elements(index, uint32_t))
++      return NULL;
++
++   uint32_t idx = *util_dynarray_element(index, uint32_t, handle);
++   if (!idx)
++      return NULL;
++
++   return util_dynarray_element(job->gem_bos + pipe, struct drm_lima_gem_submit_bo, idx - 1);
++}
++
+ bool lima_job_add_bo(struct lima_job *job, int pipe,
+                      struct lima_bo *bo, uint32_t flags)
+ {
+-   util_dynarray_foreach(job->gem_bos + pipe, struct drm_lima_gem_submit_bo, gem_bo) {
+-      if (bo->handle == gem_bo->handle) {
+-         gem_bo->flags |= flags;
+-         return true;
++   struct drm_lima_gem_submit_bo *gem_bo = lima_job_find_bo(job, pipe, bo->handle);
++   if (gem_bo) {
++      gem_bo->flags |= flags;
++      return true;
++   }
++
++   struct util_dynarray *index = job->bo_index + pipe;
++   if (bo->handle < LIMA_JOB_BO_INDEX_MAX) {
++      unsigned size = util_dynarray_num_elements(index, uint32_t);
++      if (bo->handle >= size) {
++         unsigned grow = bo->handle + 1 - size;
++         uint32_t *added = util_dynarray_grow(index, uint32_t, grow);
++         if (!added)
++            return false;
++         memset(added, 0, grow * sizeof(uint32_t));
+       }
+    }
+ 
+@@ -230,6 +270,10 @@ bool lima_job_add_bo(struct lima_job *job, int pipe,
+    job_bo->handle = bo->handle;
+    job_bo->flags = flags;
+ 
++   if (bo->handle < LIMA_JOB_BO_INDEX_MAX)
++      *util_dynarray_element(index, uint32_t, bo->handle) =
++         util_dynarray_num_elements(job->gem_bos + pipe, struct drm_lima_gem_submit_bo);
++
+    struct lima_bo **jbo = util_dynarray_grow(job->bos + pipe, struct lima_bo *, 1);
+    *jbo = bo;
+ 
+@@ -288,14 +332,9 @@ static bool
+ lima_job_has_bo(struct lima_job *job, struct lima_bo *bo, bool all)
+ {
+    for (int i = 0; i < 2; i++) {
+-      util_dynarray_foreach(job->gem_bos + i, struct drm_lima_gem_submit_bo, gem_bo) {
+-         if (bo->handle == gem_bo->handle) {
+-            if (all || gem_bo->flags & LIMA_SUBMIT_BO_WRITE)
+-               return true;
+-            else
+-               break;
+-         }
+-      }
++      struct drm_lima_gem_submit_bo *gem_bo = lima_job_find_bo(job, i, bo->handle);
++      if (gem_bo && (all || gem_bo->flags & LIMA_SUBMIT_BO_WRITE))
++         return true;
+    }
+ 
+    return false;
+diff --git a/src/gallium/drivers/lima/lima_job.h b/src/gallium/drivers/lima/lima_job.h
+index e25840c..d6d253b 100644
+--- a/src/gallium/drivers/lima/lima_job.h
++++ b/src/gallium/drivers/lima/lima_job.h
+@@ -69,6 +69,9 @@ struct lima_job {
+ 
+    struct util_dynarray gem_bos[2];
+    struct util_dynarray bos[2];
++   /* BO handle -> index + 1 in gem_bos[pipe], 0 = not in the job, for the
++    * handles below LIMA_JOB_BO_INDEX_MAX. */
++   struct util_dynarray bo_index[2];
+ 
+    struct lima_job_key key;
+ 
