@@ -1,2 +1,3 @@
 mesa-libclc.patch
 llvmpipe-arm-libgcc_s.patch
+lima-depth-reload.patch

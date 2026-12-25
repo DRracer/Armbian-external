@@ -1,0 +1,25 @@
+lima: GPU page fault when a depth buffer is reloaded.
+The reload makes the GPU read the depth buffer, but the job does not list
+this buffer. The kernel can unmap the buffer while the GPU reads it. The
+result is a page fault, and the GPU can hang until the next reboot.
+Add the buffer to the job as read.
+
+--- a/src/gallium/drivers/lima/lima_job.c
++++ b/src/gallium/drivers/lima/lima_job.c
+@@ -374,6 +374,7 @@
+ {
+    struct lima_job_fb_info *fb = &job->fb;
+    struct lima_context *ctx = job->ctx;
++   struct lima_resource *res = lima_resource(psurf->texture);
+    struct pipe_box src = {
+       .x = 0,
+       .y = 0,
+@@ -388,6 +389,8 @@
+       .height = fb->height,
+    };
+ 
++   lima_job_add_bo(job, LIMA_PIPE_PP, res->bo, LIMA_SUBMIT_BO_READ);
++
+    if (ctx->framebuffer.base.samples > 1) {
+       for (int i = 0; i < LIMA_MAX_SAMPLES; i++) {
+          lima_pack_blit_cmd(job, &job->plbu_cmd_head,
