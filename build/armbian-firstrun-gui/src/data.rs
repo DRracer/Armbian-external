@@ -195,15 +195,37 @@ pub fn detect(locate: bool) -> (bool, Option<Location>) {
     (true, loc)
 }
 
+/// The default language of a region in Unicode CLDR 49 (likelySubtags, "und-PE": es).
+/// Only the regions with several locales that no other rule of locale_for decides.
+const CLDR_LANGUAGE: &[(&str, &str)] = &[
+    ("BE", "nl"),
+    ("CN", "zh"),
+    ("ER", "ti"),
+    ("ET", "am"),
+    ("IR", "fa"),
+    ("KE", "sw"),
+    ("LU", "fr"),
+    ("MM", "my"),
+    ("NP", "ne"),
+    ("PE", "es"),
+    ("PK", "ur"),
+    ("SN", "wo"),
+    ("TW", "zh"),
+    ("UA", "uk"),
+];
+
 /// Best locale for a country: the language that has the country code as its name
-/// (de_DE, sl_SI), else the first locale of the country, else English.
+/// (de_DE, sl_SI), else English, else the CLDR default, else the first locale.
 pub fn locale_for(list: &[Item], cc: &str) -> Option<String> {
     let of_country: Vec<&Item> = list.iter().filter(|i| i.countries.iter().any(|c| c == cc)).collect();
     let lang = cc.to_lowercase();
+    // Some names have no charset: ne_NP.
+    let cldr = CLDR_LANGUAGE.iter().find(|(c, _)| *c == cc).map(|(_, l)| format!("{l}_{cc}"));
     of_country
         .iter()
         .find(|i| i.value.starts_with(&format!("{lang}_{cc}.")))
         .or_else(|| of_country.iter().find(|i| i.value.starts_with("en_")))
+        .or_else(|| of_country.iter().find(|i| i.value.split('.').next() == cldr.as_deref()))
         .or_else(|| of_country.first())
         .map(|i| i.value.clone())
 }
@@ -256,5 +278,34 @@ mod tests {
         }
         let fallback = r#"{"timezone":"/etc/passwd","country_code":"SI"}"#;
         assert!(parse_location(fallback, "/timezone", "/country_code").is_none());
+    }
+
+    #[test]
+    fn locale_of_a_country() {
+        // As locales() makes the list: sorted by name.
+        let list: Vec<Item> = [
+            "agr_PE", "bho_NP", "bo_CN", "da_DK.UTF-8", "de_CH.UTF-8", "de_DE.UTF-8", "dsb_DE", "en_DK.UTF-8",
+            "es_PE.UTF-8", "fr_CH.UTF-8", "ne_NP", "sl_SI.UTF-8", "zh_CN.UTF-8",
+        ]
+        .iter()
+        .map(|n| Item {
+            value: n.to_string(),
+            label: n.to_string(),
+            countries: vec![n.split(['_', '.', '@']).nth(1).unwrap().to_string()],
+        })
+        .collect();
+        for (cc, want) in [
+            ("PE", Some("es_PE.UTF-8")),
+            ("NP", Some("ne_NP")),
+            ("CN", Some("zh_CN.UTF-8")),
+            // Not changed by the CLDR defaults.
+            ("DE", Some("de_DE.UTF-8")),
+            ("DK", Some("en_DK.UTF-8")),
+            ("CH", Some("de_CH.UTF-8")),
+            ("SI", Some("sl_SI.UTF-8")),
+            ("XX", None),
+        ] {
+            assert_eq!(locale_for(&list, cc).as_deref(), want, "{cc}");
+        }
     }
 }
