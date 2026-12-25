@@ -6,7 +6,7 @@ method: build
 # Local packaging in build/whisrs/debian/. Rust 1.88 or newer: see debian/rules.
 upstream:
   url: https://github.com/y0sif/whisrs
-  ref: v0.3.0
+  ref: v0.3.1
 releases: all
 architectures:
 - amd64
