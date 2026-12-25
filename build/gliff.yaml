@@ -5,7 +5,7 @@ method: build
 # PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/gliff).
 upstream:
   url: https://github.com/omacom/gliff
-  ref: v0.5.1
+  ref: v0.5.2
   bump_group: omarchy
 releases:
 - forky
