@@ -6,7 +6,7 @@ method: build
 # Local packaging in build/omarchy-hyprland-titlebars/debian/.
 upstream:
   url: https://github.com/omacom/omarchy-hyprland-titlebars
-  ref: v0.7.5
+  ref: v0.7.6
   bump_group: omarchy
 revision: 1
 releases:

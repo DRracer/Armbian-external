@@ -6,7 +6,7 @@ method: build
 # (omacom/omarchy-pkgs, pkgbuilds/fantasi).
 upstream:
   url: https://github.com/omacom/fantasi
-  ref: v0.3.4
+  ref: v0.4.1
   bump_group: omarchy
 releases:
 - forky
