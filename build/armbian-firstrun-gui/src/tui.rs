@@ -902,12 +902,27 @@ fn setfont(args: &[&str]) -> bool {
     Command::new("setfont").args(args).stdin(Stdio::inherit()).stdout(Stdio::null()).stderr(Stdio::null()).status().is_ok_and(|s| s.success())
 }
 
+/// The pixels of the Linux console. With more than one screen the framebuffer is as large
+/// as the largest one ("virtual_size"), but the console uses only what all of them show:
+/// 800x1080 with an 800x1280 panel, a 1920x1080 and a 2560x1440 monitor.
+fn console_size() -> Option<(u32, u32)> {
+    let read = |name: &str| std::fs::read_to_string(format!("/sys/class/graphics/fb0/{name}")).unwrap_or_default();
+    let (w, h) = read("virtual_size").trim().split_once(',').and_then(|(w, h)| Some((w.parse::<u32>().ok()?, h.parse::<u32>().ok()?)))?;
+    Some(shown_mode(&read("modes")).map_or((w, h), |(sw, sh)| (w.min(sw), h.min(sh))))
+}
+
+/// The first line of the "modes" of a framebuffer: "U:800x1080p-0" is 800x1080.
+fn shown_mode(modes: &str) -> Option<(u32, u32)> {
+    let (w, rest) = modes.lines().next()?.split_once(':')?.1.split_once('x')?;
+    let h = rest.split(|c: char| !c.is_ascii_digit()).next()?;
+    Some((w.parse().ok()?, h.parse().ok()?)).filter(|&(w, h)| w > 0 && h > 0)
+}
+
 /// A Linux console on a large screen: a larger font, for about 110 to 130 columns.
 /// Fonts of console-setup (Terminus). Returns the font without its character set, for
 /// example "TerminusBold24x12". None: no larger font for this screen.
 fn bigger_font() -> Option<&'static str> {
-    let size = std::fs::read_to_string("/sys/class/graphics/fb0/virtual_size").unwrap_or_default();
-    let Some((w, h)) = size.trim().split_once(',').and_then(|(w, h)| Some((w.parse::<u32>().ok()?, h.parse::<u32>().ok()?))) else { return None };
+    let (w, h) = console_size()?;
     const FONTS: [(u32, u32, &str); 5] =
         [(16, 32, "TerminusBold32x16"), (14, 28, "TerminusBold28x14"), (12, 24, "TerminusBold24x12"), (11, 22, "TerminusBold22x11"), (10, 20, "TerminusBold20x10")];
     let Some(&(_, _, name)) = FONTS.iter().find(|(fw, fh, _)| w / fw >= 110 && h / fh >= 30) else { return None };
@@ -1087,10 +1102,7 @@ impl App {
                 setfont(&[&file]);
                 // "TerminusBold24x12": 12 pixels wide.
                 let fw: u16 = font.rsplit('x').next().and_then(|n| n.parse().ok()).unwrap_or(8);
-                let w: u16 = std::fs::read_to_string("/sys/class/graphics/fb0/virtual_size")
-                    .ok()
-                    .and_then(|s| s.trim().split(',').next().and_then(|w| w.parse().ok()))
-                    .unwrap_or(0);
+                let w = console_size().and_then(|(w, _)| u16::try_from(w).ok()).unwrap_or(0);
                 self.font_file = Some((file, w / fw.max(1)));
             }
         }
@@ -3044,6 +3056,16 @@ fn off_key(recovery: bool, missing: bool) -> Option<KeyCode> {
 #[cfg(test)]
 mod session_tests {
     use super::*;
+
+    #[test]
+    fn the_console_has_the_size_that_all_screens_show() {
+        assert_eq!(shown_mode("U:800x1080p-0\n"), Some((800, 1080)));
+        assert_eq!(shown_mode("D:1920x1080p-60\nV:1280x720p-60\n"), Some((1920, 1080)));
+        // No mode: the size of the framebuffer.
+        for none in ["", "\n", "U:0x0p-0\n", "1920x1080\n", "U:x\n"] {
+            assert_eq!(shown_mode(none), None, "{none:?}");
+        }
+    }
 
     #[test]
     fn power_off_needs_the_recovery_key_written_down() {
