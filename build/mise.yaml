@@ -6,7 +6,7 @@ method: build
 # packaging in build/mise/debian/.
 upstream:
   url: https://github.com/jdx/mise
-  ref: vfox-v2026.12.21
+  ref: vfox-v2026.12.22
 releases:
 - forky
 architectures:
