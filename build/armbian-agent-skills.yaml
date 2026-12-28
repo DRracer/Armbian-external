@@ -2,7 +2,7 @@ name: armbian-agent-skills
 method: build
 # Armbian skills for AI agents (Claude Code, OpenCode). Local source and
 # packaging in build/armbian-agent-skills/.
-version: 1.0.0
+version: 1.0.1
 releases: all
 architectures:
 - amd64
