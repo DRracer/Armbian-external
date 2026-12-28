@@ -1,0 +1,20 @@
+Install: no apt text progress in the dpkg child.
+When the child downloads packages, apt redraws its progress line with "\r".
+The parent prints each redraw as a new line and floods the output.
+The parent draws its own progress, so the child stays quiet.
+
+diff --git a/src/dpkg.rs b/src/dpkg.rs
+index 5b28275..4197e33 100644
+--- a/src/dpkg.rs
++++ b/src/dpkg.rs
+@@ -137,7 +137,9 @@ pub fn run_install(cache: Cache, config: &Config) -> Result<()> {
+ 				if let Some(input) = input {
+ 					dup2_stdin(input)?;
+ 				}
+-				let mut progress = AcquireProgress::apt();
++				// The parent draws the progress. apt text progress redraws
++				// with "\r" and floods the parent output.
++				let mut progress = AcquireProgress::quiet();
+ 
+ 				let mut inst_progress = InstallProgress::fd(writefd.as_raw_fd());
+ 

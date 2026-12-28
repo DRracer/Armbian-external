@@ -1,2 +1,3 @@
 linux-console-scroll.patch
 restore-downloader-user-agent.patch
+quiet-commit-download.patch
