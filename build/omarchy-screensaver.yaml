@@ -6,7 +6,7 @@ method: build
 # pkgbuilds/omarchy-screensaver).
 upstream:
   url: https://github.com/omacom/omarchy-screensaver
-  ref: v1.3.1
+  ref: v1.4.0
   bump_group: omarchy
 releases:
 - forky
