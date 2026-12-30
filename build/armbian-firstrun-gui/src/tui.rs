@@ -370,6 +370,8 @@ enum Inst {
 enum CloneMsg {
     Progress(f32),
     End(Result<u64, String>),
+    /// clone::retry() has the new drive list.
+    Scanned,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -1338,6 +1340,11 @@ impl App {
             match m {
                 CloneMsg::Progress(p) => self.progress = p,
                 CloneMsg::End(r) => end = Some(r),
+                CloneMsg::Scanned => {
+                    self.inst_rx = None;
+                    self.install_start();
+                    return;
+                }
             }
         }
         match end {
@@ -1570,9 +1577,17 @@ impl App {
                 }
                 // No recovery key: install again.
                 KeyCode::Enter if self.recovery_missing => {
-                    clone::retry();
                     self.recovery_missing = false;
-                    self.install_start();
+                    self.crypt_key = false;
+                    // The scan takes time: "preparing the install" until the new list.
+                    self.inst = Inst::Copying;
+                    self.progress = -1.0;
+                    let (tx, rx) = channel();
+                    self.inst_rx = Some(rx);
+                    std::thread::spawn(move || {
+                        clone::retry();
+                        let _ = tx.send(CloneMsg::Scanned);
+                    });
                 }
                 KeyCode::Enter if off_key(self.recovery.is_some(), self.recovery_missing) == Some(KeyCode::Enter) => {
                     let _ = clone::poweroff();
@@ -2032,10 +2047,6 @@ impl App {
             self.w.write_keys();
         }
         let mut vars = self.w.preset_vars();
-        // A copy to another drive needs the small system: the wizard resizes later.
-        if !self.w.dry_run && !clone::copies().is_empty() {
-            vars.push((clone::DEFER_VAR, "1".into()));
-        }
         self.goto(Screen::Apply);
         self.log.clear();
         if self.w.dry_run {
@@ -2062,11 +2073,6 @@ impl App {
             self.goto(Screen::Done);
             return;
         }
-        if let Err(e) = wizard::write_preset(&self.preset_path, &vars) {
-            self.log.push(fill(&tr("Cannot write {}: {}"), &[&self.preset_path, &e.to_string()]));
-            self.apply = Apply::Failed;
-            return;
-        }
         self.apply = Apply::Running;
         self.progress = 0.05;
         // Another console must not take over now.
@@ -2078,6 +2084,16 @@ impl App {
         let firstlogin = self.firstlogin.clone();
         let (preset, user, push) = (self.preset_path.clone(), self.w.form.username.clone(), self.w.form.gh_push);
         std::thread::spawn(move || {
+            // A copy to another drive needs the small system: the wizard resizes later. The
+            // drive scan can still run: wait here, not on the thread that draws.
+            clone::wait_targets();
+            if !clone::copies().is_empty() {
+                vars.push((clone::DEFER_VAR, "1".into()));
+            }
+            if let Err(e) = wizard::write_preset(&preset, &vars) {
+                let _ = tx.send(ApplyMsg::End(Err(fill(&tr("Cannot write {}: {}"), &[&preset, &e.to_string()]))));
+                return;
+            }
             // GitHub first: the SSH key of the device goes to the account, the files go to
             // PRESET_GIT_HOME for armbian-firstlogin. A failure does not stop the setup.
             if let Some(g) = signed {

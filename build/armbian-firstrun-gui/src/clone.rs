@@ -535,20 +535,53 @@ fn install_size(du: &str) -> Option<u64> {
     (used > 0).then(|| used + used / 4 + 2_000_000_000)
 }
 
-/// The drive list. retry() scans again: an install changes the drives.
-static TARGETS: Mutex<Option<&'static [Target]>> = Mutex::new(None);
+/// The drive list. The scan can take minutes on a slow or busy board, so it has its own
+/// lock: get() never waits for it.
+struct Drives {
+    scan: Mutex<()>,
+    list: Mutex<Option<&'static [Target]>>,
+}
+
+impl Drives {
+    const fn new() -> Self {
+        Drives { scan: Mutex::new(()), list: Mutex::new(None) }
+    }
+
+    fn get(&self) -> Option<&'static [Target]> {
+        *self.list.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    fn set(&self, list: Vec<Target>) -> &'static [Target] {
+        let list: &'static [Target] = Vec::leak(list);
+        *self.list.lock().unwrap_or_else(|e| e.into_inner()) = Some(list);
+        list
+    }
+
+    /// The list. The first caller scans, the others wait for its answer.
+    fn wait(&self, scan: impl FnOnce() -> Vec<Target>) -> &'static [Target] {
+        let _one = self.scan.lock().unwrap_or_else(|e| e.into_inner());
+        self.get().unwrap_or_else(|| self.set(scan()))
+    }
+}
+
+/// retry() scans again: an install changes the drives.
+static TARGETS: Drives = Drives::new();
 
 /// Find the drives in the background, at the start: the answer is ready at the end.
 pub fn probe() {
-    std::thread::spawn(|| {
-        targets();
-    });
+    std::thread::spawn(wait_targets);
 }
 
-/// The drives that the wizard offers. Empty: no copy, the wizard ends as before.
+/// targets(), after the scan. It can wait for minutes: never on the thread that draws. The
+/// setup calls it first, so targets() has the answer after the setup.
+pub fn wait_targets() -> &'static [Target] {
+    TARGETS.wait(scan)
+}
+
+/// The drives that the wizard offers. Empty: no copy, the wizard ends as before. Also empty
+/// before the end of the scan: it never waits.
 pub fn targets() -> &'static [Target] {
-    let mut t = TARGETS.lock().unwrap_or_else(|e| e.into_inner());
-    *t.get_or_insert_with(|| Vec::leak(scan()))
+    TARGETS.get().unwrap_or(&[])
 }
 
 /// The copies only, for the text wizard: it has no page for an install next to Windows.
@@ -777,11 +810,11 @@ fn start(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), S
 }
 
 /// Install again after an install without its recovery key: the drive scan needs the flag
-/// that the install removed. The list shows the drives as they are now.
+/// that the install removed. The list shows the drives as they are now. It scans: not on the
+/// thread that draws.
 pub fn retry() {
     let _ = std::fs::File::create(DEFER_FLAG);
-    let list = Vec::leak(scan());
-    *TARGETS.lock().unwrap_or_else(|e| e.into_inner()) = Some(list);
+    TARGETS.set(scan());
 }
 
 /// Keep running from this media: the deferred resize runs now. A live ISO has no resize.
@@ -836,6 +869,35 @@ mod tests {
         let r = limited(Command::new("sh").args(["-c", "printf 42; exec 1>&-; sleep 30"]), Duration::from_millis(500));
         assert_eq!(r, Err(TimedOut));
         assert!(start.elapsed() < Duration::from_secs(5));
+    }
+
+    #[test]
+    fn a_slow_scan_blocks_only_wait() {
+        static DRIVES: Drives = Drives::new();
+        let drive = || vec![Target { dev: "/dev/sda".into(), label: String::new(), model: String::new(), kind: Kind::Copy, adv: None, spi: false }];
+        let (started, scanning) = mpsc::channel();
+        let (finish, end) = mpsc::channel::<()>();
+        let scan = std::thread::spawn(move || {
+            DRIVES.wait(move || {
+                started.send(()).unwrap();
+                end.recv().unwrap();
+                drive()
+            })
+        });
+        scanning.recv().unwrap();
+        // The scan runs: get() answers at once. In a thread: a wait would hang the test.
+        let (tx, rx) = mpsc::channel();
+        std::thread::spawn(move || tx.send(DRIVES.get().is_none()));
+        assert_eq!(rx.recv_timeout(Duration::from_secs(5)), Ok(true));
+        // A second wait() gets the answer of the first scan.
+        let second = std::thread::spawn(|| DRIVES.wait(|| panic!("a second scan")));
+        finish.send(()).unwrap();
+        assert_eq!(scan.join().unwrap().len(), 1);
+        assert_eq!(second.join().unwrap().len(), 1);
+        assert_eq!(DRIVES.get().unwrap()[0].dev, "/dev/sda");
+        // retry(): the new list replaces the old one.
+        DRIVES.set(vec![]);
+        assert!(DRIVES.wait(drive).is_empty());
     }
 
     #[test]

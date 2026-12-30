@@ -309,21 +309,35 @@ fn push(ui: &AppWindow, st: &State) {
     ui.set_can_apply(w.can_apply);
 }
 
-/// Run armbian-firstlogin. Its last lines go to the log on the page.
-/// `github`: the signed-in account, the username, the preset file and its variables. The
-/// SSH key of the device goes to the account first. A failure there does not stop the setup.
-fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::SignedIn, String, String, Vec<(&'static str, String)>, bool)>, kernel: Option<String>) {
+/// Write the preset file with `vars`, then run armbian-firstlogin. Its last lines go to the
+/// log on the page. `github`: the signed-in account, the username and push. The SSH key of
+/// the device goes to the account first. A failure there does not stop the setup.
+fn run_firstlogin(ui: &AppWindow, firstlogin: &str, preset: &str, mut vars: Vec<(&'static str, String)>, github: Option<(github::SignedIn, String, bool)>, kernel: Option<String>) {
     let weak = ui.as_weak();
-    let firstlogin = firstlogin.to_string();
+    let (firstlogin, preset) = (firstlogin.to_string(), preset.to_string());
     std::thread::spawn(move || {
         let start = std::time::Instant::now();
         let _ = weak.upgrade_in_event_loop(move |ui| ui.set_progress(0.05));
+        // A copy to another drive needs the small system: the wizard resizes later. The
+        // drive scan can still run: wait here, not on the thread that draws.
+        if !clone::wait_targets().is_empty() {
+            vars.push((clone::DEFER_VAR, "1".into()));
+        }
+        if let Err(e) = wizard::write_preset(&preset, &vars) {
+            let text = fill(&tr("Cannot write {}: {}"), &[&preset, &e.to_string()]);
+            let _ = weak.upgrade_in_event_loop(move |ui| {
+                ui.set_log(text.into());
+                ui.set_busy(false);
+                ui.set_failed(true);
+            });
+            return;
+        }
         let mut lines: Vec<String> = Vec::new();
         // A skipped GitHub setup: the account setup goes on, the page shows why at the end.
         let mut skipped = None;
         // A note on the GitHub setup that went on: the push key is not on the security key.
         let mut note: Option<String> = None;
-        if let Some((g, user, preset, mut vars, gh_push)) = github {
+        if let Some((g, user, gh_push)) = github {
             let w = weak.clone();
             let touch = move |on: bool| {
                 let text = if on { tr("Touch the security key: it makes the GitHub push key.") } else { String::new() };
@@ -1525,10 +1539,6 @@ fn main() {
                 s.w.write_keys();
             }
             let mut vars = s.w.preset_vars();
-            // A copy to another drive needs the small system: the wizard resizes later.
-            if !dry_run && !clone::targets().is_empty() {
-                vars.push((clone::DEFER_VAR, "1".into()));
-            }
             ui.set_page(PAGE_APPLY);
             if dry_run {
                 let out = wizard::DRY_RUN_OUT;
@@ -1542,13 +1552,10 @@ fn main() {
                     Err(e) => ui.set_log(fill(&tr("Cannot write {}: {}"), &[out, &e.to_string()]).into()),
                 }
                 ui.set_finished(true);
-            } else if let Err(e) = wizard::write_preset(&preset_path, &vars) {
-                ui.set_log(fill(&tr("Cannot write {}: {}"), &[&preset_path, &e.to_string()]).into());
-                ui.set_failed(true);
             } else {
                 ui.set_busy(true);
-                let github = signed.map(|g| (g, s.w.form.username.clone(), preset_path.clone(), vars, s.w.form.gh_push));
-                run_firstlogin(&ui, &firstlogin, github, s.w.kernel_choice());
+                let github = signed.map(|g| (g, s.w.form.username.clone(), s.w.form.gh_push));
+                run_firstlogin(&ui, &firstlogin, &preset_path, vars, github, s.w.kernel_choice());
             }
         });
     }
@@ -1612,17 +1619,26 @@ fn main() {
         let weak = ui.as_weak();
         ui.on_install_back(move || {
             let ui = weak.unwrap();
-            // An install without its recovery key: install again.
-            if ui.get_install_state() == 3 {
-                clone::retry();
-                ui.set_install_recovery_missing(false);
-                ui.set_install_recovery("".into());
-                show_install(&ui);
-            }
             ui.set_install_sure(false);
             ui.set_install_spi_sure(false);
             ui.set_install_pass("".into());
             ui.set_install_pass2("".into());
+            // An install without its recovery key: install again. The scan takes time:
+            // "Preparing the install" until the new list.
+            if ui.get_install_state() == 3 {
+                ui.set_progress(-1.0);
+                ui.set_install_state(2);
+                let weak = ui.as_weak();
+                std::thread::spawn(move || {
+                    clone::retry();
+                    let _ = weak.upgrade_in_event_loop(|ui| {
+                        ui.set_install_recovery_missing(false);
+                        ui.set_install_recovery("".into());
+                        show_install(&ui);
+                    });
+                });
+                return;
+            }
             ui.set_install_state(0);
         });
     }

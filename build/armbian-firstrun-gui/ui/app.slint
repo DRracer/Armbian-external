@@ -3374,8 +3374,8 @@ export component AppWindow inherits Window {
                                 : root.install-state == 1 && root.install-fs-copy != "" ? @tr("Copies this system as it is. Advanced: a new install.")
                                 : root.install-state == 1 ? @tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
                                 : root.install-state == 2 && root.install-touch != "" ? root.install-touch
-                                : root.install-state == 2 && root.progress < 0 && root.install-key-on ? @tr("Touch the security key when it blinks. Do not power off.")
-                                : root.install-state == 2 && root.progress < 0 && root.install-dual && root.install-shrink ? @tr("Making Windows smaller. This can take some minutes. Do not power off.")
+                                : root.install-state == 2 && root.progress < 0 && root.install-key-on && !root.install-recovery-missing ? @tr("Touch the security key when it blinks. Do not power off.")
+                                : root.install-state == 2 && root.progress < 0 && root.install-dual && root.install-shrink && !root.install-recovery-missing ? @tr("Making Windows smaller. This can take some minutes. Do not power off.")
                                 : root.install-state == 2 && root.progress < 0 ? @tr("Checking the drives and saving open files. Do not power off.")
                                 : root.install-state == 2 ? @tr("Do not power off.")
                                 : root.install-dual ? @tr("The install took {} s. Power off, remove the install media, then start the computer again. In the boot menu, choose Armbian or Windows.", root.install-seconds)
