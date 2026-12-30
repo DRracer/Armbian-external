@@ -1,0 +1,200 @@
+Description: glamor: bound the GPU jobs in flight on the A20
+ glamor never swaps, so nothing limits how many jobs the X server queues. On
+ an A20 with Mesa 25.0.7 lima, an xterm scrolling line by line queued ~100
+ jobs/s against 45/s done; once, the pinned buffers of the queued jobs
+ filled lowmem until the OOM killer took the session down. After each
+ block-handler flush keep an EGL fence and wait for the oldest of 4. With
+ Mesa 27: peak 180 queued jobs without, 2 with the throttle, the GPU still
+ busy. Cost: one fence per flush (about 0.5 s of X CPU per 25 s of window
+ moving).
+ .
+ A workaround on the X side; the limit may belong in Mesa lima. On by
+ default only where the sun4i-mp driver is bound (A20), where it was
+ measured; other lima boards keep the stock behaviour unless
+ Option "GlamorThrottle" "N" or GLAMOR_THROTTLE=N asks for it (0 = off).
+ It stays on with G2DAccel off. A fence wait that times out (2 s) or fails
+ turns the throttle off until the server restarts (logged).
+Author: D.R.racer <drracer@seznam.cz>
+Forwarded: not-yet
+Last-Update: 2026-12-30
+Index: xorg-server/glamor/glamor.c
+===================================================================
+--- xorg-server.orig/glamor/glamor.c
++++ xorg-server/glamor/glamor.c
+@@ -274,6 +274,8 @@ glamor_block_handler(ScreenPtr screen)
+ 
+     glamor_make_current(glamor_priv);
+     glFlush();
++    if (glamor_priv->flush_throttle)
++        glamor_priv->flush_throttle(screen);
+ }
+ 
+ static void
+@@ -283,6 +285,8 @@ _glamor_block_handler(ScreenPtr screen,
+ 
+     glamor_make_current(glamor_priv);
+     glFlush();
++    if (glamor_priv->flush_throttle)
++        glamor_priv->flush_throttle(screen);
+ 
+     screen->BlockHandler = glamor_priv->saved_procs.block_handler;
+     screen->BlockHandler(screen, timeout);
+Index: xorg-server/glamor/glamor_egl.c
+===================================================================
+--- xorg-server.orig/glamor/glamor_egl.c
++++ xorg-server/glamor/glamor_egl.c
+@@ -771,6 +771,122 @@ glamor_egl_exchange_buffers(PixmapPtr fr
+     glamor_set_pixmap_type(back, GLAMOR_TEXTURE_DRM);
+ }
+ 
++/*
++ * Back-pressure for the GPU queue. glamor never swaps buffers, so nothing
++ * limits how many jobs it queues: on lima (Mali-400), an xterm scrolling every
++ * line made the X server queue ~100 jobs/s while the GPU finished 45/s, and the
++ * pinned buffers of the queued jobs filled lowmem until the OOM killer took the
++ * session down. So after each block-handler flush, keep a fence, and with
++ * the throttle depth (default 4 on the A20, 0 = off) fences pending,
++ * wait for the oldest before the server reads more requests. If a wait times out or fails (a hung
++ * GPU, a driver whose fences never signal), the throttle turns itself off
++ * rather than stall every main-loop iteration.
++ */
++#define GLAMOR_THROTTLE_DEFAULT 4
++#define GLAMOR_THROTTLE_MAX     64
++#define GLAMOR_THROTTLE_TIMEOUT 2000000000ull   /* ns; a GPU reset signals anyway */
++
++struct glamor_egl_throttle {
++    EGLDisplay display;
++    int depth, head, count;
++    EGLSyncKHR fence[];
++};
++
++static void glamor_egl_throttle_fini(ScreenPtr screen);
++
++static void
++glamor_egl_flush_throttle(ScreenPtr screen)
++{
++    glamor_screen_private *glamor_priv = glamor_get_screen_private(screen);
++    struct glamor_egl_throttle *t = glamor_priv->throttle;
++    EGLSyncKHR fence;
++
++    if (t->count == t->depth) {     /* the oldest is at head */
++        EGLint ret = eglClientWaitSyncKHR(t->display, t->fence[t->head],
++                                          EGL_SYNC_FLUSH_COMMANDS_BIT_KHR,
++                                          GLAMOR_THROTTLE_TIMEOUT);
++
++        eglDestroySyncKHR(t->display, t->fence[t->head]);
++        t->count--;
++        if (ret != EGL_CONDITION_SATISFIED_KHR) {
++            xf86DrvMsg(xf86ScreenToScrn(screen)->scrnIndex, X_WARNING,
++                       "glamor: GPU queue throttle: fence wait %s, throttle off\n",
++                       ret == EGL_TIMEOUT_EXPIRED_KHR ? "timed out" : "failed");
++            glamor_egl_throttle_fini(screen);
++            return;
++        }
++    }
++    fence = eglCreateSyncKHR(t->display, EGL_SYNC_FENCE_KHR, NULL);
++    if (fence == EGL_NO_SYNC_KHR) {
++        xf86DrvMsg(xf86ScreenToScrn(screen)->scrnIndex, X_WARNING,
++                   "glamor: GPU queue throttle: no fence, throttle off\n");
++        glamor_egl_throttle_fini(screen);
++        return;
++    }
++    t->fence[t->head] = fence;
++    t->head = (t->head + 1) % t->depth;
++    t->count++;
++}
++
++static void
++glamor_egl_throttle_init(ScreenPtr screen, EGLDisplay dpy)
++{
++    glamor_screen_private *glamor_priv = glamor_get_screen_private(screen);
++    ScrnInfoPtr scrn = xf86ScreenToScrn(screen);
++    const char *env = getenv("GLAMOR_THROTTLE");
++    struct glamor_egl_throttle *t;
++    int depth;
++
++    /*
++     * On by default only on the Allwinner A20 (where the sun4i-mp 2D
++     * engine driver is bound), where it was measured; elsewhere only when
++     * asked for. Option "GlamorThrottle" or GLAMOR_THROTTLE: depth,
++     * 0 = off.
++     */
++    depth = xf86SetIntOption(scrn->options, "GlamorThrottle",
++                             glamor_g2d_device_present() ?
++                             GLAMOR_THROTTLE_DEFAULT : 0);
++    if (env)
++        depth = atoi(env);
++    if (depth <= 0 ||
++        !epoxy_has_egl_extension(dpy, "EGL_KHR_fence_sync")) {
++        if (depth > 0)
++            xf86DrvMsg(scrn->scrnIndex, X_INFO,
++                       "glamor: GPU queue throttle off (no EGL_KHR_fence_sync)\n");
++        return;
++    }
++    if (depth > GLAMOR_THROTTLE_MAX)
++        depth = GLAMOR_THROTTLE_MAX;
++    t = calloc(1, sizeof(*t) + depth * sizeof(t->fence[0]));
++    if (!t)
++        return;
++    t->display = dpy;
++    t->depth = depth;
++    glamor_priv->throttle = t;
++    glamor_priv->flush_throttle = glamor_egl_flush_throttle;
++    xf86DrvMsg(scrn->scrnIndex, X_INFO,
++               "glamor: GPU queue throttle, %d flushes in flight\n", depth);
++}
++
++static void
++glamor_egl_throttle_fini(ScreenPtr screen)
++{
++    glamor_screen_private *glamor_priv = glamor_get_screen_private(screen);
++    struct glamor_egl_throttle *t = glamor_priv->throttle;
++
++    if (!t)
++        return;
++    while (t->count) {
++        int i = (t->head + t->depth - t->count) % t->depth;
++
++        eglDestroySyncKHR(t->display, t->fence[i]);
++        t->count--;
++    }
++    glamor_priv->flush_throttle = NULL;
++    glamor_priv->throttle = NULL;
++    free(t);
++}
++
+ static Bool
+ glamor_egl_close_screen(ScreenPtr screen)
+ {
+@@ -785,6 +901,7 @@ glamor_egl_close_screen(ScreenPtr screen
+     pixmap_priv = glamor_get_pixmap_private(screen_pixmap);
+ 
+     glamor_g2d_close_screen(screen);
++    glamor_egl_throttle_fini(screen);
+     eglDestroyImageKHR(glamor_egl->display, pixmap_priv->image);
+     pixmap_priv->image = NULL;
+ 
+@@ -878,6 +995,7 @@ glamor_egl_screen_init(ScreenPtr screen,
+     glamor_ctx->make_current = glamor_egl_make_current;
+ 
+     glamor_g2d_screen_init(screen);
++    glamor_egl_throttle_init(screen, glamor_egl->display);
+ 
+ #ifdef DRI3
+     /* Tell the core that we have the interfaces for import/export
+Index: xorg-server/glamor/glamor_priv.h
+===================================================================
+--- xorg-server.orig/glamor/glamor_priv.h
++++ xorg-server/glamor/glamor_priv.h
+@@ -324,6 +324,11 @@ typedef struct glamor_screen_private {
+     int (*g2d_copy)(DrawablePtr src, DrawablePtr dst, GCPtr gc,
+                     BoxPtr box, int nbox, int dx, int dy, Pixel bitplane);
+     void *g2d;
++
++    /* Called after the block handler's glFlush; glamor_egl uses it to bound
++     * the GPU jobs in flight (glamor_egl_flush_throttle). */
++    void (*flush_throttle)(ScreenPtr screen);
++    void *throttle;
+ } glamor_screen_private;
+ 
+ typedef enum glamor_access {
