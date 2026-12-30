@@ -181,11 +181,26 @@ fn parse_location(text: &str, tz: &str, cc: &str) -> Option<Location> {
     Some(Location { timezone, country_code })
 }
 
+/// `ip route show default` output: a default route on a link that is up.
+fn has_default_route(text: &str) -> bool {
+    text.lines().any(|l| l.starts_with("default ") && !l.split_whitespace().any(|t| t == "linkdown"))
+}
+
+/// A default route, IPv4 or IPv6. Sends nothing to the network.
+fn default_route() -> bool {
+    ["-4", "-6"].iter().any(|v| {
+        let out = Command::new("ip").args([v, "route", "show", "default"]).output();
+        out.is_ok_and(|o| has_default_route(&String::from_utf8_lossy(&o.stdout)))
+    })
+}
+
 /// ipinfo.io for the address, then the location services in order.
+/// `lookups`: false asks no server for the network check, a default route is enough.
 /// `locate`: false checks only the network and asks no location service.
 /// Returns (online, location). Online without a location: all location services failed.
-pub fn detect(locate: bool) -> (bool, Option<Location>) {
-    if curl("https://ipinfo.io/ip").is_none() {
+pub fn detect(lookups: bool, locate: bool) -> (bool, Option<Location>) {
+    let online = if lookups { curl("https://ipinfo.io/ip").is_some() } else { default_route() };
+    if !online {
         return (false, None);
     }
     if !locate {
@@ -261,6 +276,16 @@ pub fn system_defaults() -> (String, String, String) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn default_route_text() {
+        assert!(has_default_route("default via 10.0.0.1 dev eth0 proto dhcp src 10.0.0.5 metric 100 \n"));
+        assert!(has_default_route("default via fe80::1 dev eth0 proto ra metric 100 pref medium\n"));
+        assert!(has_default_route("default via 10.0.0.1 dev linkdown0 \n"));
+        assert!(!has_default_route(""));
+        assert!(!has_default_route("default via 10.0.0.1 dev eth0 linkdown \n"));
+        assert!(!has_default_route("unreachable default dev lo metric 4294967295 error -101\n"));
+    }
 
     #[test]
     fn timezone_stays_in_zoneinfo() {

@@ -17,6 +17,8 @@ pub const PRESET: &str = "/root/.not_logged_in_yet";
 pub const CONFIG: &str = "/etc/armbian/firstrun-gui.conf";
 /// "n" in the presets: no location lookup.
 const LOCATION_VAR: &str = "SET_LANG_BASED_ON_LOCATION";
+/// ONLINE_LOOKUPS=no here: no request to an external server that the user did not ask for.
+const ONLINE_LOOKUPS: &str = "/etc/default/armbian-online-lookups";
 pub const FIRSTLOGIN: &str = "/usr/lib/armbian/armbian-firstlogin";
 /// Dry run: root-only /run, not the shared /tmp.
 pub const DRY_RUN_OUT: &str = "/run/armbian-firstrun-gui.preset";
@@ -61,6 +63,20 @@ pub fn read_vars(path: &str) -> BTreeMap<String, String> {
         }
     }
     vars
+}
+
+/// ONLINE_LOOKUPS in the variables of that file. Default: yes.
+fn online_lookups(vars: &BTreeMap<String, String>) -> bool {
+    !vars.get("ONLINE_LOOKUPS").is_some_and(|v| v == "no")
+}
+
+/// The location lookup, as in armbian-firstlogin: the preset decides. Without a preset, only
+/// with online lookups.
+fn geolocation(preset: &BTreeMap<String, String>, lookups: bool) -> bool {
+    match preset.get(LOCATION_VAR).map(String::as_str) {
+        None | Some("") => lookups,
+        Some(v) => !v.eq_ignore_ascii_case("n"),
+    }
 }
 
 pub fn shell_quote(s: &str) -> String {
@@ -639,6 +655,8 @@ pub struct Wizard {
     /// Number of the newest network check: the results of older checks are ignored.
     check_id: u64,
     pub dry_run: bool,
+    /// Off with ONLINE_LOOKUPS=no: the network check asks no server.
+    lookups: bool,
     /// Off with the preset SET_LANG_BASED_ON_LOCATION=n, as in armbian-firstlogin: the time
     /// zone, locale and keyboard of the image stay.
     geolocation: bool,
@@ -677,6 +695,7 @@ pub fn setup_step(line: &str) -> Option<&'static str> {
 impl Wizard {
     /// Start values: presets, else the answers before the restart, else the image defaults.
     pub fn new(preset: &BTreeMap<String, String>, resume: &BTreeMap<String, String>, tx: Sender<Msg>, dry_run: bool) -> Self {
+        let lookups = online_lookups(&read_vars(ONLINE_LOOKUPS));
         let has = |k: &str| preset.get(k).is_some_and(|v| !v.is_empty());
         let (tz, locale, kb) = data::system_defaults();
         let resumed = !resume.is_empty();
@@ -776,7 +795,8 @@ impl Wizard {
             checking: false,
             check_id: 0,
             dry_run,
-            geolocation: !preset.get(LOCATION_VAR).is_some_and(|v| v.eq_ignore_ascii_case("n")),
+            lookups,
+            geolocation: geolocation(preset, lookups),
             saved: None,
             can_apply: false,
             account_error: String::new(),
@@ -834,13 +854,13 @@ impl Wizard {
         self.check_id += 1;
         let id = self.check_id;
         let tx = self.tx.clone();
-        let locate = self.geolocation;
+        let (lookups, locate) = (self.lookups, self.geolocation);
         std::thread::spawn(move || {
             // A cable with a link: wait up to 20 s for the address (DHCP). Else check once:
             // the Wi-Fi page checks again every 5 s, for a cable that comes later.
             let start = std::time::Instant::now();
             let (online, loc) = loop {
-                let r = if wifi::fake_offline() { (false, None) } else { data::detect(locate) };
+                let r = if wifi::fake_offline() { (false, None) } else { data::detect(lookups, locate) };
                 if r.0 || quiet || !wifi::wired_link() || start.elapsed().as_secs() >= 20 {
                     break r;
                 }
@@ -1542,7 +1562,8 @@ mod tests {
 
     #[test]
     fn location_preset() {
-        for (value, on) in [(None, true), (Some(""), true), (Some("y"), true), (Some("n"), false), (Some("N"), false)] {
+        // Without an answer, ONLINE_LOOKUPS of this machine decides: see online_lookups_setting.
+        for (value, on) in [(Some("y"), true), (Some("n"), false), (Some("N"), false)] {
             let preset = value.map(|v| (LOCATION_VAR.to_string(), v.to_string())).into_iter().collect();
             let (tx, _rx) = std::sync::mpsc::channel();
             let w = Wizard::new(&preset, &BTreeMap::new(), tx, true);
@@ -1550,6 +1571,20 @@ mod tests {
             // armbian-firstlogin gets the same answer.
             assert!(w.preset_vars().contains(&(LOCATION_VAR, if on { "y" } else { "n" }.into())));
         }
+    }
+
+    #[test]
+    fn online_lookups_setting() {
+        let vars = |k: &str, v: &str| BTreeMap::from([(k.to_string(), v.to_string())]);
+        assert!(online_lookups(&BTreeMap::new()));
+        assert!(online_lookups(&vars("ONLINE_LOOKUPS", "yes")));
+        assert!(!online_lookups(&vars("ONLINE_LOOKUPS", "no")));
+        // Without online lookups, only a preset turns the location lookup on.
+        assert!(geolocation(&BTreeMap::new(), true));
+        assert!(!geolocation(&BTreeMap::new(), false));
+        assert!(!geolocation(&vars(LOCATION_VAR, ""), false));
+        assert!(geolocation(&vars(LOCATION_VAR, "y"), false));
+        assert!(!geolocation(&vars(LOCATION_VAR, "n"), true));
     }
 
     #[test]
