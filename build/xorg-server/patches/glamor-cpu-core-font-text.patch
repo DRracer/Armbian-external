@@ -1,0 +1,427 @@
+Description: glamor: core-font ImageText by the CPU into the front buffer on the A20
+ glamor draws core-font text (xterm, Motif and other non-Xft clients) with
+ GLSL integer ops that GLES2/Mali-400 lacks, falling back to one GL point
+ per glyph pixel. When the 2D engine hook is active, draw ImageText into the
+ write-combined, CPU-mapped front buffer instead (as fbturbo did): 5.2x for
+ a core-font xterm. Only cell-aligned fixed-width fonts, solid plane mask,
+ 32 bpp front buffer; anything else, or a GPU still busy on the buffer after
+ 5 ms, takes the GL path. Colours equal the GL path within 1 LSB.
+ Off with Option "G2DCpuText" "off" or XSERVER_CPU_TEXT=0. It needs the copy
+ hook's dma-buf import, so it is also off when the copy hook is off or has
+ turned itself off.
+Author: D.R.racer <drracer@seznam.cz>
+Forwarded: not-yet
+Last-Update: 2026-12-30
+Index: xorg-server/glamor/glamor_priv.h
+===================================================================
+--- xorg-server.orig/glamor/glamor_priv.h
++++ xorg-server/glamor/glamor_priv.h
+@@ -324,6 +324,9 @@ typedef struct glamor_screen_private {
+     int (*g2d_copy)(DrawablePtr src, DrawablePtr dst, GCPtr gc,
+                     BoxPtr box, int nbox, int dx, int dy, Pixel bitplane);
+     void *g2d;
++    /* CPU ImageText into a mapped contiguous pixmap (glamor_g2d.c) */
++    Bool (*cpu_image_text)(DrawablePtr drawable, GCPtr gc, int x, int y,
++                           int count, char *chars, Bool sixteen);
+ 
+     /* Called after the block handler's glFlush; glamor_egl uses it to bound
+      * the GPU jobs in flight (glamor_egl_flush_throttle). */
+Index: xorg-server/glamor/glamor_text.c
+===================================================================
+--- xorg-server.orig/glamor/glamor_text.c
++++ xorg-server/glamor/glamor_text.c
+@@ -485,6 +485,12 @@ void
+ glamor_image_text8(DrawablePtr drawable, GCPtr gc,
+                    int x, int y, int count, char *chars)
+ {
++    glamor_screen_private *glamor_priv =
++        glamor_get_screen_private(drawable->pScreen);
++
++    if (glamor_priv->cpu_image_text &&
++        glamor_priv->cpu_image_text(drawable, gc, x, y, count, chars, FALSE))
++        return;
+     if (!glamor_image_text(drawable, gc, x, y, count, chars, FALSE))
+         miImageText8(drawable, gc, x, y, count, chars);
+ }
+@@ -493,6 +499,13 @@ void
+ glamor_image_text16(DrawablePtr drawable, GCPtr gc,
+                     int x, int y, int count, unsigned short *chars)
+ {
++    glamor_screen_private *glamor_priv =
++        glamor_get_screen_private(drawable->pScreen);
++
++    if (glamor_priv->cpu_image_text &&
++        glamor_priv->cpu_image_text(drawable, gc, x, y, count,
++                                    (char *) chars, TRUE))
++        return;
+     if (!glamor_image_text(drawable, gc, x, y, count, (char *) chars, TRUE))
+         miImageText16(drawable, gc, x, y, count, chars);
+ }
+Index: xorg-server/glamor/glamor_g2d.c
+===================================================================
+--- xorg-server.orig/glamor/glamor_g2d.c
++++ xorg-server/glamor/glamor_g2d.c
+@@ -49,6 +49,9 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <unistd.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <linux/dma-buf.h>
+ 
+ #include <xf86.h>
+ #include <xf86drm.h>
+@@ -57,6 +60,7 @@
+ 
+ #include "list.h"
+ #include "glamor_priv.h"
++#include "dixfontstr.h"
+ 
+ /* uAPI of the sun4i-mp driver (include/uapi/drm/sun4i_mp_drm.h, MIT) */
+ #ifndef DRM_IOCTL_SUN4I_MP_BLIT
+@@ -122,13 +126,17 @@ struct g2d_pixmap {
+     uint32_t handle;
+     uint32_t pitch;
+     uint32_t offset;
+-    int fd;                     /* dma-buf, kept only for the busy poll */
++    int fd;                     /* dma-buf (busy poll, CPU text mapping) */
++    void *map;                  /* CPU mapping for CPU text, or NULL */
++    size_t map_size;
++    Bool map_failed;            /* mapping failed once: do not retry */
+ };
+ 
+ struct g2d_stats {
+     uint64_t calls, done, ioctls, rects, pixels;
+     uint64_t fb_ineligible, fb_small, fb_import, fb_overlap, fb_busy;
+     uint64_t fb_error, partial;
++    uint64_t text_calls, text_done, text_glyphs, text_ineligible, text_busy, text_wait_us;
+ };
+ 
+ struct g2d_batch {
+@@ -147,6 +155,7 @@ struct g2d_screen {
+     Bool overlap_ok;            /* module parameter allow_overlap */
+     Bool overlap_refused;       /* the kernel refused one anyway: stop trying */
+     Bool busy_fallback;
++    Bool cpu_text;              /* CPU core-font text (needs the dma-buf fd); XSERVER_CPU_TEXT=0: off */
+     unsigned int min_pixels;
+     unsigned int hw_errors;
+     unsigned int timeouts;
+@@ -349,8 +358,10 @@ g2d_pixmap_import(struct g2d_screen *g,
+         goto out;
+     }
+ 
+-    if (g->busy_fallback)
+-        gp->fd = fd;
++    if (g->busy_fallback ||
++        (g->cpu_text &&
++         pixmap == pixmap->drawable.pScreen->GetScreenPixmap(pixmap->drawable.pScreen)))
++        gp->fd = fd;            /* busy poll; CPU text maps the screen pixmap only */
+     else
+         close(fd);
+     gp->handle = handle;
+@@ -390,6 +401,8 @@ g2d_pixmap_free(struct g2d_screen *g, st
+ {
+     glamor_pixmap_private *priv = glamor_get_pixmap_private(gp->pixmap);
+ 
++    if (gp->map)
++        munmap(gp->map, gp->map_size);
+     if (gp->ok)
+         g2d_handle_unref(g, gp->handle);
+     if (gp->fd >= 0)
+@@ -436,6 +449,15 @@ g2d_log_stats(struct g2d_screen *g, Mess
+                    (unsigned long long) s->fb_busy,
+                    (unsigned long long) s->fb_error,
+                    (unsigned long long) s->partial);
++    LogMessageVerb(type, verb,
++                   "G2D: CPU text %llu of %llu calls, %llu glyphs, %llu ineligible, "
++                   "%llu GPU busy, %llu ms waiting for the GPU\n",
++                   (unsigned long long) s->text_done,
++                   (unsigned long long) s->text_calls,
++                   (unsigned long long) s->text_glyphs,
++                   (unsigned long long) s->text_ineligible,
++                   (unsigned long long) s->text_busy,
++                   (unsigned long long) (s->text_wait_us / 1000));
+ }
+ 
+ static void
+@@ -739,6 +761,247 @@ glamor_g2d_copy(DrawablePtr src, Drawabl
+     return nbox;
+ }
+ 
++/*
++ * Core-font ImageText (terminal fonts) drawn by the CPU straight into the
++ * mapped front buffer, as fbturbo did. glamor's own path needs GLSL integers
++ * (not on GLES2/Mali-400) and otherwise falls back to one GL point per glyph
++ * pixel. ImageText ignores the GC function and fill style (protocol).
++ */
++static void
++g2d_text_glyphs(FontPtr font, int count, char *chars, Bool sixteen,
++                CharInfoPtr *ci)
++{
++    unsigned long n = 0;
++    FontEncoding enc = sixteen ? (FONTLASTROW(font) == 0 ? Linear16Bit
++                                                          : TwoD16Bit)
++                               : Linear8Bit;
++    int step = sixteen ? 2 : 1, c;
++
++    GetGlyphs(font, count, (unsigned char *) chars, enc, &n, ci);
++    if (n == (unsigned long) count)
++        return;
++    for (c = 0; c < count; c++, chars += step) {
++        GetGlyphs(font, 1, (unsigned char *) chars, enc, &n, &ci[c]);
++        if (!n)
++            ci[c] = NULL;
++    }
++}
++
++static Bool
++glamor_g2d_cpu_image_text(DrawablePtr drawable, GCPtr gc, int x, int y,
++                          int count, char *chars, Bool sixteen)
++{
++    glamor_screen_private *glamor_priv =
++        glamor_get_screen_private(drawable->pScreen);
++    struct g2d_screen *g = glamor_priv->g2d;
++    PixmapPtr dp = glamor_get_drawable_pixmap(drawable);
++    FontPtr font = gc->font;
++    CharInfoPtr ci[255];
++    struct g2d_pixmap *gp;
++    struct dma_buf_sync sync;
++    struct pollfd pfd;
++    RegionRec region;
++    BoxRec box;
++    const BoxRec *b;
++    int nb, off_x, off_y, width = 0, asc, c, i;
++    uint32_t fg, bg, stride;
++    uint8_t *base;
++    CARD32 t0;
++
++    if (!g || g->disabled || count <= 0 || count > 255)
++        return FALSE;
++    g->st.text_calls++;
++    /*
++     * Only the screen pixmap (the front buffer): its KMS handle is the one
++     * modesetting holds, so the mapping below creates no handle of ours.
++     * The glyph bit test assumes the server's LSBFirst glyph format.
++     */
++    if (dp != drawable->pScreen->GetScreenPixmap(drawable->pScreen) ||
++        screenInfo.bitmapBitOrder != LSBFirst) {
++        g->st.text_ineligible++;
++        return FALSE;
++    }
++    /*
++     * Fixed advance and every glyph inside its cell (the background box), so
++     * the box clip is also the glyph clip. TERMINALFONT is stricter (identical
++     * metrics), which many fixed-width bitmap fonts with cropped glyphs miss.
++     */
++    if (FONTMINBOUNDS(font, characterWidth) != FONTMAXBOUNDS(font, characterWidth) ||
++        FONTMAXBOUNDS(font, characterWidth) <= 0 ||
++        FONTMAXBOUNDS(font, characterWidth) > 64 ||
++        FONTMINBOUNDS(font, leftSideBearing) < 0 ||
++        FONTMAXBOUNDS(font, rightSideBearing) > FONTMAXBOUNDS(font, characterWidth) ||
++        FONTMAXBOUNDS(font, ascent) > FONTASCENT(font) ||
++        FONTMAXBOUNDS(font, descent) > FONTDESCENT(font)) {
++        if (!g->st.text_ineligible++)
++            LogMessageVerb(X_INFO, 1, "G2D: CPU text: font not cell-aligned "
++                           "(width %d..%d, lsb >= %d, rsb <= %d, asc %d/%d, desc %d/%d)\n",
++                           FONTMINBOUNDS(font, characterWidth),
++                           FONTMAXBOUNDS(font, characterWidth),
++                           FONTMINBOUNDS(font, leftSideBearing),
++                           FONTMAXBOUNDS(font, rightSideBearing),
++                           FONTMAXBOUNDS(font, ascent), FONTASCENT(font),
++                           FONTMAXBOUNDS(font, descent), FONTDESCENT(font));
++        return FALSE;
++    }
++    if (!glamor_pm_is_solid(gc->depth, gc->planemask) ||
++        dp->drawable.bitsPerPixel != 32 ||
++        (dp->drawable.depth != 24 && dp->drawable.depth != 32)) {
++        g->st.text_ineligible++;
++        return FALSE;
++    }
++    gp = g2d_pixmap_get(g, dp);
++    if (!gp || !gp->ok || gp->fd < 0 || gp->map_failed) {
++        if (!g->st.text_ineligible++)
++            LogMessageVerb(X_INFO, 1, "G2D: CPU text: target pixmap %dx%d not "
++                           "mappable\n", dp->drawable.width, dp->drawable.height);
++        return FALSE;
++    }
++    if (!gp->map) {
++        /*
++         * gbm_bo_get_fd() exports read-only, so map through the KMS device
++         * (the GBM device fd) as a dumb buffer instead. The GEM handle there
++         * is the one modesetting itself holds for this buffer: never close it.
++         */
++        int cfd = gbm_device_get_fd(glamor_egl_get_gbm_device(dp->drawable.pScreen));
++        size_t size = gp->offset + (size_t) gp->pitch * dp->drawable.height;
++        struct drm_mode_map_dumb md = { 0 };
++        uint32_t h;
++        void *m = MAP_FAILED;
++
++        if (!drmPrimeFDToHandle(cfd, gp->fd, &h)) {
++            md.handle = h;
++            if (!drmIoctl(cfd, DRM_IOCTL_MODE_MAP_DUMB, &md))
++                m = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, cfd,
++                         md.offset);
++        }
++        if (m == MAP_FAILED) {
++            gp->map_failed = TRUE;
++            if (!g->st.text_ineligible++)
++                LogMessageVerb(X_INFO, 1, "G2D: CPU text: cannot map the target "
++                               "%dx%d: %s\n", dp->drawable.width,
++                               dp->drawable.height, strerror(errno));
++            return FALSE;
++        }
++        gp->map = m;
++        gp->map_size = size;
++    }
++
++    g2d_text_glyphs(font, count, chars, sixteen, ci);
++    for (c = 0; c < count; c++)
++        if (ci[c])
++            width += ci[c]->metrics.characterWidth;
++    asc = FONTASCENT(font);
++
++    glamor_get_drawable_deltas(drawable, dp, &off_x, &off_y);
++    box.x1 = drawable->x + x;
++    box.x2 = box.x1 + width;
++    box.y1 = drawable->y + y - asc;
++    box.y2 = drawable->y + y + FONTDESCENT(font);
++    if (box.x2 <= box.x1)
++        return TRUE;
++    RegionInit(&region, &box, 1);
++    RegionIntersect(&region, &region, gc->pCompositeClip);
++    nb = RegionNumRects(&region);
++    b = RegionRects(&region);
++    if (!nb) {
++        RegionUninit(&region);
++        return TRUE;
++    }
++
++    /* everything queued before this request must have left the buffer */
++    t0 = GetTimeInMillis();
++    glamor_make_current(glamor_priv);
++    glFlush();
++    /*
++     * Wait briefly at most: the X server is single-threaded. If the GPU is
++     * still on the buffer after 5 ms, GL draws this request (in order).
++     */
++    {
++        int ret;
++
++        do {
++            pfd = (struct pollfd) { .fd = gp->fd, .events = POLLOUT };
++            ret = poll(&pfd, 1, 5);
++        } while (ret < 0 && errno == EINTR);
++        if (ret != 1 || !(pfd.revents & POLLOUT)) {
++            RegionUninit(&region);
++            g->st.text_busy++;
++            return FALSE;
++        }
++    }
++    sync.flags = DMA_BUF_SYNC_START | DMA_BUF_SYNC_WRITE;
++    ioctl(gp->fd, DMA_BUF_IOCTL_SYNC, &sync);
++    g->st.text_wait_us += (uint64_t) (GetTimeInMillis() - t0) * 1000;
++
++    fg = gc->fgPixel;
++    bg = gc->bgPixel;
++    if (dp->drawable.depth == 24) {
++        fg = (fg & 0xffffff) | 0xff000000;
++        bg = (bg & 0xffffff) | 0xff000000;
++    }
++    stride = gp->pitch / 4;
++    base = (uint8_t *) gp->map + gp->offset;
++
++    for (i = 0; i < nb; i++) {
++        /* clip box in pixmap coordinates */
++        int cx1 = max(b[i].x1 + off_x, 0), cy1 = max(b[i].y1 + off_y, 0);
++        int cx2 = min(b[i].x2 + off_x, dp->drawable.width);
++        int cy2 = min(b[i].y2 + off_y, dp->drawable.height);
++        int pen = drawable->x + x + off_x;
++        int yy;
++
++        if (cx1 >= cx2 || cy1 >= cy2)
++            continue;
++
++        /* background of the whole box, then the glyph bits */
++        for (yy = cy1; yy < cy2; yy++) {
++            uint32_t *row = (uint32_t *) base + (size_t) yy * stride;
++            int xx;
++
++            for (xx = cx1; xx < cx2; xx++)
++                row[xx] = bg;
++        }
++        for (c = 0; c < count; c++) {
++            CharInfoPtr p = ci[c];
++            int gx, gy, gw, gh, bpr;
++            const uint8_t *bits;
++
++            if (!p)
++                continue;
++            gx = pen + p->metrics.leftSideBearing;
++            gy = drawable->y + y - p->metrics.ascent + off_y;
++            gw = GLYPHWIDTHPIXELS(p);
++            gh = GLYPHHEIGHTPIXELS(p);
++            bpr = GLYPHWIDTHBYTESPADDED(p);
++            bits = FONTGLYPHBITS(0, p);
++            for (yy = max(gy, cy1); yy < min(gy + gh, cy2); yy++) {
++                const uint8_t *src = bits + (size_t) (yy - gy) * bpr;
++                uint32_t *row = (uint32_t *) base + (size_t) yy * stride;
++                int xx;
++
++                for (xx = max(gx, cx1); xx < min(gx + gw, cx2); xx++) {
++                    int bx = xx - gx;
++
++                    if ((src[bx >> 3] >> (bx & 7)) & 1)   /* LSBFirst */
++                        row[xx] = fg;
++                }
++            }
++            pen += p->metrics.characterWidth;
++        }
++    }
++    RegionUninit(&region);
++
++    /* the WC stores must be out before any later GPU job reads the buffer */
++    __sync_synchronize();
++    sync.flags = DMA_BUF_SYNC_END | DMA_BUF_SYNC_WRITE;
++    ioctl(gp->fd, DMA_BUF_IOCTL_SYNC, &sync);
++    if (!g->st.text_done++)
++        LogMessageVerb(X_INFO, 1, "G2D: CPU text: first ImageText drawn by the CPU\n");
++    g->st.text_glyphs += count;
++    return TRUE;
++}
++
+ void
+ glamor_g2d_screen_init(ScreenPtr screen)
+ {
+@@ -789,13 +1052,22 @@ glamor_g2d_screen_init(ScreenPtr screen)
+     g->busy_fallback = strcmp(env ? env : busy ? busy : "wait", "gl") == 0;
+     free(busy);
+ 
++    /* CPU core-font ImageText into the front buffer: on unless disabled */
++    g->cpu_text = xf86SetBoolOption(scrn->options, "G2DCpuText", TRUE);
++    env = getenv("XSERVER_CPU_TEXT");
++    if (env)
++        g->cpu_text = strcmp(env, "0") != 0;
++
+     glamor_priv->g2d = g;
+     glamor_priv->g2d_copy = glamor_g2d_copy;
++    if (g->cpu_text)
++        glamor_priv->cpu_image_text = glamor_g2d_cpu_image_text;
+ 
+     xf86DrvMsg(scrn->scrnIndex, X_INFO,
+                "G2D: enabled on %s (allow_overlap %s, min %u px, "
+-               "busy source: %s)\n", path, g->overlap_ok ? "Y" : "N",
+-               g->min_pixels, g->busy_fallback ? "gl" : "wait");
++               "busy source: %s, CPU core-font text %s)\n", path,
++               g->overlap_ok ? "Y" : "N", g->min_pixels,
++               g->busy_fallback ? "gl" : "wait", g->cpu_text ? "on" : "off");
+ }
+ 
+ void
+@@ -813,6 +1085,7 @@ glamor_g2d_close_screen(ScreenPtr screen
+ 
+     g2d_log_stats(g, X_INFO, 0);
+     glamor_priv->g2d_copy = NULL;
++    glamor_priv->cpu_image_text = NULL;
+     glamor_priv->g2d = NULL;
+     close(g->fd);
+     free(g->handles);

@@ -1,0 +1,26 @@
+name: xorg-server
+method: build
+# Debian's X server with glamor patches for the Allwinner A20 (armhf):
+# copies on the 2D engine (sun4i-mp kernel driver), a GPU queue throttle and
+# core-font text by the CPU. Each patch is active only when the sun4i-mp
+# driver is bound. Other armhf boards run the stock code paths.
+# Packaging from trixie-security. The trixie point release can be older.
+# A build on an older base would sort below Debian's security fix.
+# A new Debian upload starts a new build. If a patch does not apply, the
+# build fails (maintainer: D.R.racer, GitHub DRracer).
+packaging:
+  url: https://security.debian.org/debian-security
+  suite: trixie-security
+  components: [main]
+  package: xorg-server
+releases:
+- trixie
+architectures:
+- armhf
+target: desktop
+repositories:
+- beta
+install:
+- xserver-xorg-core
+- xserver-common
+- xserver-xorg-legacy
