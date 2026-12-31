@@ -1,7 +1,7 @@
 #!/usr/bin/make -f
 # Repack the upstream release zip that matches the tag, as the upstream Arch
 # PKGBUILD does (omacom/omarchy-pkgs, pkgbuilds/maplemono-nf-cn-basic).
-# Its SHA256 is the one in that PKGBUILD.
+# bump-update sets SHA256 to the GitHub release asset digest of the new tag.
 include /usr/share/dpkg/pkg-info.mk
 
 DIR = debian/fonts-maple-mono-nf-cn/usr/share/fonts/truetype/maple-mono-nf-cn

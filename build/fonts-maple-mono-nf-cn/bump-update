@@ -1,0 +1,16 @@
+#!/bin/bash
+# Bump hook: set the SHA256 of the release zip of the new tag in debian/rules.
+# The value is the GitHub release asset digest. Needs gh with a token.
+# Usage: bump-update <old-tag> <new-tag>
+set -euo pipefail
+tag=$2
+rules="$(dirname "$0")/debian/rules"
+asset=$(awk '$1 == "ZIP" && $2 == "=" { print $3 }' "$rules")
+[[ -n "$asset" ]] || { echo "No ZIP line in $rules" >&2; exit 1; }
+
+sha=$(gh api "repos/subframe7536/maple-font/releases/tags/$tag" \
+	--jq ".assets[] | select(.name == \"$asset\") | .digest" | sed 's/^sha256://')
+[[ "$sha" =~ ^[0-9a-f]{64}$ ]] || { echo "No SHA256 digest for $asset in $tag" >&2; exit 1; }
+
+sed -i -E "s/^SHA256 = [0-9a-f]{64}$/SHA256 = $sha/" "$rules"
+grep -qx "SHA256 = $sha" "$rules" || { echo "No SHA256 line in $rules" >&2; exit 1; }
