@@ -6,7 +6,7 @@ method: build
 # PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/maplemono-nf-cn-basic).
 upstream:
   url: https://github.com/subframe7536/maple-font
-  ref: v7.9
+  ref: v8.0
   bump: releases
 releases:
 - forky
