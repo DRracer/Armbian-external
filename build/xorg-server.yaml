@@ -13,6 +13,8 @@ packaging:
   suite: trixie-security
   components: [main]
   package: xorg-server
+# 2: a slow EBUSY (the sun4i-mp fence wait ran out) counts as a stall
+revision: 2
 releases:
 - trixie
 architectures:

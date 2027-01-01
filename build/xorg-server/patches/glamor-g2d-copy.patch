@@ -14,7 +14,7 @@ Description: glamor: offload copies to the A20 2D engine (sun4i-mp)
  restarts.
 Author: D.R.racer <drracer@seznam.cz>
 Forwarded: not-yet
-Last-Update: 2026-12-30
+Last-Update: 2027-01-01
 Index: xorg-server/glamor/glamor_copy.c
 ===================================================================
 --- xorg-server.orig/glamor/glamor_copy.c
@@ -91,7 +91,7 @@ Index: xorg-server/glamor/glamor_g2d.c
 ===================================================================
 --- /dev/null
 +++ xorg-server/glamor/glamor_g2d.c
-@@ -0,0 +1,820 @@
+@@ -0,0 +1,826 @@
 +/*
 + * Copyright © 2026 D.R.racer <drracer@seznam.cz>
 + *
@@ -197,7 +197,8 @@ Index: xorg-server/glamor/glamor_g2d.c
 +#define G2D_MAX_BATCH_PIXELS    (1u << 23)
 +#define G2D_REPORT_MS           10000
 +#define G2D_MAX_HW_ERRORS       3       /* EIO in a row: engine broken */
-+#define G2D_MAX_TIMEOUTS        3       /* ETIMEDOUT in a row: each one stalled X ~1 s */
++#define G2D_MAX_TIMEOUTS        3       /* stalls in a row (ETIMEDOUT, slow EBUSY), ~1 s each */
++#define G2D_STALL_MS            500     /* an EBUSY this slow was the kernel's fence wait */
 +#define G2D_MAX_ERRORS          16      /* any other failure in a row */
 +#define G2D_OVERLAP_PARAM       "/sys/module/sun4i_mp/parameters/allow_overlap"
 +#define G2D_DRIVER              "sun4i-mp"
@@ -554,6 +555,7 @@ Index: xorg-server/glamor/glamor_g2d.c
 +static int
 +g2d_submit(struct g2d_screen *g, struct g2d_batch *b, Bool same_buffer)
 +{
++    CARD32 t0, ms;
 +    int err;
 +
 +    if (!b->n)
@@ -564,6 +566,7 @@ Index: xorg-server/glamor/glamor_g2d.c
 +    b->blit.num_done = 0;
 +    g->st.ioctls++;
 +
++    t0 = GetTimeInMillis();
 +    if (drmIoctl(g->fd, DRM_IOCTL_SUN4I_MP_BLIT, &b->blit) == 0) {
 +        g->st.rects += b->n;
 +        g->st.pixels += b->pixels;
@@ -576,6 +579,7 @@ Index: xorg-server/glamor/glamor_g2d.c
 +    }
 +
 +    err = errno;
++    ms = GetTimeInMillis() - t0;
 +    g->st.fb_error++;
 +    if (err == EINVAL && same_buffer && g->overlap_ok && !g->overlap_refused) {
 +        /* the kernel refused an overlap we expected it to take */
@@ -585,13 +589,15 @@ Index: xorg-server/glamor/glamor_g2d.c
 +                       "using GL for those\n");
 +    } else {
 +        /*
-+         * EIO: engine error. ETIMEDOUT: engine timeout, or a GPU job on one
-+         * of the buffers still running after the kernel's fence timeout.
-+         * ENODEV: device gone. Anything else is unexpected.
++         * EIO: engine error. ETIMEDOUT: engine timeout. EBUSY: the buffers
++         * stayed busy, because a GPU job outlived the kernel's fence wait
++         * (1 s, a stall) or new jobs kept arriving (fast). ENODEV: device
++         * gone. Anything else is unexpected.
 +         */
 +        LogMessageVerb(X_WARNING, 1, "G2D: blit failed: %s\n", strerror(err));
 +        if ((err == EIO && ++g->hw_errors >= G2D_MAX_HW_ERRORS) ||
-+            (err == ETIMEDOUT && ++g->timeouts >= G2D_MAX_TIMEOUTS) ||
++            ((err == ETIMEDOUT || (err == EBUSY && ms >= G2D_STALL_MS)) &&
++             ++g->timeouts >= G2D_MAX_TIMEOUTS) ||
 +            err == ENODEV || ++g->errors >= G2D_MAX_ERRORS) {
 +            g->disabled = TRUE;
 +            xf86DrvMsg(g->scrn_index, X_ERROR,

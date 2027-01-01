@@ -79,7 +79,7 @@ Index: xorg-server/glamor/glamor_g2d.c
  
  /* uAPI of the sun4i-mp driver (include/uapi/drm/sun4i_mp_drm.h, MIT) */
  #ifndef DRM_IOCTL_SUN4I_MP_BLIT
-@@ -122,13 +126,17 @@ struct g2d_pixmap {
+@@ -123,13 +127,17 @@ struct g2d_pixmap {
      uint32_t handle;
      uint32_t pitch;
      uint32_t offset;
@@ -98,7 +98,7 @@ Index: xorg-server/glamor/glamor_g2d.c
  };
  
  struct g2d_batch {
-@@ -147,6 +155,7 @@ struct g2d_screen {
+@@ -148,6 +156,7 @@ struct g2d_screen {
      Bool overlap_ok;            /* module parameter allow_overlap */
      Bool overlap_refused;       /* the kernel refused one anyway: stop trying */
      Bool busy_fallback;
@@ -106,7 +106,7 @@ Index: xorg-server/glamor/glamor_g2d.c
      unsigned int min_pixels;
      unsigned int hw_errors;
      unsigned int timeouts;
-@@ -349,8 +358,10 @@ g2d_pixmap_import(struct g2d_screen *g,
+@@ -350,8 +359,10 @@ g2d_pixmap_import(struct g2d_screen *g,
          goto out;
      }
  
@@ -119,7 +119,7 @@ Index: xorg-server/glamor/glamor_g2d.c
      else
          close(fd);
      gp->handle = handle;
-@@ -390,6 +401,8 @@ g2d_pixmap_free(struct g2d_screen *g, st
+@@ -391,6 +402,8 @@ g2d_pixmap_free(struct g2d_screen *g, st
  {
      glamor_pixmap_private *priv = glamor_get_pixmap_private(gp->pixmap);
  
@@ -128,7 +128,7 @@ Index: xorg-server/glamor/glamor_g2d.c
      if (gp->ok)
          g2d_handle_unref(g, gp->handle);
      if (gp->fd >= 0)
-@@ -436,6 +449,15 @@ g2d_log_stats(struct g2d_screen *g, Mess
+@@ -437,6 +450,15 @@ g2d_log_stats(struct g2d_screen *g, Mess
                     (unsigned long long) s->fb_busy,
                     (unsigned long long) s->fb_error,
                     (unsigned long long) s->partial);
@@ -144,7 +144,7 @@ Index: xorg-server/glamor/glamor_g2d.c
  }
  
  static void
-@@ -739,6 +761,247 @@ glamor_g2d_copy(DrawablePtr src, Drawabl
+@@ -745,6 +767,247 @@ glamor_g2d_copy(DrawablePtr src, Drawabl
      return nbox;
  }
  
@@ -392,7 +392,7 @@ Index: xorg-server/glamor/glamor_g2d.c
  void
  glamor_g2d_screen_init(ScreenPtr screen)
  {
-@@ -789,13 +1052,22 @@ glamor_g2d_screen_init(ScreenPtr screen)
+@@ -795,13 +1058,22 @@ glamor_g2d_screen_init(ScreenPtr screen)
      g->busy_fallback = strcmp(env ? env : busy ? busy : "wait", "gl") == 0;
      free(busy);
  
@@ -417,7 +417,7 @@ Index: xorg-server/glamor/glamor_g2d.c
  }
  
  void
-@@ -813,6 +1085,7 @@ glamor_g2d_close_screen(ScreenPtr screen
+@@ -819,6 +1091,7 @@ glamor_g2d_close_screen(ScreenPtr screen
  
      g2d_log_stats(g, X_INFO, 0);
      glamor_priv->g2d_copy = NULL;
