@@ -4,6 +4,8 @@ Priority: optional
 Maintainer: Armbian <info@armbian.com>
 Build-Depends: debhelper-compat (= 13),
  cmake,
+ libfontconfig-dev,
+ pkgconf,
  qt6-base-dev,
  qt6-declarative-dev
 Standards-Version: 4.7.0
